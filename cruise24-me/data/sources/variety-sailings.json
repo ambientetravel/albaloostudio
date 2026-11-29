@@ -1,7 +1,7 @@
 {
  "_about": "Variety Cruises sailings read from varietycruises.com cruise pages (the line's own booking data). priceFrom = cheapest cabin category with cabins left, EUR per person, port charges excluded; soldOut when none are left.",
  "source": "Variety Cruises",
- "synced": "2026-11-22",
+ "synced": "2026-11-29",
  "sailings": [
   {
    "id": "VAR-antiquity-to-byzantium-canal-crossing",
@@ -1268,14 +1268,6 @@
     "Starlink Wi-Fi (available at charge)."
    ],
    "departures": [
-    {
-     "date": "2026-11-28",
-     "code": "CVERHV261128",
-     "ship": "Harmony V",
-     "nights": 7,
-     "priceFrom": 3490,
-     "soldOut": false
-    },
     {
      "date": "2026-12-05",
      "code": "CVERHV261205",
@@ -3380,84 +3372,6 @@
      "ship": "Panorama II",
      "nights": 11,
      "priceFrom": 4150,
-     "soldOut": false
-    }
-   ]
-  },
-  {
-   "id": "VAR-tahiti-6-nights-cruise",
-   "slug": "tahiti-6-nights-cruise",
-   "url": "https://www.varietycruises.com/cruises/tahiti-6-nights-cruise",
-   "title": "Tahiti 6-Nights",
-   "summary": "Sailing from Bora Bora to Papeete, Tahiti uncover the world-famous Society Islands of French Polynesia by small ship. Explore Taha’a, Mo’orea, Huahine, Raiatea, and Tahiti , islands sculpted by sky-piercing, moss-green peaks and lined with vivid turquoise lagoons. Island hopping allows you to experience every landscape, from geometric ridges draped with waterfalls on the high islands to flat, desert-like atolls where lagoons far outsize the landmass. There are many sides to the Islands of Tahiti, yet they are all connected by Mana. Mana a life force and spirit that surrounds us. You can see it. Touch it. Taste it. Feel it.",
-   "region": "Tahiti & French Polynesia",
-   "ships": [
-    "Panorama II"
-   ],
-   "nights": 6,
-   "route": [
-    "Bora Bora, Society Islands",
-    "Taha'A",
-    "Raiatea, Society Islands",
-    "Huahine, Society Islands",
-    "Mo'Orea, Society Islands",
-    "Papeete, Society Islands"
-   ],
-   "itinerary": [
-    [
-     "Bora Bora, Society Islands",
-     ""
-    ],
-    [
-     "Taha'A - Raiatea, Society Islands",
-     ""
-    ],
-    [
-     "Raiatea, Society Islands",
-     ""
-    ],
-    [
-     "Huahine, Society Islands",
-     ""
-    ],
-    [
-     "Huahine, Society Islands",
-     ""
-    ],
-    [
-     "Mo'Orea, Society Islands",
-     ""
-    ],
-    [
-     "Papeete, Society Islands",
-     ""
-    ]
-   ],
-   "included": [
-    "Accommodation in sea-view double or twin cabins with private SH/WC & air conditioning.",
-    "Full-board",
-    ": Buffet breakfast and two meals daily, including a Welcome Cocktail, a local Theme Evening, fun BBQ (weather permitting) and Captain’s Dinner.",
-    "One free excursion in Huahine",
-    "(Exploring Cultures & Legends Tour).",
-    "Regular (filter) coffee, tea and drinking water free all day.",
-    "Use of fishing and snorkelling equipment (Masks, Fins and Snorkels), and Beach Towels.",
-    "Kayaks and Stand-Up Paddle Boards (subject to availability).",
-    "English-Speaking Chief Experience Officer."
-   ],
-   "notIncluded": [
-    "Beverages (except those mentioned above).",
-    "Shore excursions on the islands or other land arrangements.",
-    "Crew tips.",
-    "Passenger personal expenses.",
-    "Starlink Wi-Fi (available at charge)."
-   ],
-   "departures": [
-    {
-     "date": "2026-11-28",
-     "code": "TAH6D261128",
-     "ship": "Panorama II",
-     "nights": 6,
-     "priceFrom": 2550,
      "soldOut": false
     }
    ]
