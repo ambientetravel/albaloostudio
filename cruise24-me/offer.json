@@ -1,7 +1,7 @@
 {
  "schema_version": "offer.v1",
  "site": "cruise24.me",
- "generated_at": "2026-11-30T13:46:46Z",
+ "generated_at": "2026-12-01T21:09:59Z",
  "offerings": [
   {
    "slug": "explora-journeys",
@@ -43,8 +43,8 @@
     "italy",
     "atlantic",
     "polar",
-    "africa-arabia",
     "adriatic",
+    "africa-arabia",
     "greece",
     "tahiti",
     "turkiye",
@@ -218,8 +218,8 @@
     "italy",
     "western-med",
     "greece",
-    "turkiye",
     "adriatic",
+    "turkiye",
     "atlantic",
     "northern-europe"
    ],
@@ -322,16 +322,6 @@
    ]
   },
   {
-   "slug": "atlantic",
-   "title": "Atlantic islands and crossings",
-   "type": "destination",
-   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
-   "url": "https://cruise24.me/journeys.html#atlantic.any",
-   "regions": [
-    "atlantic"
-   ]
-  },
-  {
    "slug": "adriatic",
    "title": "Croatia and the Adriatic",
    "type": "destination",
@@ -339,6 +329,16 @@
    "url": "https://cruise24.me/journeys.html#adriatic.any",
    "regions": [
     "adriatic"
+   ]
+  },
+  {
+   "slug": "atlantic",
+   "title": "Atlantic islands and crossings",
+   "type": "destination",
+   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
+   "url": "https://cruise24.me/journeys.html#atlantic.any",
+   "regions": [
+    "atlantic"
    ]
   },
   {
