@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T16:16+00:00",
+ "generated": "2026-12-06T04:36+00:00",
  "critical": [
   "**PR gate could not read any repo** — no PR was reviewed. Fix BRIDGE_GH_TOKEN's repository access."
  ],
@@ -12,19 +12,19 @@
   "3 social post(s) composed and held at the autopost gate (switched off, as designed)"
  ],
  "numbers": {
-  "briefs": 21,
-  "candidates": 168,
+  "briefs": 16,
+  "candidates": 150,
   "dlq": 0,
   "degraded": 0,
-  "ledger_skipped": 10,
+  "ledger_skipped": 13,
   "sites_scanned": 10,
-  "scout_run": "run_20261129T0415Z_943c",
+  "scout_run": "run_20261206T0415Z_44ea",
   "articles": 8,
   "writer_failed": 0,
   "deferred": 0,
-  "briefs_seen": 21,
-  "cost_usd": 1.020942,
-  "prev_cost_usd": 1.061865,
+  "briefs_seen": 16,
+  "cost_usd": 1.019595,
+  "prev_cost_usd": 1.020942,
   "prev_articles": 8,
   "posts": 6,
   "posts_held": 3,
@@ -37,63 +37,63 @@
   {
    "agent": "Scout",
    "result": "success",
-   "age_days": 6.5,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46223988810",
-   "run": 68
+   "age_days": 0.0,
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47607303283",
+   "run": 70
   },
   {
    "agent": "Writer",
    "result": "success",
-   "age_days": 6.5,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46224756623",
-   "run": 83
+   "age_days": 0.0,
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47608145666",
+   "run": 85
   },
   {
    "agent": "Broadcaster",
-   "result": "success",
-   "age_days": 6.5,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46225583408",
-   "run": 83
+   "result": "in_progress",
+   "age_days": 0.0,
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47609010443",
+   "run": 85
   },
   {
    "agent": "Closer",
    "result": "success",
    "age_days": 0.0,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47538531580",
-   "run": 1204
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47607907808",
+   "run": 1219
   },
   {
    "agent": "Auditor+Analyst",
    "result": "success",
-   "age_days": 5.0,
+   "age_days": 5.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46464122222",
    "run": 20
   },
   {
    "agent": "Cartographer",
    "result": "success",
-   "age_days": 5.0,
+   "age_days": 5.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46471690257",
    "run": 22
   },
   {
    "agent": "Watcher",
    "result": "success",
-   "age_days": 6.1,
+   "age_days": 6.6,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46275335084",
    "run": 22
   },
   {
    "agent": "Oracle",
    "result": "success",
-   "age_days": 3.5,
+   "age_days": 4.0,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46816253096",
    "run": 4
   },
   {
    "agent": "Merge-watch",
    "result": "success",
-   "age_days": 0.0,
+   "age_days": 0.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47540031098",
    "run": 115
   },
@@ -101,13 +101,13 @@
    "agent": "PR gate",
    "result": "failure",
    "age_days": 0.4,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47489942611",
-   "run": 288
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47562884641",
+   "run": 289
   },
   {
    "agent": "Dashboard",
    "result": "success",
-   "age_days": 4.9,
+   "age_days": 5.4,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46485894793",
    "run": 22
   }

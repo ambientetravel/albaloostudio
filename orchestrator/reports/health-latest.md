@@ -1,4 +1,4 @@
-# Orchestration health — 2026-12-05T16:16 UTC
+# Orchestration health — 2026-12-06T04:36 UTC
 
 **1 broke · 0 need you · 2 to watch.**
 
@@ -16,12 +16,12 @@
 | Metric | This cycle | Previous |
 |---|---:|---:|
 | Sites scanned | 10 | |
-| Gap candidates → briefs | 168 → **21** | |
-| Skipped by ledger (already briefed) | 10 | |
+| Gap candidates → briefs | 150 → **16** | |
+| Skipped by ledger (already briefed) | 13 | |
 | Dead-lettered / degraded | 0 / 0 | |
 | Articles drafted (as PRs) | **8** | 8 |
 | Briefs deferred by cap | 0 | |
-| Model spend | $1.021 | $1.062 |
+| Model spend | $1.020 | $1.021 |
 | Social: campaigns / posts held / no-media | 5 / 3 / 3 | |
 | Article PRs open | 0 | |
 | AI recall (Oracle, monthly) | 0/8 properties named by ≥1 of 1 models | |
@@ -30,17 +30,17 @@
 
 | Agent | Last result | Age | |
 |---|---|---:|---|
-| Scout | ✓ success | 6.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46223988810) |
-| Writer | ✓ success | 6.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46224756623) |
-| Broadcaster | ✓ success | 6.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46225583408) |
-| Closer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47538531580) |
-| Auditor+Analyst | ✓ success | 5.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46464122222) |
-| Cartographer | ✓ success | 5.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46471690257) |
-| Watcher | ✓ success | 6.1d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46275335084) |
-| Oracle | ✓ success | 3.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46816253096) |
-| Merge-watch | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47540031098) |
-| PR gate | ✗ failure | 0.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47489942611) |
-| Dashboard | ✓ success | 4.9d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46485894793) |
+| Scout | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47607303283) |
+| Writer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47608145666) |
+| Broadcaster | · in_progress | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47609010443) |
+| Closer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47607907808) |
+| Auditor+Analyst | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46464122222) |
+| Cartographer | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46471690257) |
+| Watcher | ✓ success | 6.6d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46275335084) |
+| Oracle | ✓ success | 4.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46816253096) |
+| Merge-watch | ✓ success | 0.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47540031098) |
+| PR gate | ✗ failure | 0.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47562884641) |
+| Dashboard | ✓ success | 5.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46485894793) |
 
 ## ✓ Fine
 
