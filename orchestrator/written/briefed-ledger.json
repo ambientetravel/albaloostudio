@@ -1,7 +1,7 @@
 {
  "_comment": "Every (domain, keyword) Agent 1 has already emitted a brief for. Agent 1 reads this at the start of a run and skips any keyword briefed within the cooldown window, so it moves to NEW gaps instead of re-proposing the same ten every week. Seeded 31 Aug 2026 from run history — 53 briefs collapsed to the distinct keywords below.",
  "cooldown_days": 45,
- "updated_at": "2026-11-29T04:25:28+00:00",
+ "updated_at": "2026-12-06T04:25:11+00:00",
  "entries": [
   {
    "domain": "cruise24.me",
@@ -37,14 +37,6 @@
   },
   {
    "domain": "exploreorient.com",
-   "query": "Caucasus multi-country itinerary",
-   "first_briefed": "2026-09-18T12:45:28+00:00",
-   "last_briefed": "2026-11-29T04:20:18+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/caucasus-multi-country-itinerary"
-  },
-  {
-   "domain": "exploreorient.com",
    "query": "Central Asia visa guide for travellers",
    "first_briefed": "2026-09-18T14:03:33+00:00",
    "last_briefed": "2026-11-29T04:20:18+00:00",
@@ -70,10 +62,10 @@
   {
    "domain": "cruise24.me",
    "query": "European river cruise first time guide",
-   "first_briefed": "2026-10-11T04:24:02+00:00",
-   "last_briefed": "2026-11-29T04:25:28+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/european-river-cruise-first-time-guide"
+   "first_briefed": "2026-12-06T04:25:11+00:00",
+   "last_briefed": "2026-12-06T04:25:11+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/guides/first-time-european-river-cruise-guide.html"
   },
   {
    "domain": "ambientetravel.com",
@@ -93,6 +85,14 @@
   },
   {
    "domain": "boutimar.com",
+   "query": "Iran tourist visa requirements guide",
+   "first_briefed": "2026-12-06T04:17:15+00:00",
+   "last_briefed": "2026-12-06T04:17:15+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/iran-tourist-visa-requirements"
+  },
+  {
+   "domain": "boutimar.com",
    "query": "Iranian food dishes to try",
    "first_briefed": "2026-10-06T09:28:03+00:00",
    "last_briefed": "2026-10-06T09:28:03+00:00",
@@ -106,6 +106,14 @@
    "last_briefed": "2026-10-18T04:17:31+00:00",
    "times_briefed": 1,
    "target_url_path": "/isfahan-or-shiraz-which-to-visit"
+  },
+  {
+   "domain": "exploreorient.com",
+   "query": "Kakheti wine region guide Georgia",
+   "first_briefed": "2026-12-06T04:20:23+00:00",
+   "last_briefed": "2026-12-06T04:20:23+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/guides-kakheti-wine-region-georgia"
   },
   {
    "domain": "exploreorient.com",
@@ -158,10 +166,18 @@
   {
    "domain": "cruise24.me",
    "query": "Persian Gulf cruise from Dubai guide",
-   "first_briefed": "2026-10-11T04:24:02+00:00",
-   "last_briefed": "2026-11-29T04:25:28+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/persian-gulf-cruises-from-dubai"
+   "first_briefed": "2026-12-06T04:25:11+00:00",
+   "last_briefed": "2026-12-06T04:25:11+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/guides/persian-gulf-cruise-from-dubai-guide.html"
+  },
+  {
+   "domain": "exploreorient.com",
+   "query": "Samarkand or Bukhara which to visit",
+   "first_briefed": "2026-12-06T04:20:23+00:00",
+   "last_briefed": "2026-12-06T04:20:23+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/guides-samarkand-or-bukhara-comparison"
   },
   {
    "domain": "cruise24.me",
@@ -190,10 +206,10 @@
   {
    "domain": "cruise24.me",
    "query": "Star Clippers tall ship cruise guide",
-   "first_briefed": "2026-11-29T04:25:28+00:00",
-   "last_briefed": "2026-11-29T04:25:28+00:00",
+   "first_briefed": "2026-12-06T04:25:11+00:00",
+   "last_briefed": "2026-12-06T04:25:11+00:00",
    "times_briefed": 1,
-   "target_url_path": "/star-clippers-tall-ship-cruise-guide"
+   "target_url_path": "/guides/star-clippers-tall-ship-cruise-guide.html"
   },
   {
    "domain": "boutimar.com",
@@ -210,14 +226,6 @@
    "last_briefed": "2026-10-25T04:21:44+00:00",
    "times_briefed": 1,
    "target_url_path": "/journal/tehran-to-isfahan-by-train/"
-  },
-  {
-   "domain": "exploreorient.com",
-   "query": "Uzbekistan cultural tour guide",
-   "first_briefed": "2026-09-18T12:45:28+00:00",
-   "last_briefed": "2026-11-29T04:20:18+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/uzbekistan-cultural-tour-guide"
   },
   {
    "domain": "cruise24.me",
@@ -402,22 +410,6 @@
    "last_briefed": "2026-10-18T04:22:02+00:00",
    "times_briefed": 1,
    "target_url_path": "/journal/guides-bahrain-pearling-path/"
-  },
-  {
-   "domain": "exploreorient.com",
-   "query": "best time to visit Central Asia",
-   "first_briefed": "2026-09-18T12:45:28+00:00",
-   "last_briefed": "2026-11-29T04:20:18+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/best-time-to-visit-central-asia"
-  },
-  {
-   "domain": "boutimar.com",
-   "query": "birdwatching in Iran best places",
-   "first_briefed": "2026-11-29T04:17:06+00:00",
-   "last_briefed": "2026-11-29T04:17:06+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/journal/birdwatching-in-iran-best-places/"
   },
   {
    "domain": "boutimar.com",
@@ -764,6 +756,14 @@
    "target_url_path": "/marrakech-instagrammable-filming-location-after-2026-07-30"
   },
   {
+   "domain": "boutimar.com",
+   "query": "money and payment cards in Iran",
+   "first_briefed": "2026-12-06T04:17:15+00:00",
+   "last_briefed": "2026-12-06T04:17:15+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/money-and-payment-cards-in-iran"
+  },
+  {
    "domain": "exploreorient.com",
    "query": "musandam fjords dhow cruise guide",
    "first_briefed": "2026-10-11T04:19:23+00:00",
@@ -826,14 +826,6 @@
    "last_briefed": "2026-09-20T09:18:27+00:00",
    "times_briefed": 1,
    "target_url_path": "/experience/nomadic-tribal/"
-  },
-  {
-   "domain": "cruise24.me",
-   "query": "small ship cruise Croatia Adriatic",
-   "first_briefed": "2026-10-04T10:37:52+00:00",
-   "last_briefed": "2026-11-29T04:25:28+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/small-ship-cruises-croatia-adriatic"
   },
   {
    "domain": "boutimar.com",
@@ -916,12 +908,20 @@
    "target_url_path": "/blog/msc-yacht-club-amenities/"
   },
   {
+   "domain": "boutimar.ir",
+   "query": "انتخاب کابین کشتی کروز",
+   "first_briefed": "2026-12-06T04:19:20+00:00",
+   "last_briefed": "2026-12-06T04:19:20+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/cruise-cabin-selection-guide"
+  },
+  {
    "domain": "cruise24.ir",
    "query": "انتخاب کشتی مناسب در ناوگان MSC",
-   "first_briefed": "2026-09-27T10:04:56+00:00",
-   "last_briefed": "2026-11-29T04:24:07+00:00",
-   "times_briefed": 2,
-   "target_url_path": "/blog/choosing-the-right-msc-cruise-ship/"
+   "first_briefed": "2026-12-06T04:24:16+00:00",
+   "last_briefed": "2026-12-06T04:24:16+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/msc-cruises-fleet-ship-selection-guide/"
   },
   {
    "domain": "boutimar.ir",
@@ -950,10 +950,10 @@
   {
    "domain": "boutimar.ir",
    "query": "بهترین زمان سفر دریایی به فیوردهای نروژ",
-   "first_briefed": "2026-11-29T04:19:15+00:00",
-   "last_briefed": "2026-11-29T04:19:15+00:00",
+   "first_briefed": "2026-12-06T04:19:20+00:00",
+   "last_briefed": "2026-12-06T04:19:20+00:00",
    "times_briefed": 1,
-   "target_url_path": "/norwegian-fjords-best-time-to-cruise"
+   "target_url_path": "/best-time-norway-fjords-cruise"
   },
   {
    "domain": "boutimar.ir",
@@ -962,6 +962,14 @@
    "last_briefed": "2026-11-01T04:18:32+00:00",
    "times_briefed": 1,
    "target_url_path": "/best-time-for-persian-gulf-cruise"
+  },
+  {
+   "domain": "cruise24.ir",
+   "query": "بهترین مسیر کروز مدیترانه برای بار اول",
+   "first_briefed": "2026-12-06T04:24:16+00:00",
+   "last_briefed": "2026-12-06T04:24:16+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/mediterranean-cruise-first-timer-route-guide/"
   },
   {
    "domain": "cruisebaz.com",
@@ -978,6 +986,14 @@
    "last_briefed": "2026-10-18T04:19:21+00:00",
    "times_briefed": 1,
    "target_url_path": "/celestyal-journey-vs-discovery"
+  },
+  {
+   "domain": "cruise24.ir",
+   "query": "تفاوت ویزای کروز ترکیه با کروز یونان برای ایرانیان",
+   "first_briefed": "2026-12-06T04:24:16+00:00",
+   "last_briefed": "2026-12-06T04:24:16+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/turkey-vs-greece-cruise-visa-guide/"
   },
   {
    "domain": "cruise24.ir",
@@ -1002,6 +1018,14 @@
    "last_briefed": "2026-10-11T04:20:30+00:00",
    "times_briefed": 1,
    "target_url_path": "/river-cruise-vs-ocean-cruise"
+  },
+  {
+   "domain": "cruisebaz.com",
+   "query": "تور کروز رودخانه‌ای اروپا همراه با پیاده‌روی",
+   "first_briefed": "2026-12-06T04:22:04+00:00",
+   "last_briefed": "2026-12-06T04:22:04+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/walking-river-cruises-europe"
   },
   {
    "domain": "cruisebaz.com",
@@ -1034,14 +1058,6 @@
    "last_briefed": "2026-11-22T04:22:50+00:00",
    "times_briefed": 1,
    "target_url_path": "/blog/seasickness-prevention-guide/"
-  },
-  {
-   "domain": "cruise24.ir",
-   "query": "راهنمای انتخاب کابین کشتی کروز",
-   "first_briefed": "2026-11-29T04:24:07+00:00",
-   "last_briefed": "2026-11-29T04:24:07+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/cruise-cabin-selection-guide/"
   },
   {
    "domain": "cruise24.ir",
@@ -1164,6 +1180,14 @@
    "target_url_path": "/italy-vs-greece-cruise-comparison"
   },
   {
+   "domain": "boutimar.ir",
+   "query": "کروز بدون ویزای شنگن برای ایرانیان",
+   "first_briefed": "2026-12-06T04:19:20+00:00",
+   "last_briefed": "2026-12-06T04:19:20+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/visa-free-cruises-for-iranians"
+  },
+  {
    "domain": "cruisebaz.com",
    "query": "کروز رودخانه دانوب از بوداپست تا وین",
    "first_briefed": "2026-10-18T04:26:06+00:00",
@@ -1238,10 +1262,10 @@
   {
    "domain": "boutimar.ir",
    "query": "کروز زمستانی جزایر قناری و مادیرا",
-   "first_briefed": "2026-11-29T04:19:15+00:00",
-   "last_briefed": "2026-11-29T04:19:15+00:00",
+   "first_briefed": "2026-12-06T04:19:20+00:00",
+   "last_briefed": "2026-12-06T04:19:20+00:00",
    "times_briefed": 1,
-   "target_url_path": "/canary-islands-madeira-winter-cruise"
+   "target_url_path": "/winter-cruise-canary-islands-madeira"
   },
   {
    "domain": "boutimar.ir",
@@ -1277,9 +1301,9 @@
   },
   {
    "domain": "cruise24.ir",
-   "query": "کروز یونان یا ترکیه کدام بهتر",
-   "first_briefed": "2026-11-29T04:24:07+00:00",
-   "last_briefed": "2026-11-29T04:24:07+00:00",
+   "query": "کروز یونان یا ترکیه کدام بهتر است",
+   "first_briefed": "2026-12-06T04:24:16+00:00",
+   "last_briefed": "2026-12-06T04:24:16+00:00",
    "times_briefed": 1,
    "target_url_path": "/blog/greece-vs-turkey-cruise-comparison/"
   },
