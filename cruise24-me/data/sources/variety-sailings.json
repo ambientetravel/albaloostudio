@@ -1,7 +1,7 @@
 {
  "_about": "Variety Cruises sailings read from varietycruises.com cruise pages (the line's own booking data). priceFrom = cheapest cabin category with cabins left, EUR per person, port charges excluded; soldOut when none are left.",
  "source": "Variety Cruises",
- "synced": "2026-11-29",
+ "synced": "2026-12-06",
  "sailings": [
   {
    "id": "VAR-antiquity-to-byzantium-canal-crossing",
@@ -1269,14 +1269,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-05",
-     "code": "CVERHV261205",
-     "ship": "Harmony V",
-     "nights": 7,
-     "priceFrom": 3350,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-12",
      "code": "CVERHV261212",
      "ship": "Harmony V",
@@ -2167,14 +2159,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-05",
-     "code": "SEY261205D5",
-     "ship": "Pegasus",
-     "nights": 4,
-     "priceFrom": 2600,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-12",
      "code": "SEY261212D5",
      "ship": "Pegasus",
@@ -2609,14 +2593,6 @@
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-05",
-     "code": "SEY261205D7",
-     "ship": "Pegasus",
-     "nights": 7,
-     "priceFrom": 3600,
-     "soldOut": false
-    },
     {
      "date": "2026-12-12",
      "code": "SEY261212D7",
@@ -3446,14 +3422,6 @@
     "Starlink Wi-Fi (available at charge)."
    ],
    "departures": [
-    {
-     "date": "2026-12-04",
-     "code": "TAH7D261204",
-     "ship": "Panorama II",
-     "nights": 7,
-     "priceFrom": 2550,
-     "soldOut": false
-    },
     {
      "date": "2026-12-11",
      "code": "TAH7D261211",
