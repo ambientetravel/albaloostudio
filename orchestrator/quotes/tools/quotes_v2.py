@@ -102,14 +102,15 @@ cover = f"""<h1>راهنمای فروش و پرداخت — MSC ژوئن ۲۰۲�
 <li><b>عوارض بندر:</b> صفحهٔ mscbook جدا ننوشته است. در CruiseMaster صریحاً داخل قیمت است. <b>در صفحهٔ رزرو mscbook چک کنید</b>؛ اگر جدا اضافه شد، به آقای مظفری خبر بدهید چون قیمت مسافر باید اصلاح شود.</li>
 <li><b>سطح تجربه</b> (<span class='lat'>Bella / Fantastica</span>) در mscbook دیده نشد. CruiseMaster «Fantastica» است.</li></ul>
 <h2>پرداخت — مراحل برای اطلاع حسابداری</h2>
-<ol><li>مسافر قیمت را تأیید کرد → بهناز به آقای مظفری خبر می‌دهد. <b>رزرو در mscbook را فقط حساب آژانس انجام می‌دهد</b> (نیک‌آفرید رزرو نمی‌کند).</li>
-<li>بعد از رزرو، mscbook یک <b>شمارهٔ رزرو</b> و <b>تأییدیه/فاکتور</b> با مبلغ قابل پرداخت و مهلت پرداخت می‌دهد. <b>مبلغ و حساب گیرنده را از همان تأییدیه بردارید</b>، نه از این برگه.</li>
-<li>برای هر رزرو، فرم صفحهٔ همان سفر را پر کنید و همراه تأییدیهٔ mscbook و رسید پول مسافر برای حسابداری بفرستید.</li>
-<li>قانون شرکت: پرداخت به MSC فقط از حساب شرکت اروپایی یا ترکیه (<span class='lat'>Ambiente</span>)، <b>هرگز از ایران و هرگز به دلار از مسیر آمریکا</b>.</li></ol>
-<div class='box'>تکمیل توسط آقای مظفری (هنوز مشخص نشده):<br>
-شرکت پرداخت‌کننده به MSC: <span class='blank'></span> &nbsp; حساب بانکی پرداخت‌کننده: <span class='blank'></span><br>
-ایمیل/مسئول حسابداری: <span class='blank'></span> &nbsp; نام آژانس روی حساب mscbook: <span class='blank'></span></div>"""
-pages = [ipage(cover, 'Guide · 6 December 2026')]
+<table><tr><th style='width:30%'>مرحله</th><th style='width:14%'>چه کسی</th><th>چطور</th></tr>
+<tr><td><b>۱. پرداخت مسافر به ما</b><br>مسافر خارج از ایران</td><td>مسافر</td><td><b>کارت اعتباری</b> یا <b>حوالهٔ بانکی</b> به حساب شرکت ما (<span class='lat'>ATZ Ambiente Turizm</span> یا <span class='lat'>Ambiente Tours GmbH</span>).</td></tr>
+<tr><td><b>۱. پرداخت مسافر به ما</b><br>مسافر داخل ایران</td><td>مسافر → بهناز</td><td><b>یورو نقد</b> در دفتر تهران (بهناز رسید می‌دهد)، <b>یا</b> حواله از طریق صرافی؛ مسافر <b>کپی رسید حواله</b> را به بهناز در دفتر تهران می‌دهد.</td></tr>
+<tr><td><b>۲. رزرو</b></td><td>حساب آژانس</td><td>رزرو در mscbook. mscbook شمارهٔ رزرو و تأییدیه با مبلغ و مهلت پرداخت می‌دهد. (نیک‌آفرید رزرو نمی‌کند.)</td></tr>
+<tr><td><b>۳. پرداخت ما به MSC</b></td><td>شرکت ما</td><td>از <b><span class='lat'>ATZ Ambiente Turizm</span> (ترکیه)</b> یا <b><span class='lat'>Ambiente Tours GmbH</span> (آلمان)</b>، طبق نظر آقای مظفری برای هر رزرو. مبلغ و حساب گیرنده را <b>از تأییدیهٔ mscbook</b> بردارید.</td></tr>
+<tr><td><b>۴. مدارک برای حسابداری</b></td><td>بهناز</td><td>فرم صفحهٔ همان سفر + تأییدیهٔ mscbook + رسید پول مسافر (رسید نقدی، رسید کارت، یا کپی حوالهٔ بانکی/صرافی).</td></tr></table>
+<div class='box'>هیچ پرداختی از حساب‌های ایران به MSC انجام نمی‌شود؛ پرداخت به MSC فقط از <span class='lat'>ATZ</span> یا <span class='lat'>Ambiente Tours GmbH</span>.</div>"""
+_i = cover.index("<h2>پرداخت — مراحل")
+pages = [ipage(cover[:_i], 'Guide · 6 December 2026'), ipage("<h1>پرداخت و حسابداری — MSC ژوئن ۲۰۲۷</h1>" + cover[_i:], 'Payment · 6 December 2026')]
 for s in S:
     b = BUY[s['key']]; per = 84 if s['n']==7 else 117
     rows = ''
@@ -128,9 +129,10 @@ for s in S:
 <h2>فرم پرداخت برای حسابداری</h2>
 <div class='box'>
 نام مسافران: <span class='blank'></span> &nbsp; کابین انتخاب‌شده: <span class='blank'></span><br>
-مبلغ دریافتی از مسافر (یورو): <span class='blank'></span> &nbsp; تاریخ و روش دریافت: <span class='blank'></span><br>
+مبلغ دریافتی از مسافر (یورو): <span class='blank'></span> &nbsp; تاریخ دریافت: <span class='blank'></span><br>
+روش دریافت: ☐ کارت اعتباری &nbsp; ☐ حوالهٔ بانکی &nbsp; ☐ یورو نقد (دفتر تهران) &nbsp; ☐ حواله از صرافی (کپی ضمیمه)<br>
 شمارهٔ رزرو mscbook: <span class='blank'></span> &nbsp; مبلغ پرداختی به MSC طبق تأییدیه: <span class='blank'></span><br>
-مهلت پرداخت به MSC: <span class='blank'></span> &nbsp; پرداخت از حساب: <span class='blank'></span><br>
+مهلت پرداخت به MSC: <span class='blank'></span><br>پرداخت به MSC از: ☐ <span class='lat'>ATZ Ambiente Turizm</span> &nbsp; ☐ <span class='lat'>Ambiente Tours GmbH</span> &nbsp; تاریخ پرداخت: <span class='blank'></span><br>
 سود این رزرو (دریافتی − پرداختی): <span class='blank'></span> &nbsp; امضای بهناز: <span class='blank'></span></div>
 <h2>شرایط کنسلی (CruiseMaster، MSC تا ۱۵ شب — برای mscbook از تأییدیه چک شود)</h2>
 <div>۶۰ روز یا بیشتر: ۶۵ دلار هر نفر · ۵۹–۳۰ روز: ۲۵٪ · ۲۹–۲۲ روز: ۴۰٪ · ۲۱–۱۵ روز: ۶۰٪ · ۱۴–۶ روز: ۸۰٪ · ۵ روز یا کمتر / عدم حضور: ۱۰۰٪</div>"""
