@@ -310,8 +310,21 @@ def build(token: str, bridge_token: str) -> dict:
                     " — BRIDGE_GH_TOKEN lacks these repos")
 
     # ── 6. the gate's own honesty ─────────────────────────────────────
+    # An expired or revoked token answers 401 on every call, which looks the same as
+    # missing repo scope from the PR list alone. Ask GitHub who the token is, once,
+    # so the report names the real fix (5 Dec 2026: the PAT expired, the report said
+    # "fix repository access").
+    token_dead = False
+    if bridge_token:
+        code, _ = _curl(f"{API}/user", bridge_token)
+        token_dead = code == 401
+    if token_dead:
+        critical.append("**BRIDGE_GH_TOKEN expired or was revoked** (GitHub 401) — the PR gate "
+                        "can't read any repo. Regenerate the fine-grained token at "
+                        "github.com/settings/personal-access-tokens, then update the "
+                        "BRIDGE_GH_TOKEN secret in ambientetravel/albaloostudio.")
     g = runs.get("PR gate — compliance review across the bridge")
-    if g and g["conclusion"] == "failure":
+    if g and g["conclusion"] == "failure" and not token_dead:
         critical.append("**PR gate could not read any repo** — no PR was reviewed. "
                         "Fix BRIDGE_GH_TOKEN's repository access.")
 
