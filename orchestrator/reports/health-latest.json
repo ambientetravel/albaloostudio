@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T04:36+00:00",
+ "generated": "2026-12-06T04:37+00:00",
  "critical": [
   "**PR gate could not read any repo** — no PR was reviewed. Fix BRIDGE_GH_TOKEN's repository access."
  ],
@@ -50,7 +50,7 @@
   },
   {
    "agent": "Broadcaster",
-   "result": "in_progress",
+   "result": "success",
    "age_days": 0.0,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/47609010443",
    "run": 85
