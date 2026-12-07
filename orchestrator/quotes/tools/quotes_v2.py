@@ -106,9 +106,9 @@ cover = f"""<h1>راهنمای فروش و پرداخت — MSC ژوئن ۲۰۲�
 <tr><td><b>۱. پرداخت مسافر به ما</b><br>مسافر خارج از ایران</td><td>مسافر</td><td><b>کارت اعتباری</b> یا <b>حوالهٔ بانکی</b> به حساب شرکت ما (<span class='lat'>ATZ Ambiente Turizm</span> یا <span class='lat'>Ambiente Tours GmbH</span>).</td></tr>
 <tr><td><b>۱. پرداخت مسافر به ما</b><br>مسافر داخل ایران</td><td>مسافر → بهناز</td><td><b>یورو نقد</b> در دفتر تهران (بهناز رسید می‌دهد)، <b>یا</b> حواله از طریق صرافی؛ مسافر <b>کپی رسید حواله</b> را به بهناز در دفتر تهران می‌دهد.</td></tr>
 <tr><td><b>۲. رزرو</b></td><td>حساب آژانس</td><td>رزرو در mscbook. mscbook شمارهٔ رزرو و تأییدیه با مبلغ و مهلت پرداخت می‌دهد. (نیک‌آفرید رزرو نمی‌کند.)</td></tr>
-<tr><td><b>۳. پرداخت ما به MSC</b></td><td>شرکت ما</td><td>از <b><span class='lat'>ATZ Ambiente Turizm</span> (ترکیه)</b> یا <b><span class='lat'>Ambiente Tours GmbH</span> (آلمان)</b>، طبق نظر آقای مظفری برای هر رزرو. مبلغ و حساب گیرنده را <b>از تأییدیهٔ mscbook</b> بردارید.</td></tr>
+<tr><td><b>۳. پرداخت ما به MSC</b></td><td>شرکت ما</td><td>معمولاً <b><span class='lat'>ATZ Ambiente Turizm</span> (ترکیه)</b> خریدار است: درخواست را به <b><span class='lat'>Ambiente Tours GmbH</span> (آلمان، آقای سیروس نوری‌شاد)</b> می‌دهد، شرکت آلمان از MSC رزرو می‌کند و به MSC می‌پردازد، و ATZ مبلغ را به شرکت آلمان می‌پردازد. قاعده: هر شرکتی که پول مسافر را دریافت کرده، به شرکت دیگر پرداخت می‌کند. مبلغ را از تأییدیهٔ MSC بردارید.</td></tr>
 <tr><td><b>۴. مدارک برای حسابداری</b></td><td>بهناز</td><td>فرم صفحهٔ همان سفر + تأییدیهٔ mscbook + رسید پول مسافر (رسید نقدی، رسید کارت، یا کپی حوالهٔ بانکی/صرافی).</td></tr></table>
-<div class='box'>هیچ پرداختی از حساب‌های ایران به MSC انجام نمی‌شود؛ پرداخت به MSC فقط از <span class='lat'>ATZ</span> یا <span class='lat'>Ambiente Tours GmbH</span>.</div>"""
+<div class='box'>هیچ پرداختی از حساب‌های ایران به MSC انجام نمی‌شود؛ پرداخت به MSC فقط از طریق <span class='lat'>ATZ</span> ← <span class='lat'>Ambiente Tours GmbH</span>.</div>"""
 _i = cover.index("<h2>پرداخت — مراحل")
 pages = [ipage(cover[:_i], 'Guide · 6 December 2026'), ipage("<h1>پرداخت و حسابداری — MSC ژوئن ۲۰۲۷</h1>" + cover[_i:], 'Payment · 6 December 2026')]
 for s in S:
@@ -132,7 +132,7 @@ for s in S:
 مبلغ دریافتی از مسافر (یورو): <span class='blank'></span> &nbsp; تاریخ دریافت: <span class='blank'></span><br>
 روش دریافت: ☐ کارت اعتباری &nbsp; ☐ حوالهٔ بانکی &nbsp; ☐ یورو نقد (دفتر تهران) &nbsp; ☐ حواله از صرافی (کپی ضمیمه)<br>
 شمارهٔ رزرو mscbook: <span class='blank'></span> &nbsp; مبلغ پرداختی به MSC طبق تأییدیه: <span class='blank'></span><br>
-مهلت پرداخت به MSC: <span class='blank'></span><br>پرداخت به MSC از: ☐ <span class='lat'>ATZ Ambiente Turizm</span> &nbsp; ☐ <span class='lat'>Ambiente Tours GmbH</span> &nbsp; تاریخ پرداخت: <span class='blank'></span><br>
+مهلت پرداخت به MSC: <span class='blank'></span><br>پرداخت ATZ به GmbH: تاریخ و مبلغ <span class='blank'></span> &nbsp; پرداخت GmbH به MSC: ☐ انجام شد &nbsp; تاریخ پرداخت: <span class='blank'></span><br>
 سود این رزرو (دریافتی − پرداختی): <span class='blank'></span> &nbsp; امضای بهناز: <span class='blank'></span></div>
 <h2>شرایط کنسلی (CruiseMaster، MSC تا ۱۵ شب — برای mscbook از تأییدیه چک شود)</h2>
 <div>۶۰ روز یا بیشتر: ۶۵ دلار هر نفر · ۵۹–۳۰ روز: ۲۵٪ · ۲۹–۲۲ روز: ۴۰٪ · ۲۱–۱۵ روز: ۶۰٪ · ۱۴–۶ روز: ۸۰٪ · ۵ روز یا کمتر / عدم حضور: ۱۰۰٪</div>"""
