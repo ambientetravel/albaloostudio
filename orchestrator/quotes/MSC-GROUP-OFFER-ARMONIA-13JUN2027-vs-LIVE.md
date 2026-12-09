@@ -67,3 +67,18 @@ Cyrus/MSC must confirm both.
    - (d) balcony alternatives: another June Adriatic date or ship
    - (e) the answer on missed-ship insurance
 3. If yes: the GmbH signs, fills in points 8 + 9 (tour leader: no) and returns it to MSC Munich by Fri 11 Dec.
+
+## Profit scenarios (added 9 Dec, selling at public price)
+
+18 clients in 4×OM1 + 5×OM2 at €1,348 / €1,358 bring in **€24,364** from clients. Commission is 16% of the cruise portion: about **€3,152**. The free-cabin credit (C) is assumed to be worth €1,916–2,434; MSC must confirm.
+
+| Case | Profit |
+|---|---|
+| 18 pay, free cabin unused | **≈ €3,150** |
+| 18 pay + free cabin sold to 2 extra clients (10th cabin: OO at €1,288 or OM at €1,348), we pay the upgrade over C + €182 service fee | **≈ €5,070–5,590** |
+| "16+2": free cabin is one of the 9 (16 pay MSC, 18 pay us) | **≈ €4,720–5,240** |
+| For comparison: net + €84 rule | €1,512 |
+
+Before gross profit is counted:
+- Not yet deducted: bank or exchange fees, the GmbH/ATZ split, taxes.
+- Question for MSC: is the free cabin a 10th cabin on top of 18 payers (18+2), or the 9th inside the 18 (16+2)? The allotment has 10 cabins (4+5+1), so a 10th cabin fits.
