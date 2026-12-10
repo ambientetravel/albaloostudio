@@ -134,6 +134,8 @@ def main():
           '❌ Not included: flights, hotel, visa, insurance, drinks, excursions']
     if sch: L.append('🛂 Schengen visa required (' + ', '.join(EN.get(k, k) for k in sch) + ')')
     if other: L.append('🛂 Also check entry for: ' + ', '.join(EN.get(k, k) for k in other))
+    link = f"https://boutimar.ir/journey.html?id={c['id']}"
+    L += ['', f"🔗 Details and photos: {link}"]
     L += ['', f"⏳ This offer is valid until the end of office hours today, {today:%a %d %b %Y}.",
           '📄 To book we need passport copies of all travellers and the visas required for this route.',
           'Prices are subject to availability at the time of booking.']
@@ -153,6 +155,7 @@ def main():
           '❌ شامل نیست: بلیت هواپیما، هتل، ویزا، بیمه، نوشیدنی، گشت‌های ساحلی']
     if sch: F.append('🛂 ویزای شنگن لازم است (' + '، '.join(sch) + ')')
     if other: F.append('🛂 شرایط ورود این کشورها هم باید بررسی شود: ' + '، '.join(other))
+    F += ['', f"🔗 جزئیات و عکس‌ها: {link}"]
     F += ['', f"⏳ این پیشنهاد تا پایان ساعت کاری امروز، {fa_date(today)}، معتبر است.",
           '📄 برای رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
           'قیمت‌ها تا زمان رزرو بسته به ظرفیت است.']
