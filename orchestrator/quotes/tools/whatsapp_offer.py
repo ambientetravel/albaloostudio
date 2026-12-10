@@ -119,7 +119,7 @@ def main():
     other = [k for k in countries if k not in SCHENGEN and k not in NO_VISA_IRAN]
 
     # ---------- English ----------
-    L = [f"Hello {a.name}," if a.name else 'Hello,', 'Here is our cruise offer for you:', '',
+    L = [f"Hello {a.name}," if a.name else 'Hello,', 'This is an OFFER, not yet a booking:', '',
          f"🚢 {c['ship']} – {n} nights", f"📅 {dep:%a %d %b %Y} – {ret:%a %d %b %Y}", '', '🗺 Day by day:']
     for i, p in enumerate(en_ports):
         p = 'At sea' if p == 'Cruising Day' else p
@@ -138,10 +138,12 @@ def main():
     link = f"https://boutimar.ir/journey.html?id={c['id']}"
     L += ['', f"🔗 Details and photos: {link}"]
     L += ['', f"⏳ This offer is valid until the end of office hours today, {today:%a %d %b %Y}.",
-          '📄 To book we need passport copies of all travellers and the visas required for this route.',
+          '📝 To hold a cabin for you on option while you decide, please send each traveller\'s details exactly as in the passport:',
+          '   full name (Latin, as in passport) · date of birth · nationality · passport number and expiry date',
+          '📄 To confirm the booking we then need passport copies of all travellers and the visas required for this route.',
           'Prices are subject to availability at the time of booking.']
     # ---------- Persian ----------
-    F = [f"سلام {a.name_fa}،" if a.name_fa else 'سلام،', 'پیشنهاد کروز برای شما:', '',
+    F = [f"سلام {a.name_fa}،" if a.name_fa else 'سلام،', 'این یک «پیشنهاد» است و هنوز رزرو قطعی نیست:', '',
          f"🚢 {c['ship']} – {fa_num(n)} شب",
          f"📅 {fa_date(dep)} تا {fa_date(ret)} ({j_date(dep)} تا {j_date(ret)})", '', '🗺 برنامهٔ روزبه‌روز:']
     for i, p in enumerate(fa_ports):
@@ -158,7 +160,9 @@ def main():
     if other: F.append('🛂 شرایط ورود این کشورها هم باید بررسی شود: ' + '، '.join(other))
     F += ['', f"🔗 جزئیات و عکس‌ها: {link}"]
     F += ['', f"⏳ این پیشنهاد تا پایان ساعت کاری امروز، {fa_date(today)}، معتبر است.",
-          '📄 برای رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
+          '📝 برای اینکه تا زمان تصمیم نهایی، یک کابین به‌صورت «آپشن» (رزرو موقت) برایتان نگه داریم، لطفاً مشخصات هر مسافر را دقیقاً مطابق پاسپورت بفرستید:',
+          '   نام و نام خانوادگی (به لاتین، مانند پاسپورت) · تاریخ تولد · ملیت · شماره و تاریخ انقضای پاسپورت',
+          '📄 برای قطعی کردن رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
           'قیمت‌ها تا زمان رزرو بسته به ظرفیت است.']
     print('\n'.join(L)); print('\n---\n'); print('\n'.join(F))
     print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{add}"
