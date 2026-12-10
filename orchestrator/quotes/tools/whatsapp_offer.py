@@ -102,7 +102,8 @@ def main():
     today = dt.date.fromisoformat(a.today) if a.today else dt.date.today()
     site = c['priceByDate'][a.date]
     uplift = 1.0 if c.get('siteMarkup') else 1.10   # if the site already carries the +10%, don't add it twice
-    pp = a.pp_override if a.pp_override else math.ceil(site * uplift) + margin(n)
+    add = 0 if c.get('siteMargin') else margin(n)   # site already carries our EUR 84 -> add nothing
+    pp = a.pp_override if a.pp_override else math.ceil(site * uplift) + add
     pp = int(math.ceil(pp)); total = pp * a.adults
     en_ports = [p.strip() for p in c['summary'].split(' - ')]
     fa_ports = c.get('ports') or en_ports
@@ -160,7 +161,7 @@ def main():
           '📄 برای رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
           'قیمت‌ها تا زمان رزرو بسته به ظرفیت است.']
     print('\n'.join(L)); print('\n---\n'); print('\n'.join(F))
-    print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{margin(n)}"
+    print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{add}"
           f"{' · OVERRIDE' if a.pp_override else ''} = €{pp} pp · {'dated' if dated else 'UNDATED: port count != nights+1'}"
           f"{' · unknown ports: ' + ', '.join(unknown) if unknown else ''}", file=sys.stderr)
 
