@@ -2,8 +2,9 @@
 """NikAfarid WhatsApp offer from our own site feed (boutimar.ir / book.cruise24.ir).
 
 Rule (Alireza, 10 Dec 2026): no mscbook / CruiseMaster check per enquiry.
-  price per person = ceil(site price x 1.10) + margin
-  margin = EUR 84 (7N), EUR 117 (9N), otherwise EUR 12 per night
+  price per person = ceil(site price x 1.10) + EUR 84 (flat, every length)
+  When mscbook and CruiseMaster were both checked: offer = the HIGHER of the two + EUR 84
+  (pass it as --pp-override); the buying price is settled at booking.
 Site price = CruiseHost "from" price: per person, cheapest available cabin, two sharing.
 Offer is valid until the end of today's office hours. Booking needs passport copies
 of all travellers and the visas the route requires.
@@ -71,7 +72,7 @@ def j_date(d):
 
 
 def margin(n):
-    return {7: 84, 9: 117}.get(n, 12 * n)
+    return 84   # Alireza 10 Dec 2026: always EUR 84 pp, any length, any source
 
 
 def load_feed(path):
