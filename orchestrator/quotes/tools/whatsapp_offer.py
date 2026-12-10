@@ -135,8 +135,14 @@ def main():
           '❌ Not included: flights, hotel, visa, insurance, drinks, excursions']
     if sch: L.append('🛂 Schengen visa required (' + ', '.join(EN.get(k, k) for k in sch) + ')')
     if other: L.append('🛂 Also check entry for: ' + ', '.join(EN.get(k, k) for k in other))
-    link = f"https://boutimar.ir/journey.html?id={c['id']}"
-    L += ['', f"🔗 Details and photos: {link}"]
+    # &d= pins the departure: journey.html groups every sailing of the same loop and
+    # used to open on the EARLIEST date (Behnaz, 10 Dec: Simin's 28 Dec link showed 12 Dec)
+    link = f"https://boutimar.ir/journey.html?id={c['id']}&d={dep:%Y-%m-%d}"
+    # MSC notice (Behnaz screenshot, 10 Dec 2026): from 1 Jul 2026 Japan charges JPY 3,000 pp
+    # on every departure from Japan by sea or air, billed on board to the Cruise Card; under-2s exempt
+    japan = 'ژاپن' in countries
+    if japan: L.append('🇯🇵 Japan international tourist tax: JPY 3,000 per person, charged on board to your Cruise Card (not in the price; children under 2 exempt)')
+    L += ['', f"🔗 Details and photos (departure {dep:%d %b %Y}): {link}"]
     L += ['', f"⏳ This offer is valid until the end of office hours today, {today:%a %d %b %Y}.",
           '📝 To hold a cabin for you on option while you decide, please send each traveller\'s details exactly as in the passport:',
           '   full name (Latin, as in passport) · date of birth · nationality · passport number and expiry date',
@@ -158,7 +164,8 @@ def main():
           '❌ شامل نیست: بلیت هواپیما، هتل، ویزا، بیمه، نوشیدنی، گشت‌های ساحلی']
     if sch: F.append('🛂 ویزای شنگن لازم است (' + '، '.join(sch) + ')')
     if other: F.append('🛂 شرایط ورود این کشورها هم باید بررسی شود: ' + '، '.join(other))
-    F += ['', f"🔗 جزئیات و عکس‌ها: {link}"]
+    if japan: F.append('🇯🇵 مالیات گردشگری ژاپن: ۳٬۰۰۰ ین برای هر نفر، که در کشتی روی کارت کروز شما حساب می‌شود (جزو قیمت نیست؛ کودکان زیر ۲ سال معاف‌اند)')
+    F += ['', f"🔗 جزئیات و عکس‌ها (حرکت {fa_num(dep.day)} {FA_MONTHS[dep.month-1]} {fa_num(dep.year)}): {link}"]
     F += ['', f"⏳ این پیشنهاد تا پایان ساعت کاری امروز، {fa_date(today)}، معتبر است.",
           '📝 برای اینکه تا زمان تصمیم نهایی، یک کابین به‌صورت «آپشن» (رزرو موقت) برایتان نگه داریم، لطفاً مشخصات هر مسافر را دقیقاً مطابق پاسپورت بفرستید:',
           '   نام و نام خانوادگی (به لاتین، مانند پاسپورت) · تاریخ تولد · ملیت · شماره و تاریخ انقضای پاسپورت',
