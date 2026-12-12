@@ -235,6 +235,18 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
 
 ## Parked ideas
 
+- **NEXT TASK, not started (asked 12 Dec 2026, Alireza): rebuild the Daryanameh look on the
+  Aerive template.** Sample site: https://aerive-template.modulify.website/ . His words: "adopt
+  this website for me here on daryanameh, but instead of flight and cabin of airplane need a
+  cabin of cruise, and adopt all in the word of cruise and ocean, and make the needed amendments
+  to the sample site". So: take that template's design, layout and motion; replace every
+  aviation element (flight, aircraft cabin) with the cruise equivalent (ship, cruise cabin,
+  ocean); keep Daryanameh's content, Farsi right-to-left, the issue structure and the hard
+  rules. Paused only because his credits were at 9%; resume when he says credits are back.
+  First step on resume: read the template (it was not opened on 12 Dec, to save credits; if the
+  host is blocked from the container, ask him to allow aerive-template.modulify.website), then
+  build, test, and show a preview. The existing balcony-cabin film is the natural hero footage.
+
 - **More Caspian and Persian Gulf stories** (parked 13 Oct 2026, Alireza). The two
   seas we share deserve a run of their own, not one atlas entry each. Starting
   points already in `content/atlas.json`: Caspian (largest enclosed body of water,
