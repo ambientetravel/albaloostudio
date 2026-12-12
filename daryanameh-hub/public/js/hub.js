@@ -107,6 +107,7 @@
     }
   }
 
-  window.hubNewsletter = f => { toast('ایمیل ثبت شد. تأیید عضویت را در صندوق ورودی ببینید.'); f.reset(); return false; };
+  // Shown only while the letter has no home yet (site.json channels.substack empty): say so, never pretend.
+  window.hubNewsletter = f => { toast('خبرنامه با نخستین شماره راه می‌افتد. ایمیل شما هنوز جایی ذخیره نشد.'); return false; };
   window.toast = (msg, action) => { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<span>${msg}</span>`; if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { action.fn(); t.remove(); }; t.appendChild(b); } document.body.appendChild(t); setTimeout(() => t.remove(), 6000); };
 })();

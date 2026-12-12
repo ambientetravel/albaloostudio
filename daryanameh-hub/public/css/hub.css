@@ -723,3 +723,10 @@ html:not(.js) .chips,html:not(.js) [data-more]{display:none}
 .adv__contact{border-top:1px solid var(--line);padding-top:1.5rem} .adv__contact a{border-bottom:1px solid var(--champagne)}
 .adv__mail{font-family:var(--latin);font-size:1.1rem;user-select:all}
 .adv__tbl .basis{white-space:nowrap;color:var(--muted);font-size:.88rem}
+
+/* Thursday letter box at the end of a long read */
+.lf__letter{width:100%;background:var(--sand);border-radius:4px;padding:clamp(1.2rem,3vw,1.8rem);display:flex;flex-direction:column;gap:.6rem}
+.lf__letter-t{margin:0;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.6}
+.lf__letter-d{margin:0;font-size:.92rem;color:var(--muted)}
+.lf__letter .nl{max-width:none}
+.nl__via{margin:.2rem 0 0}

@@ -30,6 +30,11 @@
 
   <footer class="lf__end wrap wrap--narrow">
     <p class="lf__sign">{{ article.byline }}</p>
+    <aside class="lf__letter" aria-label="نامهٔ پنجشنبه">
+      <p class="lf__letter-t">این نوشته را با نامهٔ پنجشنبهٔ دریانامه دریافت کنید.</p>
+      <p class="lf__letter-d">هر هفته یک نوشتهٔ بلند، خبرهای هفته و یک نکتهٔ ویزا. رایگان.</p>
+      {% include "_letter-form.html" %}
+    </aside>
     {% if next_in_issue %}
     <a class="lf__next" href="{{ next_in_issue.href }}">
       <span class="lf__next-k">بعدی در {{ issue.label }} · {{ next_in_issue.dept_label }}</span>

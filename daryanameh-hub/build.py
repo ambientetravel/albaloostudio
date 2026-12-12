@@ -25,6 +25,7 @@ Visa levels come from cruise24-ir/_visa.py, the one classifier all properties sh
 """
 from __future__ import annotations
 import argparse, datetime, html, json, re, shutil, subprocess, sys
+from email.utils import format_datetime
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -184,6 +185,13 @@ def apply_picks(stories: list[dict], picks: list[dict]) -> list[str]:
 
 def fa(n) -> str:
     return str(n).translate(FA_DIGITS)
+
+def rfc822(iso) -> str:
+    """'2026-10-08' → 'Thu, 08 Oct 2026 08:00:00 +0000' (RSS wants RFC 822 dates)."""
+    try:
+        return format_datetime(datetime.datetime.fromisoformat(iso[:10]).replace(hour=8, tzinfo=datetime.timezone.utc))
+    except ValueError:
+        return ""
 
 def eur(n) -> str:
     """1500 → '۱٬۵۰۰ یورو'."""
@@ -461,9 +469,29 @@ def build(check_only=False):
                 f"<link>{dom}/news/{n['slug']}/</link>",
                 f"<guid isPermaLink='true'>{dom}/news/{n['slug']}/</guid>",
                 f"<description>{html.escape(n['summary'])}</description>",
-                f"<pubDate>{n['date']}</pubDate>", "</item>"]
+                f"<pubDate>{rfc822(n['date'])}</pubDate>", "</item>"]
     rss += ["</channel></rss>"]
     (PUBLIC/"news"/"feed.xml").write_text("\n".join(rss), encoding="utf-8")
+    # Long reads as a full-text feed: for feed readers, Google News and Flipboard, and for
+    # any platform that imports by RSS. Each item ends with the line naming where it ran first.
+    jr = ["<?xml version='1.0' encoding='UTF-8'?>",
+          "<rss version='2.0' xmlns:content='http://purl.org/rss/1.0/modules/content/'><channel>",
+          f"<title>{html.escape(site['brand']['fa'])} · نوشته‌ها</title>",
+          f"<link>{dom}/journal/</link>",
+          f"<description>{html.escape(site['brand']['tagline_fa'])}</description>",
+          "<language>fa</language>"]
+    for a in articles:
+        u = f"{dom}/journal/{a['slug']}/"
+        full = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{dom}/', a["html"]) + \
+            (f"<p>منبع رقم‌ها: {html.escape(a['source'])}</p>" if a.get("source") else "") + \
+            f"<p>نخست در <a href='{u}'>{html.escape(site['brand']['fa'])}</a> منتشر شد.</p>"
+        jr += ["<item>", f"<title>{html.escape(a['title'])}</title>", f"<link>{u}</link>",
+               f"<guid isPermaLink='true'>{u}</guid>", f"<description>{html.escape(a.get('summary', ''))}</description>",
+               f"<content:encoded><![CDATA[{full.replace(']]>', ']]&gt;')}]]></content:encoded>",
+               f"<pubDate>{rfc822(a['date'])}</pubDate>", "</item>"]
+    jr += ["</channel></rss>"]
+    (PUBLIC/"journal").mkdir(parents=True, exist_ok=True)
+    (PUBLIC/"journal"/"feed.xml").write_text("\n".join(jr), encoding="utf-8")
 
     embed = (STATIC/"embed"/"news.js")
     if embed.exists():

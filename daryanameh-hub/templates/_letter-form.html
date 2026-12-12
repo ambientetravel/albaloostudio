@@ -1,0 +1,8 @@
+{#- The Thursday letter lives on Substack once `channels.substack` is set (its address,
+    e.g. https://NAME.substack.com). Until then the form says plainly that nothing was saved. -#}
+{% if site.channels.substack %}
+<form class="nl" action="{{ site.channels.substack|trim('/') }}/subscribe" method="get" target="_blank" rel="noopener"><input type="email" name="email" required placeholder="ایمیل شما" aria-label="ایمیل"><button class="btn btn--ink" type="submit">اشتراک</button></form>
+<p class="tiny nl__via">اشتراک در صفحهٔ سابستک دریانامه کامل می‌شود.</p>
+{% else %}
+<form class="nl" action="{{ site.channels.newsletter_action }}" method="post" onsubmit="return window.hubNewsletter && hubNewsletter(this)"><input type="email" name="email" required placeholder="ایمیل شما" aria-label="ایمیل"><button class="btn btn--ink" type="submit">اشتراک</button></form>
+{% endif %}

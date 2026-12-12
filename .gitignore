@@ -84,3 +84,6 @@ orchestrator/written/*
 
 # Agent 4 batch output — holds redacted customer messages
 orchestrator/closed/
+
+# ── daryanameh: Substack kit output, rebuilt by tools/substack_kit.py ──
+daryanameh-hub/distribution/

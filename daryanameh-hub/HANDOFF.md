@@ -178,6 +178,30 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
   right-to-left in a free test publication. The full case is in the "Daryanameh Channels and
   Rates" brief.
 
+## How articles reach Substack (12 Dec 2026)
+
+- **Rule:** the site publishes first and stays the home. Substack carries the same piece to inboxes
+  and the Substack app; every post ends «این نوشته نخست در دریانامه منتشر شد» with the link.
+  Long reads stay free in both places, because reach is what sponsors pay for. The paid diaspora
+  tier (when payouts are solved) sells extras, not the articles.
+- **Thursday letter:** the newest long read in full, the week's news as linked headlines with
+  their sources, one «می‌دانستید؟» fact, and a sponsor line to fill or delete.
+- **Tool:** `python3 tools/substack_kit.py [--letter YYYY-MM-DD]` writes
+  `distribution/substack/` (gitignored): one ready-to-paste page per long read, the letter draft,
+  and an index. Copy buttons for title, subtitle, and body as rich text. Links and images are
+  absolute to daryanameh.com, so images only appear in Substack once the site is live there. It
+  runs the Persian Gulf check on everything it writes, and when the news desk has nothing from
+  the past week it says so in an editor's note instead of passing old news off as new.
+- **Site:** `site.json` → `channels.substack` (empty). Set it to the publication's address and
+  both sign-up forms (home, and the new box at the end of every long read) send the reader to
+  `<address>/subscribe` with their email filled in. Whether Substack fills the email in was not
+  verifiable from here (substack.com blocked); the reader lands on the sign-up page either way.
+  While it is empty, the form says the letter starts with the first issue and nothing was saved.
+  It used to say «ایمیل ثبت شد» while saving nothing; that is gone.
+- **Feed:** `/journal/feed.xml`, full text of every long read with absolute links and the
+  «نخست در» line, RFC 822 dates (the news feed's dates were fixed to the same format). For feed
+  readers, Google News, Flipboard, and any platform that imports by RSS.
+
 ## The balcony film (24 Oct 2026)
 
 - The «بالکن» chapter of the quay → cabin film (top of `/journal/istanbul-az-eskele-ta-kabin/`)
@@ -199,7 +223,7 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
 ## Not done, deliberately
 
 - Port/article photographs. Only the hero scenes exist (three AI-generated stills and the Explora balcony film, all credited); everything else is a colour field until licensed photos exist.
-- Newsletter form posts nowhere yet (`site.json` → `channels.newsletter_action`); wire to nitrosend.
+- Newsletter: goes to Substack once `channels.substack` is set; until then the form says honestly that nothing was saved.
 - Telegram link is a placeholder handle (`t.me/daryanameh`) until the channel exists.
 - Podcast section says «به‌زودی».
 - News is three seed items only; the desk needs 3–6 a week to do its job.
