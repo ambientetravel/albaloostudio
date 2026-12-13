@@ -1,4 +1,4 @@
-# Orchestration health — 2026-12-13T04:36 UTC
+# Orchestration health — 2026-12-13T04:37 UTC
 
 **0 broke · 1 need you · 1 to watch.**
 
@@ -35,7 +35,7 @@
 |---|---|---:|---|
 | Scout | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49065681034) |
 | Writer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49066517450) |
-| Broadcaster | · in_progress | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49067387950) |
+| Broadcaster | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49067387950) |
 | Closer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49067210292) |
 | Auditor+Analyst | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47869773434) |
 | Cartographer | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/47878702831) |
