@@ -1,7 +1,7 @@
 {
  "_comment": "Every (domain, keyword) Agent 1 has already emitted a brief for. Agent 1 reads this at the start of a run and skips any keyword briefed within the cooldown window, so it moves to NEW gaps instead of re-proposing the same ten every week. Seeded 31 Aug 2026 from run history — 53 briefs collapsed to the distinct keywords below.",
  "cooldown_days": 45,
- "updated_at": "2026-12-06T04:25:11+00:00",
+ "updated_at": "2026-12-13T04:25:08+00:00",
  "entries": [
   {
    "domain": "cruise24.me",
@@ -37,6 +37,14 @@
   },
   {
    "domain": "exploreorient.com",
+   "query": "Cappadocia and Ephesus itinerary",
+   "first_briefed": "2026-12-13T04:20:04+00:00",
+   "last_briefed": "2026-12-13T04:20:04+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/itineraries-cappadocia-ephesus/"
+  },
+  {
+   "domain": "exploreorient.com",
    "query": "Central Asia visa guide for travellers",
    "first_briefed": "2026-09-18T14:03:33+00:00",
    "last_briefed": "2026-11-29T04:20:18+00:00",
@@ -60,10 +68,18 @@
    "target_url_path": "/guides/darvaza-gas-crater-turkmenistan"
   },
   {
+   "domain": "exploreorient.com",
+   "query": "Doha stopover itinerary guide",
+   "first_briefed": "2026-12-13T04:20:04+00:00",
+   "last_briefed": "2026-12-13T04:20:04+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/guides-doha-stopover-itinerary/"
+  },
+  {
    "domain": "cruise24.me",
    "query": "European river cruise first time guide",
-   "first_briefed": "2026-12-06T04:25:11+00:00",
-   "last_briefed": "2026-12-06T04:25:11+00:00",
+   "first_briefed": "2026-12-13T04:25:08+00:00",
+   "last_briefed": "2026-12-13T04:25:08+00:00",
    "times_briefed": 1,
    "target_url_path": "/guides/first-time-european-river-cruise-guide.html"
   },
@@ -74,6 +90,14 @@
    "last_briefed": "2026-09-17T10:14:10+00:00",
    "times_briefed": 1,
    "target_url_path": "/iran-dmc-services-tour-operators"
+  },
+  {
+   "domain": "boutimar.com",
+   "query": "Iran Silk Road route itinerary",
+   "first_briefed": "2026-12-13T04:17:13+00:00",
+   "last_briefed": "2026-12-13T04:17:13+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/iran-silk-road-route-itinerary/"
   },
   {
    "domain": "boutimar.com",
@@ -172,6 +196,14 @@
    "target_url_path": "/guides/persian-gulf-cruise-from-dubai-guide.html"
   },
   {
+   "domain": "boutimar.com",
+   "query": "Qashqai nomad migration tour guide",
+   "first_briefed": "2026-12-13T04:17:13+00:00",
+   "last_briefed": "2026-12-13T04:17:13+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/qashqai-nomad-migration-guide/"
+  },
+  {
    "domain": "exploreorient.com",
    "query": "Samarkand or Bukhara which to visit",
    "first_briefed": "2026-12-06T04:20:23+00:00",
@@ -206,8 +238,8 @@
   {
    "domain": "cruise24.me",
    "query": "Star Clippers tall ship cruise guide",
-   "first_briefed": "2026-12-06T04:25:11+00:00",
-   "last_briefed": "2026-12-06T04:25:11+00:00",
+   "first_briefed": "2026-12-13T04:25:08+00:00",
+   "last_briefed": "2026-12-13T04:25:08+00:00",
    "times_briefed": 1,
    "target_url_path": "/guides/star-clippers-tall-ship-cruise-guide.html"
   },
@@ -756,14 +788,6 @@
    "target_url_path": "/marrakech-instagrammable-filming-location-after-2026-07-30"
   },
   {
-   "domain": "boutimar.com",
-   "query": "money and payment cards in Iran",
-   "first_briefed": "2026-12-06T04:17:15+00:00",
-   "last_briefed": "2026-12-06T04:17:15+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/money-and-payment-cards-in-iran"
-  },
-  {
    "domain": "exploreorient.com",
    "query": "musandam fjords dhow cruise guide",
    "first_briefed": "2026-10-11T04:19:23+00:00",
@@ -908,20 +932,12 @@
    "target_url_path": "/blog/msc-yacht-club-amenities/"
   },
   {
-   "domain": "boutimar.ir",
-   "query": "انتخاب کابین کشتی کروز",
-   "first_briefed": "2026-12-06T04:19:20+00:00",
-   "last_briefed": "2026-12-06T04:19:20+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/cruise-cabin-selection-guide"
-  },
-  {
    "domain": "cruise24.ir",
    "query": "انتخاب کشتی مناسب در ناوگان MSC",
-   "first_briefed": "2026-12-06T04:24:16+00:00",
-   "last_briefed": "2026-12-06T04:24:16+00:00",
+   "first_briefed": "2026-12-13T04:24:17+00:00",
+   "last_briefed": "2026-12-13T04:24:17+00:00",
    "times_briefed": 1,
-   "target_url_path": "/blog/msc-cruises-fleet-ship-selection-guide/"
+   "target_url_path": "/blog/how-to-choose-msc-ship/"
   },
   {
    "domain": "boutimar.ir",
@@ -990,10 +1006,10 @@
   {
    "domain": "cruise24.ir",
    "query": "تفاوت ویزای کروز ترکیه با کروز یونان برای ایرانیان",
-   "first_briefed": "2026-12-06T04:24:16+00:00",
-   "last_briefed": "2026-12-06T04:24:16+00:00",
+   "first_briefed": "2026-12-13T04:24:17+00:00",
+   "last_briefed": "2026-12-13T04:24:17+00:00",
    "times_briefed": 1,
-   "target_url_path": "/blog/turkey-vs-greece-cruise-visa-guide/"
+   "target_url_path": "/blog/turkey-vs-greece-cruise-visa-for-iranians/"
   },
   {
    "domain": "cruise24.ir",
@@ -1061,6 +1077,14 @@
   },
   {
    "domain": "cruise24.ir",
+   "query": "راهنمای انتخاب کابین کشتی کروز",
+   "first_briefed": "2026-12-13T04:24:17+00:00",
+   "last_briefed": "2026-12-13T04:24:17+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/how-to-choose-cruise-cabin/"
+  },
+  {
+   "domain": "cruise24.ir",
    "query": "راهنمای بستن چمدان برای سفر دریایی",
    "first_briefed": "2026-11-22T04:22:50+00:00",
    "last_briefed": "2026-11-22T04:22:50+00:00",
@@ -1090,6 +1114,14 @@
    "last_briefed": "2026-11-22T04:19:04+00:00",
    "times_briefed": 2,
    "target_url_path": "/world-cruise-guide-iranians"
+  },
+  {
+   "domain": "cruise24.ir",
+   "query": "رستوران و غذا در کشتی MSC",
+   "first_briefed": "2026-12-13T04:24:17+00:00",
+   "last_briefed": "2026-12-13T04:24:17+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/dining-on-msc-cruise-ships/"
   },
   {
    "domain": "boutimar.ir",
@@ -1189,6 +1221,14 @@
   },
   {
    "domain": "cruisebaz.com",
+   "query": "کروز ترنس آتلانتیک چیست",
+   "first_briefed": "2026-12-13T04:21:50+00:00",
+   "last_briefed": "2026-12-13T04:21:50+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/what-is-a-transatlantic-cruise"
+  },
+  {
+   "domain": "cruisebaz.com",
    "query": "کروز رودخانه دانوب از بوداپست تا وین",
    "first_briefed": "2026-10-18T04:26:06+00:00",
    "last_briefed": "2026-10-18T04:26:06+00:00",
@@ -1262,10 +1302,18 @@
   {
    "domain": "boutimar.ir",
    "query": "کروز زمستانی جزایر قناری و مادیرا",
-   "first_briefed": "2026-12-06T04:19:20+00:00",
-   "last_briefed": "2026-12-06T04:19:20+00:00",
+   "first_briefed": "2026-12-13T04:18:44+00:00",
+   "last_briefed": "2026-12-13T04:18:44+00:00",
    "times_briefed": 1,
-   "target_url_path": "/winter-cruise-canary-islands-madeira"
+   "target_url_path": "/canary-islands-madeira-cruise-guide"
+  },
+  {
+   "domain": "cruisebaz.com",
+   "query": "کروز قطب شمال برای ایرانیان",
+   "first_briefed": "2026-12-13T04:21:50+00:00",
+   "last_briefed": "2026-12-13T04:21:50+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/arctic-cruise-guide-for-iranians"
   },
   {
    "domain": "boutimar.ir",
@@ -1285,6 +1333,14 @@
   },
   {
    "domain": "boutimar.ir",
+   "query": "کروز پاتاگونیا و آمریکای جنوبی راهنما",
+   "first_briefed": "2026-12-13T04:18:44+00:00",
+   "last_briefed": "2026-12-13T04:18:44+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/patagonia-south-america-cruise-guide"
+  },
+  {
+   "domain": "boutimar.ir",
    "query": "کروز پایتخت‌های بالتیک از استکهلم تا تالین",
    "first_briefed": "2026-09-27T10:03:16+00:00",
    "last_briefed": "2026-11-15T04:19:49+00:00",
@@ -1298,14 +1354,6 @@
    "last_briefed": "2026-11-08T04:18:53+00:00",
    "times_briefed": 1,
    "target_url_path": "/croatia-dalmatian-coast-cruise-guide"
-  },
-  {
-   "domain": "cruise24.ir",
-   "query": "کروز یونان یا ترکیه کدام بهتر است",
-   "first_briefed": "2026-12-06T04:24:16+00:00",
-   "last_briefed": "2026-12-06T04:24:16+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/greece-vs-turkey-cruise-comparison/"
   },
   {
    "domain": "boutimar.ir",
