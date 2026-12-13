@@ -1,7 +1,7 @@
 {
  "_about": "Variety Cruises sailings read from varietycruises.com cruise pages (the line's own booking data). priceFrom = cheapest cabin category with cabins left, EUR per person, port charges excluded; soldOut when none are left.",
  "source": "Variety Cruises",
- "synced": "2026-12-06",
+ "synced": "2026-12-13",
  "sailings": [
   {
    "id": "VAR-antiquity-to-byzantium-canal-crossing",
@@ -421,7 +421,7 @@
    "slug": "croatia-island-hopping-montenegro",
    "url": "https://www.varietycruises.com/cruises/croatia-island-hopping-montenegro",
    "title": "Croatia Island-Hopping & Montenegro",
-   "summary": "77 Years of Small-Ship Expertise. This is How the Adriatic Was Meant to Be Discovered. Designed for today's premium traveler, this Croatia Island-Hopping &amp; Montenegro itinerary blends iconic Adriatic highlights with hidden islands, authentic local experiences, and a relaxed boutique yacht atmosphere. Sailing with up to just 34 guests, this journey offers a slower, more immersive way to explore the region—combining crystal-clear swim stops, charming coastal towns, rich gastronomy, and the spectacular scenery of Montenegro’s Bay of Kotor. Why This Cruise Stands Out ✓ Explore two countries in one voyage, Croatia and Montenegro ✓ Authentic Islands : Beyond Croatia's famous ports, discover Lastovo, Vis and other islands where local traditions remain wonderfully preserved. ✓ Discover the spectacular Bay of Kotor , Montenegro. ✓ Enjoy multiple Variety Swim Experiences directly from the yacht ✓ Balanced Dining : Half board meals with drinks included onboard, plus opportunities to experience authentic local cuisine and family-run Croatian konobas ashore ✓ Experience authentic island life, family wineries, fresh seafood and local traditions ✓ Included guided experiences combined with optional immersive adventures, giving you the freedom to explore your way. ✓ The Variety Difference : A family-owned company with 77 years of small-ship expertise, an exceptional 1:2 crew-to-guest ratio , personalized service and warm hospitality that guests consistently rate among the highlights of their cruise. Highlights: Dubrovnik - Elaphiti Islands - Mljet National Park - Korčula - Lastovo Nature Park - Blue Cave - Vis Island - Hvar - Pakleni Islands - Bay of Kotor, Montenegro",
+   "summary": "77 Years of Small-Ship Expertise. This is How the Adriatic Was Meant to Be Discovered. Designed for today's premium traveler, this Croatia Island-Hopping &amp; Montenegro itinerary blends iconic Adriatic highlights with hidden islands, authentic local experiences, and a relaxed boutique yacht atmosphere. Sailing with up to just 34 guests, this journey offers a slower, more immersive way to explore the region—combining crystal-clear swim stops, charming coastal towns, rich gastronomy, and the spectacular scenery of Montenegro’s Bay of Kotor. Why This Cruise Stands Out ✓ Explore two countries in one voyage, Croatia and Montenegro ✓ Authentic Islands: Beyond Croatia's famous ports, discover Lastovo, Vis and other islands where local traditions remain wonderfully preserved. ✓ Discover the spectacular Bay of Kotor , Montenegro. ✓ Enjoy multiple Variety Swim Experiences directly from the yacht ✓ Balanced Dining : Half board meals with drinks included onboard, plus opportunities to experience authentic local cuisine and family-run Croatian konobas ashore ✓ Experience authentic island life, family wineries, fresh seafood and local traditions ✓ Included guided experiences combined with optional immersive adventures, giving you the freedom to explore your way. ✓ The Variety Difference: A family-owned company with 77 years of small-ship expertise, an exceptional 1:2 crew-to-guest ratio , personalized service and warm hospitality that guests consistently rate among the highlights of their cruise. Highlights: Dubrovnik - Elaphiti Islands - Mljet National Park - Korčula - Lastovo Nature Park - Blue Cave - Vis Island - Hvar - Pakleni Islands - Bay of Kotor, Montenegro",
    "region": "Croatia & Adriatic",
    "ships": [
     "Callisto"
@@ -1269,14 +1269,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-12",
-     "code": "CVERHV261212",
-     "ship": "Harmony V",
-     "nights": 7,
-     "priceFrom": 3350,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-19",
      "code": "CVERHV261219",
      "ship": "Harmony V",
@@ -1735,18 +1727,10 @@
     "Shore excursions on the islands or other land arrangements.",
     "Crew tips.",
     "Passenger personal expenses.",
-    "Starlink Wi-Fi (available at charge).",
+    "Wi-Fi (available at charge).",
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-09",
-     "code": "SEY261209D3",
-     "ship": "Pegasus",
-     "nights": 3,
-     "priceFrom": 2100,
-     "soldOut": false
-    },
     {
      "date": "2026-12-16",
      "code": "SEY261216D3",
@@ -2154,18 +2138,10 @@
     "Shore excursions on the islands or other land arrangements.",
     "Crew tips.",
     "Passenger personal expenses.",
-    "Starlink Wi-Fi (available at charge).",
+    "Wi-Fi (available at charge).",
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-12",
-     "code": "SEY261212D5",
-     "ship": "Pegasus",
-     "nights": 4,
-     "priceFrom": 1720,
-     "soldOut": false
-    },
     {
      "date": "2026-12-19",
      "code": "SEY261219D5",
@@ -2589,18 +2565,10 @@
     "Shore excursions on the islands or other land arrangements.",
     "Crew tips.",
     "Passenger personal expenses.",
-    "Starlink Wi-Fi (available at charge).",
+    "Wi-Fi (available at charge).",
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-12",
-     "code": "SEY261212D7",
-     "ship": "Pegasus",
-     "nights": 7,
-     "priceFrom": 2350,
-     "soldOut": false
-    },
     {
      "date": "2026-12-19",
      "code": "SEY261219D7",
@@ -3423,14 +3391,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-11",
-     "code": "TAH7D261211",
-     "ship": "Panorama II",
-     "nights": 7,
-     "priceFrom": 2550,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-28",
      "code": "TAH7D261228",
      "ship": "Panorama II",
@@ -3541,7 +3501,7 @@
    "slug": "the-rivers-of-west-africa-banjul-to-banjul",
    "url": "https://www.varietycruises.com/cruises/the-rivers-of-west-africa-banjul-to-banjul",
    "title": "The Rivers of West Africa: Banjul To Banjul",
-   "summary": "The Rivers of Gambia &amp; Senegal, 7-night cruise sure to satisfy your curious minds. Experience outstanding wildlife viewing on a yacht cruise along the West Africa Coast and upstream the Gambia River, deep inside the African continent. Discover the waterways of Senegal and Gambia with visits to no less than 4 Natural Reserves: Sine Saloum Delta, a UNESCO Biosphere Reserve and a birdwatcher's paradise; Djiffere fishing village; River Gambia National Park; Wassu mysterious stone circles, another UNESCO World Heritage site; Bao Bolong Wetland Reserve and Kiang West National Park in Gambia.",
+   "summary": "As featured in Forbes' guide to unique expedition cruises (December 2026). The Rivers of Gambia &amp; Senegal, a 7-night cruise sure to satisfy your curious minds. Experience outstanding wildlife viewing on a yacht cruise along the West Africa Coast and upstream the Gambia River, deep inside the African continent. Discover the waterways of Senegal and the Gambia with visits to no less than 4 Natural Reserves: Sine Saloum Delta, a UNESCO Biosphere Reserve and a birdwatcher's paradise; Djiffere fishing village; River Gambia National Park; Wassu mysterious stone circles, another UNESCO World Heritage site; Bao Bolong Wetland Reserve and Kiang West National Park in Gambia. Our on board Gambian River Naturalist will assist you in discovering the amazing flora and fauna and will be at your side throughout this exciting voyage, unravelling the wonders of West Africa.",
    "region": "West Africa",
    "ships": [
     "Harmony V"
@@ -3627,7 +3587,7 @@
    "slug": "the-rivers-of-west-africa-dakar-to-dakar",
    "url": "https://www.varietycruises.com/cruises/the-rivers-of-west-africa-dakar-to-dakar",
    "title": "The Rivers of West Africa: Dakar To Dakar",
-   "summary": "The Rivers of Gambia &amp; Senegal, 7-night cruise sure to satisfy your curious minds. Experience outstanding wildlife viewing on a yacht cruise along the West Africa Coast and upstream the Gambia River, deep inside the African continent. Discover the waterways of Senegal and Gambia with visits to no less than 4 Natural Reserves: Sine Saloum Delta, a UNESCO Biosphere Reserve and a birdwatcher's paradise; Djiffere fishing village; River Gambia National Park; Wassu mysterious stone circles, another UNESCO World Heritage site; Bao Bolong Wetland Reserve and Kiang West National Park in Gambia.",
+   "summary": "As featured in Forbes' guide to unique expedition cruises (December 2026). The Rivers of Gambia &amp; Senegal, a 7-night cruise sure to satisfy your curious minds. Experience outstanding wildlife viewing on a yacht cruise along the West Africa Coast and upstream the Gambia River, deep inside the African continent. Discover the waterways of Senegal and the Gambia with visits to no less than 4 Natural Reserves: Sine Saloum Delta, a UNESCO Biosphere Reserve and a birdwatcher's paradise; Djiffere fishing village; River Gambia National Park; Wassu mysterious stone circles, another UNESCO World Heritage site; Bao Bolong Wetland Reserve and Kiang West National Park in Gambia. Our on board Gambian River Naturalist will assist you in discovering the amazing flora and fauna and will be at your side throughout this exciting voyage, unravelling the wonders of West Africa. Into the Wild. Discover Gambia and Senegal.",
    "region": "West Africa",
    "ships": [
     "Harmony V"
