@@ -1,6 +1,6 @@
 {
  "_about": "CruiseHost CPX, aid 204622, synced directly by sync/cruisehost_sync.py",
- "snapshotDate": "2026-12-13",
+ "snapshotDate": "2026-12-14",
  "sailings": [
   {
    "cruisehostId": "EXP-65f63c92",
@@ -29,7 +29,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-65f63c92",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -84,7 +84,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-3d088e75",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -105,16 +105,16 @@
    "departures": [
     {
      "date": "2027-01-20",
-     "priceFrom": 2520,
+     "priceFrom": 1740,
      "cruisehostId": "M2359162270124"
     }
    ],
-   "priceFrom": 2520,
+   "priceFrom": 1740,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-7c99a16d",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -144,7 +144,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-9bfd4085",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -226,7 +226,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-7ec4f35d",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -314,7 +314,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-769a7fb8",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -346,7 +346,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-47cf76bb",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -437,7 +437,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-196af7a9",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -458,20 +458,15 @@
     "Philipsburg, St. Maarten",
     "San Juan"
    ],
-   "departures": [
-    {
-     "date": "2026-12-13",
-     "priceFrom": 3120,
-     "cruisehostId": "M1301675261220"
-    }
-   ],
+   "departures": [],
    "priceFrom": 3120,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-7b2b1fa9",
    "syncedAt": "2026-12-06",
-   "shipImage": "media/cruisehost/M1.jpg"
+   "shipImage": "media/cruisehost/M1.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "EXP-dcc8c0f2",
@@ -502,7 +497,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-dcc8c0f2",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -938,11 +933,6 @@
    ],
    "departures": [
     {
-     "date": "2028-03-04",
-     "priceFrom": 3255,
-     "cruisehostId": "M4325480280311"
-    },
-    {
      "date": "2028-04-01",
      "priceFrom": 3025,
      "cruisehostId": "M4325658280408"
@@ -953,7 +943,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-cf9c2f14",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -1664,20 +1654,15 @@
     "Cruising Day",
     "Miami"
    ],
-   "departures": [
-    {
-     "date": "2026-12-13",
-     "priceFrom": 35490,
-     "cruisehostId": "M3301674261220"
-    }
-   ],
+   "departures": [],
    "priceFrom": 35490,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-5976ef43",
    "syncedAt": "2026-12-05",
-   "shipImage": "media/cruisehost/M3.jpg"
+   "shipImage": "media/cruisehost/M3.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "EXP-b21dcbfc",
@@ -2417,7 +2402,8 @@
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-4cc680c6",
    "syncedAt": "2026-11-22",
-   "shipImage": "media/cruisehost/M1.jpg"
+   "shipImage": "media/cruisehost/M1.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "EXP-b2a78012",
@@ -2616,32 +2602,17 @@
    ],
    "departures": [
     {
-     "date": "2027-06-21",
-     "priceFrom": 5100,
-     "cruisehostId": "M1312261270628"
-    },
-    {
-     "date": "2027-07-19",
-     "priceFrom": 5120,
-     "cruisehostId": "M1312264270726"
-    },
-    {
-     "date": "2027-08-16",
-     "priceFrom": 3865,
-     "cruisehostId": "M1312267270823"
-    },
-    {
-     "date": "2027-10-11",
-     "priceFrom": 4900,
-     "cruisehostId": "M1312273271018"
+     "date": "2027-09-13",
+     "priceFrom": 5640,
+     "cruisehostId": "M1312270270920"
     }
    ],
-   "priceFrom": 3865,
+   "priceFrom": 5640,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-a66fbd23",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -2692,32 +2663,17 @@
    ],
    "departures": [
     {
-     "date": "2027-06-14",
-     "priceFrom": 5175,
-     "cruisehostId": "M1312388270621"
-    },
-    {
-     "date": "2027-07-12",
-     "priceFrom": 4095,
-     "cruisehostId": "M1312389270719"
-    },
-    {
-     "date": "2027-08-09",
-     "priceFrom": 4985,
-     "cruisehostId": "M1312390270816"
-    },
-    {
-     "date": "2027-10-04",
-     "priceFrom": 4795,
-     "cruisehostId": "M1312392271011"
+     "date": "2027-09-06",
+     "priceFrom": 5680,
+     "cruisehostId": "M1312391270913"
     }
    ],
-   "priceFrom": 4095,
+   "priceFrom": 5680,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-96b87359",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -2775,16 +2731,16 @@
    "departures": [
     {
      "date": "2027-04-05",
-     "priceFrom": 5135,
+     "priceFrom": 5400,
      "cruisehostId": "M3301701270412"
     }
    ],
-   "priceFrom": 5135,
+   "priceFrom": 5400,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-acb93893",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -3299,32 +3255,17 @@
    ],
    "departures": [
     {
-     "date": "2027-05-03",
-     "priceFrom": 4760,
-     "cruisehostId": "M1312257270510"
-    },
-    {
-     "date": "2027-06-28",
-     "priceFrom": 4200,
-     "cruisehostId": "M1312262270705"
-    },
-    {
-     "date": "2027-07-26",
-     "priceFrom": 4550,
-     "cruisehostId": "M1312265270802"
-    },
-    {
-     "date": "2027-08-23",
-     "priceFrom": 4125,
-     "cruisehostId": "M1312268270830"
+     "date": "2027-09-20",
+     "priceFrom": 5400,
+     "cruisehostId": "M1312271270927"
     }
    ],
-   "priceFrom": 4125,
+   "priceFrom": 5400,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-a61a4256",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -3394,16 +3335,16 @@
    "departures": [
     {
      "date": "2027-01-13",
-     "priceFrom": 6010,
+     "priceFrom": 5815,
      "cruisehostId": "M3301683270121"
     }
    ],
-   "priceFrom": 6010,
+   "priceFrom": 5815,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-4b196960",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -3508,7 +3449,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-481b416e",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -3530,20 +3471,15 @@
     "Cruising Day",
     "Lisbon"
    ],
-   "departures": [
-    {
-     "date": "2026-12-13",
-     "priceFrom": 4350,
-     "cruisehostId": "M2365566261221"
-    }
-   ],
+   "departures": [],
    "priceFrom": 4350,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-644ba215",
    "syncedAt": "2026-12-06",
-   "shipImage": "media/cruisehost/M2.jpg"
+   "shipImage": "media/cruisehost/M2.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "SSE-74ab5368",
@@ -3567,17 +3503,57 @@
    ],
    "departures": [
     {
-     "date": "2027-02-07",
-     "priceFrom": 9300,
-     "cruisehostId": "TP298517270214"
+     "date": "2027-04-11",
+     "priceFrom": 5900,
+     "cruisehostId": "TP298549270418"
+    },
+    {
+     "date": "2027-10-24",
+     "priceFrom": 6100,
+     "cruisehostId": "TP331680271031"
+    },
+    {
+     "date": "2028-01-16",
+     "priceFrom": 5550,
+     "cruisehostId": "TP331689280123"
+    },
+    {
+     "date": "2028-02-06",
+     "priceFrom": 6450,
+     "cruisehostId": "TP331691280213"
+    },
+    {
+     "date": "2028-02-13",
+     "priceFrom": 6450,
+     "cruisehostId": "TP331692280220"
+    },
+    {
+     "date": "2028-03-05",
+     "priceFrom": 6600,
+     "cruisehostId": "TP331694280312"
+    },
+    {
+     "date": "2028-03-12",
+     "priceFrom": 6700,
+     "cruisehostId": "TP331695280319"
+    },
+    {
+     "date": "2028-04-23",
+     "priceFrom": 6450,
+     "cruisehostId": "TP331699280430"
+    },
+    {
+     "date": "2028-04-30",
+     "priceFrom": 5550,
+     "cruisehostId": "TP331700280507"
     }
    ],
-   "priceFrom": 9300,
+   "priceFrom": 5550,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-74ab5368",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -3630,16 +3606,16 @@
    "departures": [
     {
      "date": "2027-12-21",
-     "priceFrom": 5150,
+     "priceFrom": 6000,
      "cruisehostId": "T6331943271228"
     }
    ],
-   "priceFrom": 5150,
+   "priceFrom": 6000,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-f7d15fc3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -3737,21 +3713,21 @@
    "departures": [
     {
      "date": "2027-05-10",
-     "priceFrom": 5100,
+     "priceFrom": 5325,
      "cruisehostId": "M2312277270517"
     },
     {
-     "date": "2027-10-04",
-     "priceFrom": 4650,
-     "cruisehostId": "M2312295271011"
+     "date": "2027-09-06",
+     "priceFrom": 5360,
+     "cruisehostId": "M2312292270913"
     }
    ],
-   "priceFrom": 4650,
+   "priceFrom": 5325,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-090ea5d6",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -3774,17 +3750,22 @@
    ],
    "departures": [
     {
-     "date": "2027-07-12",
-     "priceFrom": 4725,
-     "cruisehostId": "M2312398270719"
+     "date": "2027-05-03",
+     "priceFrom": 5600,
+     "cruisehostId": "M2312396270510"
+    },
+    {
+     "date": "2027-06-21",
+     "priceFrom": 5640,
+     "cruisehostId": "M2312397270628"
     }
    ],
-   "priceFrom": 4725,
+   "priceFrom": 5600,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-47325495",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -3962,7 +3943,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-810fa385",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -4189,17 +4170,17 @@
    ],
    "departures": [
     {
-     "date": "2027-11-26",
-     "priceFrom": 4830,
-     "cruisehostId": "M3322779271203"
+     "date": "2027-12-26",
+     "priceFrom": 6785,
+     "cruisehostId": "M3322783280102"
     }
    ],
-   "priceFrom": 4830,
+   "priceFrom": 6785,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-326a493b",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -4265,7 +4246,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-9d047e59",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -4360,16 +4341,16 @@
    "departures": [
     {
      "date": "2027-05-27",
-     "priceFrom": 4500,
+     "priceFrom": 6150,
      "cruisehostId": "TP331663270603"
     }
    ],
-   "priceFrom": 4500,
+   "priceFrom": 6150,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-3cd389d3",
-   "syncedAt": "2026-12-06",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -4526,7 +4507,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-f6368bdf",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -4690,16 +4671,16 @@
    "departures": [
     {
      "date": "2027-12-28",
-     "priceFrom": 5500,
+     "priceFrom": 6250,
      "cruisehostId": "T6333166280104"
     }
    ],
-   "priceFrom": 5500,
+   "priceFrom": 6250,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-3504a46f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -4722,17 +4703,17 @@
    ],
    "departures": [
     {
-     "date": "2027-07-05",
-     "priceFrom": 5040,
-     "cruisehostId": "M2312284270712"
+     "date": "2027-05-24",
+     "priceFrom": 5600,
+     "cruisehostId": "M2312279270531"
     }
    ],
-   "priceFrom": 5040,
+   "priceFrom": 5600,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-b4318210",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -4765,7 +4746,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-56323c96",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -4798,7 +4779,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-32f029b5",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -4941,7 +4922,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-ce3ff11a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -4977,7 +4958,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-904e43ff",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -5039,22 +5020,22 @@
    ],
    "departures": [
     {
-     "date": "2027-06-03",
-     "priceFrom": 5200,
-     "cruisehostId": "TP331664270610"
+     "date": "2027-07-15",
+     "priceFrom": 5550,
+     "cruisehostId": "TP331670270722"
     },
     {
-     "date": "2027-06-17",
-     "priceFrom": 5200,
-     "cruisehostId": "TP331666270624"
+     "date": "2027-07-29",
+     "priceFrom": 5400,
+     "cruisehostId": "TP331672270805"
     }
    ],
-   "priceFrom": 5200,
+   "priceFrom": 5400,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-43673a62",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -5078,7 +5059,7 @@
    "departures": [
     {
      "date": "2027-06-10",
-     "priceFrom": 4810,
+     "priceFrom": 5300,
      "cruisehostId": "TP331665270617"
     },
     {
@@ -5088,16 +5069,16 @@
     },
     {
      "date": "2027-07-08",
-     "priceFrom": 5050,
+     "priceFrom": 5550,
      "cruisehostId": "TP331669270715"
     }
    ],
-   "priceFrom": 4810,
+   "priceFrom": 5300,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-e54ff93f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -5121,26 +5102,26 @@
    "departures": [
     {
      "date": "2027-07-22",
-     "priceFrom": 4930,
+     "priceFrom": 5400,
      "cruisehostId": "TP331671270729"
     },
     {
      "date": "2027-08-05",
-     "priceFrom": 4800,
+     "priceFrom": 5500,
      "cruisehostId": "TP331673270812"
     },
     {
      "date": "2027-08-19",
-     "priceFrom": 4850,
+     "priceFrom": 5500,
      "cruisehostId": "TP331675270826"
     }
    ],
-   "priceFrom": 4800,
+   "priceFrom": 5400,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-4f98d84d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -5192,16 +5173,16 @@
    "departures": [
     {
      "date": "2027-02-26",
-     "priceFrom": 5050,
+     "priceFrom": 5550,
      "cruisehostId": "TA315028270305"
     }
    ],
-   "priceFrom": 5050,
+   "priceFrom": 5550,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TA.jpg",
    "itineraryId": "SSE-04105cdb",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TA.jpg"
   },
   {
@@ -5273,7 +5254,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-266e631b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -5297,16 +5278,16 @@
    "departures": [
     {
      "date": "2027-07-30",
-     "priceFrom": 6000,
+     "priceFrom": 5475,
      "cruisehostId": "M3312410270806"
     }
    ],
-   "priceFrom": 6000,
+   "priceFrom": 5475,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-942d6d1d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -5339,7 +5320,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-8774eb49",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -5374,7 +5355,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-c1d50daf",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -5398,16 +5379,16 @@
    "departures": [
     {
      "date": "2027-08-06",
-     "priceFrom": 6300,
+     "priceFrom": 5960,
      "cruisehostId": "M3312411270813"
     }
    ],
-   "priceFrom": 6300,
+   "priceFrom": 5960,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-cc70c68b",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -5512,7 +5493,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-cbcd78e2",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -5569,46 +5550,46 @@
    "departures": [
     {
      "date": "2027-05-27",
-     "priceFrom": 5750,
+     "priceFrom": 6800,
      "cruisehostId": "T0331587270603"
     },
     {
      "date": "2027-06-10",
-     "priceFrom": 5680,
+     "priceFrom": 6000,
      "cruisehostId": "T0331589270617"
     },
     {
      "date": "2027-06-24",
-     "priceFrom": 5650,
+     "priceFrom": 6100,
      "cruisehostId": "T0331591270701"
     },
     {
      "date": "2027-07-08",
-     "priceFrom": 5900,
+     "priceFrom": 6350,
      "cruisehostId": "T0331593270715"
     },
     {
      "date": "2027-07-22",
-     "priceFrom": 5900,
+     "priceFrom": 6350,
      "cruisehostId": "T0331595270729"
     },
     {
      "date": "2027-08-05",
-     "priceFrom": 5900,
+     "priceFrom": 6350,
      "cruisehostId": "T0331597270812"
     },
     {
      "date": "2027-08-19",
-     "priceFrom": 6000,
+     "priceFrom": 6450,
      "cruisehostId": "T0331599270826"
     }
    ],
-   "priceFrom": 5650,
+   "priceFrom": 6000,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T0.jpg",
    "itineraryId": "SSE-a04b5533",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T0.jpg"
   },
   {
@@ -5725,16 +5706,16 @@
    "departures": [
     {
      "date": "2027-07-10",
-     "priceFrom": 6300,
+     "priceFrom": 6525,
      "cruisehostId": "M4370903270716"
     }
    ],
-   "priceFrom": 6300,
+   "priceFrom": 6525,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-e30f2f5e",
-   "syncedAt": "2026-11-30",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -5805,7 +5786,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-56cca616",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -5877,7 +5858,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-8bbd78ba",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -5933,27 +5914,42 @@
    ],
    "departures": [
     {
+     "date": "2027-06-03",
+     "priceFrom": 6100,
+     "cruisehostId": "T0331588270610"
+    },
+    {
+     "date": "2027-06-17",
+     "priceFrom": 5900,
+     "cruisehostId": "T0331590270624"
+    },
+    {
+     "date": "2027-07-01",
+     "priceFrom": 6350,
+     "cruisehostId": "T0331592270708"
+    },
+    {
      "date": "2027-07-15",
-     "priceFrom": 6330,
+     "priceFrom": 6500,
      "cruisehostId": "T0331594270722"
     },
     {
-     "date": "2027-08-12",
-     "priceFrom": 6330,
-     "cruisehostId": "T0331598270819"
+     "date": "2027-07-29",
+     "priceFrom": 6350,
+     "cruisehostId": "T0331596270805"
     },
     {
-     "date": "2027-08-26",
-     "priceFrom": 6350,
-     "cruisehostId": "T0331600270902"
+     "date": "2027-08-12",
+     "priceFrom": 6500,
+     "cruisehostId": "T0331598270819"
     }
    ],
-   "priceFrom": 6330,
+   "priceFrom": 5900,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T0.jpg",
    "itineraryId": "SSE-7a529e94",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T0.jpg"
   },
   {
@@ -6254,7 +6250,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-332fa58d",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -6322,7 +6318,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-bbd4b970",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -6451,16 +6447,16 @@
    "departures": [
     {
      "date": "2027-09-13",
-     "priceFrom": 5960,
+     "priceFrom": 5720,
      "cruisehostId": "M2312293270920"
     }
    ],
-   "priceFrom": 5960,
+   "priceFrom": 5720,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-bcdeac06",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -6488,16 +6484,16 @@
    "departures": [
     {
      "date": "2028-01-25",
-     "priceFrom": 5400,
+     "priceFrom": 5900,
      "cruisehostId": "T6339015280205"
     }
    ],
-   "priceFrom": 5400,
+   "priceFrom": 5900,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-2fe0fdf3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -6522,16 +6518,16 @@
    "departures": [
     {
      "date": "2027-01-21",
-     "priceFrom": 61800,
+     "priceFrom": 6560,
      "cruisehostId": "M3301685270129"
     }
    ],
-   "priceFrom": 61800,
+   "priceFrom": 6560,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-cdae28de",
-   "syncedAt": "2026-12-12",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -6565,7 +6561,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-31d37843",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -6651,16 +6647,16 @@
    "departures": [
     {
      "date": "2027-01-03",
-     "priceFrom": 5650,
+     "priceFrom": 6100,
      "cruisehostId": "TA298481270110"
     }
    ],
-   "priceFrom": 5650,
+   "priceFrom": 6100,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TA.jpg",
    "itineraryId": "SSE-085257e0",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TA.jpg"
   },
   {
@@ -6697,7 +6693,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-f49328bc",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -6724,16 +6720,16 @@
    "departures": [
     {
      "date": "2028-03-14",
-     "priceFrom": 6150,
+     "priceFrom": 6800,
      "cruisehostId": "T6364651280324"
     }
    ],
-   "priceFrom": 6150,
+   "priceFrom": 6800,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-86f39c46",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -6806,7 +6802,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-78fe7781",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -6895,16 +6891,16 @@
    "departures": [
     {
      "date": "2027-07-02",
-     "priceFrom": 5960,
+     "priceFrom": 6520,
      "cruisehostId": "M3312406270709"
     }
    ],
-   "priceFrom": 5960,
+   "priceFrom": 6520,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-4f83e00b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -6939,7 +6935,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-b64e7881",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -7037,16 +7033,16 @@
    "departures": [
     {
      "date": "2027-01-04",
-     "priceFrom": 7200,
+     "priceFrom": 6800,
      "cruisehostId": "TD314948270115"
     }
    ],
-   "priceFrom": 7200,
+   "priceFrom": 6800,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-0bfe123a",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -7071,16 +7067,16 @@
    "departures": [
     {
      "date": "2028-03-21",
-     "priceFrom": 5030,
+     "priceFrom": 5830,
      "cruisehostId": "M3334147280329"
     }
    ],
-   "priceFrom": 5030,
+   "priceFrom": 5830,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-166ab3f5",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -7135,16 +7131,16 @@
    "departures": [
     {
      "date": "2027-11-07",
-     "priceFrom": 5900,
+     "priceFrom": 6850,
      "cruisehostId": "U6331973271114"
     }
    ],
-   "priceFrom": 5900,
+   "priceFrom": 6850,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U6.jpg",
    "itineraryId": "SSE-52646d7b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U6.jpg"
   },
   {
@@ -7238,16 +7234,16 @@
    "departures": [
     {
      "date": "2027-08-24",
-     "priceFrom": 5460,
+     "priceFrom": 5740,
      "cruisehostId": "M3312413270902"
     }
    ],
-   "priceFrom": 5460,
+   "priceFrom": 5740,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-95d01e85",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -7272,16 +7268,16 @@
    "departures": [
     {
      "date": "2026-12-19",
-     "priceFrom": 5850,
+     "priceFrom": 6500,
      "cruisehostId": "TD314945261227"
     }
    ],
-   "priceFrom": 5850,
+   "priceFrom": 6500,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-20b641ca",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -7306,16 +7302,16 @@
    "departures": [
     {
      "date": "2027-07-09",
-     "priceFrom": 6485,
+     "priceFrom": 6710,
      "cruisehostId": "M4312432270716"
     }
    ],
-   "priceFrom": 6485,
+   "priceFrom": 6710,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-486e4864",
-   "syncedAt": "2026-11-30",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -7341,16 +7337,16 @@
    "departures": [
     {
      "date": "2027-05-24",
-     "priceFrom": 7560,
+     "priceFrom": 5845,
      "cruisehostId": "M1349930270601"
     }
    ],
-   "priceFrom": 7560,
+   "priceFrom": 5845,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-9bf095b9",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -7454,7 +7450,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-85bff98e",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -7554,7 +7550,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-02178fa7",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -7655,7 +7651,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-ffad42e3",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -7692,7 +7688,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-8566cf87",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -7729,7 +7725,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-e694cfd4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -7756,16 +7752,16 @@
    "departures": [
     {
      "date": "2028-02-17",
-     "priceFrom": 6110,
+     "priceFrom": 5830,
      "cruisehostId": "M2322737280227"
     }
    ],
-   "priceFrom": 6110,
+   "priceFrom": 5830,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-0ba8b94e",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -7790,16 +7786,16 @@
    "departures": [
     {
      "date": "2026-12-20",
-     "priceFrom": 5000,
+     "priceFrom": 5480,
      "cruisehostId": "M1301676261227"
     }
    ],
-   "priceFrom": 5000,
+   "priceFrom": 5480,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-a676483f",
-   "syncedAt": "2026-11-22",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -7823,16 +7819,16 @@
    "departures": [
     {
      "date": "2027-09-20",
-     "priceFrom": 6680,
+     "priceFrom": 6600,
      "cruisehostId": "M2312294270927"
     }
    ],
-   "priceFrom": 6680,
+   "priceFrom": 6600,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-1cbeb001",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -7857,16 +7853,16 @@
    "departures": [
     {
      "date": "2027-10-15",
-     "priceFrom": 6055,
+     "priceFrom": 6015,
      "cruisehostId": "LM311468271023"
     }
    ],
-   "priceFrom": 6055,
+   "priceFrom": 6015,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LM.jpg",
    "itineraryId": "SLC-805995fd",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LM.jpg"
   },
   {
@@ -7903,7 +7899,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-1f4d67b9",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -7957,16 +7953,16 @@
    "departures": [
     {
      "date": "2027-03-21",
-     "priceFrom": 5100,
+     "priceFrom": 5625,
      "cruisehostId": "M3301699270329"
     }
    ],
-   "priceFrom": 5100,
+   "priceFrom": 5625,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-9be07735",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -8001,7 +7997,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-b87e07c4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -8035,7 +8031,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-02ee917f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -8060,16 +8056,16 @@
    "departures": [
     {
      "date": "2027-03-07",
-     "priceFrom": 8660,
+     "priceFrom": 6260,
      "cruisehostId": "M3301695270314"
     }
    ],
-   "priceFrom": 8660,
+   "priceFrom": 6260,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-5df74445",
-   "syncedAt": "2026-12-01",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -8138,7 +8134,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-c7173cde",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -8163,16 +8159,16 @@
    "departures": [
     {
      "date": "2027-05-03",
-     "priceFrom": 6855,
+     "priceFrom": 6075,
      "cruisehostId": "M4370901270510"
     }
    ],
-   "priceFrom": 6855,
+   "priceFrom": 6075,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-581303a0",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -8370,16 +8366,16 @@
    "departures": [
     {
      "date": "2027-05-24",
-     "priceFrom": 8775,
+     "priceFrom": 6560,
      "cruisehostId": "M1334836270602"
     }
    ],
-   "priceFrom": 8775,
+   "priceFrom": 6560,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-f549010e",
-   "syncedAt": "2026-11-24",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -8404,16 +8400,16 @@
    "departures": [
     {
      "date": "2027-05-24",
-     "priceFrom": 5550,
+     "priceFrom": 6350,
      "cruisehostId": "TA331856270601"
     }
    ],
-   "priceFrom": 5550,
+   "priceFrom": 6350,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TA.jpg",
    "itineraryId": "SSE-d716d67f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TA.jpg"
   },
   {
@@ -8438,16 +8434,16 @@
    "departures": [
     {
      "date": "2026-12-21",
-     "priceFrom": 6500,
+     "priceFrom": 6150,
      "cruisehostId": "U6315026261229"
     }
    ],
-   "priceFrom": 6500,
+   "priceFrom": 6150,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U6.jpg",
    "itineraryId": "SSE-c9909d89",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U6.jpg"
   },
   {
@@ -8471,16 +8467,16 @@
    "departures": [
     {
      "date": "2027-05-31",
-     "priceFrom": 5920,
+     "priceFrom": 6200,
      "cruisehostId": "M2312280270607"
     }
    ],
-   "priceFrom": 5920,
+   "priceFrom": 6200,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-830cbfba",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -8508,16 +8504,21 @@
    "departures": [
     {
      "date": "2027-09-25",
-     "priceFrom": 6435,
+     "priceFrom": 6140,
      "cruisehostId": "M4312419271005"
+    },
+    {
+     "date": "2027-10-15",
+     "priceFrom": 5370,
+     "cruisehostId": "M4312421271025"
     }
    ],
-   "priceFrom": 6435,
+   "priceFrom": 5370,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-27583ed8",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -8546,14 +8547,19 @@
      "date": "2027-09-15",
      "priceFrom": 6370,
      "cruisehostId": "M4312418270925"
+    },
+    {
+     "date": "2027-10-05",
+     "priceFrom": 6000,
+     "cruisehostId": "M4312420271015"
     }
    ],
-   "priceFrom": 6370,
+   "priceFrom": 6000,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-06e53e68",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -8647,16 +8653,16 @@
    "departures": [
     {
      "date": "2027-03-09",
-     "priceFrom": 5550,
+     "priceFrom": 6350,
      "cruisehostId": "TA314950270323"
     }
    ],
-   "priceFrom": 5550,
+   "priceFrom": 6350,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TA.jpg",
    "itineraryId": "SSE-bcc507c3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TA.jpg"
   },
   {
@@ -8758,16 +8764,16 @@
    "departures": [
     {
      "date": "2027-03-31",
-     "priceFrom": 6500,
+     "priceFrom": 6450,
      "cruisehostId": "TD298570270413"
     }
    ],
-   "priceFrom": 6500,
+   "priceFrom": 6450,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-6c851661",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -8877,7 +8883,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-e5a4bf00",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -8902,16 +8908,16 @@
    "departures": [
     {
      "date": "2027-08-27",
-     "priceFrom": 6435,
+     "priceFrom": 6760,
      "cruisehostId": "M4312438270904"
     }
    ],
-   "priceFrom": 6435,
+   "priceFrom": 6760,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-f4d18fe4",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -9116,7 +9122,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-5f89c920",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -9153,7 +9159,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-c4a19d31",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -9188,7 +9194,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-5fd8966a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -9216,16 +9222,16 @@
    "departures": [
     {
      "date": "2028-02-02",
-     "priceFrom": 5800,
+     "priceFrom": 6110,
      "cruisehostId": "M3334183280213"
     }
    ],
-   "priceFrom": 5800,
+   "priceFrom": 6110,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-1cdaa123",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -9262,7 +9268,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-3743f6b2",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -9492,16 +9498,16 @@
    "departures": [
     {
      "date": "2027-06-02",
-     "priceFrom": 6400,
+     "priceFrom": 5590,
      "cruisehostId": "M4312428270610"
     }
    ],
-   "priceFrom": 6400,
+   "priceFrom": 5590,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-aaacc384",
-   "syncedAt": "2026-11-30",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -9533,16 +9539,16 @@
    "departures": [
     {
      "date": "2027-12-02",
-     "priceFrom": 6800,
+     "priceFrom": 6600,
      "cruisehostId": "TD331865271217"
     }
    ],
-   "priceFrom": 6800,
+   "priceFrom": 6600,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-372c1ecb",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -9618,7 +9624,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-59ff1c5c",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -10038,16 +10044,16 @@
    "departures": [
     {
      "date": "2027-11-27",
-     "priceFrom": 6000,
+     "priceFrom": 6700,
      "cruisehostId": "T6331925271211"
     }
    ],
-   "priceFrom": 6000,
+   "priceFrom": 6700,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-52d97b52",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -10223,7 +10229,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-6b800946",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -10442,7 +10448,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-953b53bf",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -11359,7 +11365,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-7f238070",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -11428,16 +11434,16 @@
    "departures": [
     {
      "date": "2027-03-23",
-     "priceFrom": 6000,
+     "priceFrom": 6450,
      "cruisehostId": "U6298546270406"
     }
    ],
-   "priceFrom": 6000,
+   "priceFrom": 6450,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U6.jpg",
    "itineraryId": "SSE-0918a988",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U6.jpg"
   },
   {
@@ -12038,16 +12044,16 @@
    "departures": [
     {
      "date": "2027-03-08",
-     "priceFrom": 5990,
+     "priceFrom": 5480,
      "cruisehostId": "M1301696270324"
     }
    ],
-   "priceFrom": 5990,
+   "priceFrom": 5480,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-408d668b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -12695,7 +12701,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-b19de231",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -15384,20 +15390,15 @@
     "Cruising Day",
     "Miami"
    ],
-   "departures": [
-    {
-     "date": "2026-12-13",
-     "priceFrom": 12950,
-     "cruisehostId": "M1323236261227"
-    }
-   ],
+   "departures": [],
    "priceFrom": 12950,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-546d0c5e",
    "syncedAt": "2026-12-04",
-   "shipImage": "media/cruisehost/M1.jpg"
+   "shipImage": "media/cruisehost/M1.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "EXP-f3eea231",
@@ -21562,13 +21563,7 @@
     "Charlotte Amalie, St. Thomas",
     "San Juan"
    ],
-   "departures": [
-    {
-     "date": "2026-12-13",
-     "priceFrom": 9135,
-     "cruisehostId": "M3323235261228"
-    }
-   ],
+   "departures": [],
    "priceFrom": 9135,
    "priceStrike": null,
    "currency": "EUR",
@@ -31557,7 +31552,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ES.jpg",
    "itineraryId": "CLP-ec0f1294",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ES.jpg"
   },
   {
@@ -31586,7 +31581,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ER.jpg",
    "itineraryId": "CLP-b38bf473",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ER.jpg"
   },
   {
@@ -31616,7 +31611,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ES.jpg",
    "itineraryId": "CLP-c223a160",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ES.jpg"
   },
   {
@@ -31647,7 +31642,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ER.jpg",
    "itineraryId": "CLP-db300ef3",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ER.jpg"
   },
   {
@@ -31709,7 +31704,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ES.jpg",
    "itineraryId": "CLP-488eef37",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ES.jpg"
   },
   {
@@ -31740,7 +31735,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ER.jpg",
    "itineraryId": "CLP-8f70c83e",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ER.jpg"
   },
   {
@@ -40116,32 +40111,17 @@
    ],
    "departures": [
     {
-     "date": "2027-08-31",
-     "priceFrom": 10530,
-     "cruisehostId": "SB355888270907"
-    },
-    {
-     "date": "2027-09-07",
-     "priceFrom": 11950,
-     "cruisehostId": "SB356321270914"
-    },
-    {
-     "date": "2027-09-14",
-     "priceFrom": 11950,
-     "cruisehostId": "SB356322270921"
-    },
-    {
      "date": "2027-09-21",
      "priceFrom": 11950,
      "cruisehostId": "SB356323270928"
     }
    ],
-   "priceFrom": 10530,
+   "priceFrom": 11950,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-4bcddc0f",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -40167,17 +40147,17 @@
    ],
    "departures": [
     {
-     "date": "2027-08-03",
-     "priceFrom": 10530,
-     "cruisehostId": "SB364774270810"
+     "date": "2027-07-20",
+     "priceFrom": 12660,
+     "cruisehostId": "SB364773270727"
     }
    ],
-   "priceFrom": 10530,
+   "priceFrom": 12660,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-37ecf05b",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -40575,7 +40555,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TE.jpg",
    "itineraryId": "REG-5d429c76",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TE.jpg"
   },
   {
@@ -40695,7 +40675,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TR.jpg",
    "itineraryId": "REG-2a51ad58",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TR.jpg"
   },
   {
@@ -40814,7 +40794,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LB.jpg",
    "itineraryId": "SDM-b3ac96f0",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LB.jpg"
   },
   {
@@ -40846,16 +40826,16 @@
    "departures": [
     {
      "date": "2027-04-03",
-     "priceFrom": 13089,
+     "priceFrom": 13769,
      "cruisehostId": "TV278570270418"
     }
    ],
-   "priceFrom": 13089,
+   "priceFrom": 13769,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TV.jpg",
    "itineraryId": "REG-aff90a8b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TV.jpg"
   },
   {
@@ -40879,6 +40859,21 @@
    ],
    "departures": [
     {
+     "date": "2027-06-15",
+     "priceFrom": 14790,
+     "cruisehostId": "SB345620270622"
+    },
+    {
+     "date": "2027-06-22",
+     "priceFrom": 14790,
+     "cruisehostId": "SB350119270629"
+    },
+    {
+     "date": "2027-06-29",
+     "priceFrom": 13370,
+     "cruisehostId": "SB345624270706"
+    },
+    {
      "date": "2027-07-06",
      "priceFrom": 11950,
      "cruisehostId": "SB345625270713"
@@ -40889,7 +40884,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-60444f8a",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -40990,16 +40985,16 @@
    "departures": [
     {
      "date": "2027-08-28",
-     "priceFrom": 12598,
+     "priceFrom": 12599,
      "cruisehostId": "KM321808270911"
     }
    ],
-   "priceFrom": 12598,
+   "priceFrom": 12599,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-4203075d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -41039,7 +41034,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TF.jpg",
    "itineraryId": "REG-8e5b28cf",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TF.jpg"
   },
   {
@@ -41079,7 +41074,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TR.jpg",
    "itineraryId": "REG-196e16f4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TR.jpg"
   },
   {
@@ -41113,7 +41108,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-257204a1",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -41146,7 +41141,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-899df4d9",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -41219,16 +41214,16 @@
    "departures": [
     {
      "date": "2027-09-04",
-     "priceFrom": 12798,
+     "priceFrom": 12799,
      "cruisehostId": "KM321816270918"
     }
    ],
-   "priceFrom": 12798,
+   "priceFrom": 12799,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-75147b5c",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -41302,7 +41297,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-2c87ce2d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -41361,16 +41356,16 @@
    "departures": [
     {
      "date": "2027-10-09",
-     "priceFrom": 12198,
+     "priceFrom": 12199,
      "cruisehostId": "KM321846271023"
     }
    ],
-   "priceFrom": 12198,
+   "priceFrom": 12199,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-aeba091c",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -41406,7 +41401,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SF.jpg",
    "itineraryId": "COM-a718ea52",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SF.jpg"
   },
   {
@@ -41477,16 +41472,16 @@
    "departures": [
     {
      "date": "2027-10-16",
-     "priceFrom": 11898,
+     "priceFrom": 12674,
      "cruisehostId": "KM321852271030"
     }
    ],
-   "priceFrom": 11898,
+   "priceFrom": 12674,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-4d55422f",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -41562,7 +41557,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/SB.jpg",
    "itineraryId": "COM-c3f0e1bf",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/SB.jpg"
   },
   {
@@ -41650,7 +41645,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T4.jpg",
    "itineraryId": "REG-44e54bf1",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T4.jpg"
   },
   {
@@ -41688,7 +41683,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LB.jpg",
    "itineraryId": "SDM-f9b05d19",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LB.jpg"
   },
   {
@@ -41726,16 +41721,16 @@
    "departures": [
     {
      "date": "2027-08-14",
-     "priceFrom": 14698,
+     "priceFrom": 14699,
      "cruisehostId": "KM321790270904"
     }
    ],
-   "priceFrom": 14698,
+   "priceFrom": 14699,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-212c2b43",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -41779,7 +41774,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U5.jpg",
    "itineraryId": "REG-eb24374d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U5.jpg"
   },
   {
@@ -41823,7 +41818,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TE.jpg",
    "itineraryId": "REG-4e47ff93",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TE.jpg"
   },
   {
@@ -41863,7 +41858,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TR.jpg",
    "itineraryId": "REG-dfa266ee",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TR.jpg"
   },
   {
@@ -41897,16 +41892,16 @@
    "departures": [
     {
      "date": "2027-07-05",
-     "priceFrom": 14859,
+     "priceFrom": 14499,
      "cruisehostId": "TR346679270722"
     }
    ],
-   "priceFrom": 14859,
+   "priceFrom": 14499,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TR.jpg",
    "itineraryId": "REG-21d98c1d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TR.jpg"
   },
   {
@@ -41987,16 +41982,16 @@
    "departures": [
     {
      "date": "2027-08-06",
-     "priceFrom": 14698,
+     "priceFrom": 14699,
      "cruisehostId": "KM321779270828"
     }
    ],
-   "priceFrom": 14698,
+   "priceFrom": 14699,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-65eaae63",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42035,16 +42030,16 @@
    "departures": [
     {
      "date": "2027-10-23",
-     "priceFrom": 14898,
+     "priceFrom": 14899,
      "cruisehostId": "KM321858271114"
     }
    ],
-   "priceFrom": 14898,
+   "priceFrom": 14899,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-7473c750",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42158,16 +42153,16 @@
    "departures": [
     {
      "date": "2027-09-11",
-     "priceFrom": 14498,
+     "priceFrom": 14499,
      "cruisehostId": "KM321822271002"
     }
    ],
-   "priceFrom": 14498,
+   "priceFrom": 14499,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-a788e521",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42213,7 +42208,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TE.jpg",
    "itineraryId": "REG-94bf8d6c",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TE.jpg"
   },
   {
@@ -42251,16 +42246,16 @@
    "departures": [
     {
      "date": "2027-08-21",
-     "priceFrom": 17998,
+     "priceFrom": 19169,
      "cruisehostId": "KM321802270911"
     }
    ],
-   "priceFrom": 17998,
+   "priceFrom": 19169,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-bc3853b8",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42298,16 +42293,16 @@
    "departures": [
     {
      "date": "2027-09-18",
-     "priceFrom": 15098,
+     "priceFrom": 15099,
      "cruisehostId": "KM321829271009"
     }
    ],
-   "priceFrom": 15098,
+   "priceFrom": 15099,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-16c57e23",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42345,16 +42340,16 @@
    "departures": [
     {
      "date": "2027-09-25",
-     "priceFrom": 15898,
+     "priceFrom": 15899,
      "cruisehostId": "KM321832271016"
     }
    ],
-   "priceFrom": 15898,
+   "priceFrom": 15899,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-598a146a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42392,16 +42387,16 @@
    "departures": [
     {
      "date": "2027-10-16",
-     "priceFrom": 16398,
+     "priceFrom": 16399,
      "cruisehostId": "KM321853271106"
     }
    ],
-   "priceFrom": 16398,
+   "priceFrom": 16399,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-f84882f9",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42489,7 +42484,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TR.jpg",
    "itineraryId": "REG-a70cf9f8",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TR.jpg"
   },
   {
@@ -42527,16 +42522,16 @@
    "departures": [
     {
      "date": "2027-08-28",
-     "priceFrom": 17398,
+     "priceFrom": 17399,
      "cruisehostId": "KM321809270918"
     }
    ],
-   "priceFrom": 17398,
+   "priceFrom": 17399,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-2de22c29",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42574,16 +42569,16 @@
    "departures": [
     {
      "date": "2027-09-04",
-     "priceFrom": 17798,
+     "priceFrom": 18954,
      "cruisehostId": "KM321817270925"
     }
    ],
-   "priceFrom": 17798,
+   "priceFrom": 18954,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-9c3c0c3e",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42622,16 +42617,16 @@
    "departures": [
     {
      "date": "2027-04-30",
-     "priceFrom": 18098,
+     "priceFrom": 15384,
      "cruisehostId": "KM321708270522"
     }
    ],
-   "priceFrom": 18098,
+   "priceFrom": 15384,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-45d8b813",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42714,16 +42709,16 @@
    "departures": [
     {
      "date": "2027-10-09",
-     "priceFrom": 18423,
+     "priceFrom": 18424,
      "cruisehostId": "KM321847271030"
     }
    ],
-   "priceFrom": 18423,
+   "priceFrom": 18424,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-2a1bea85",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42761,16 +42756,16 @@
    "departures": [
     {
      "date": "2027-10-02",
-     "priceFrom": 17498,
+     "priceFrom": 17499,
      "cruisehostId": "KM321841271023"
     }
    ],
-   "priceFrom": 17498,
+   "priceFrom": 17499,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-70b1c4d4",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42816,16 +42811,16 @@
    "departures": [
     {
      "date": "2027-08-06",
-     "priceFrom": 19198,
+     "priceFrom": 19199,
      "cruisehostId": "KM321780270904"
     }
    ],
-   "priceFrom": 19198,
+   "priceFrom": 19199,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-2a56ee27",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42866,16 +42861,16 @@
    "departures": [
     {
      "date": "2027-06-13",
-     "priceFrom": 17998,
+     "priceFrom": 14376,
      "cruisehostId": "KM321741270707"
     }
    ],
-   "priceFrom": 17998,
+   "priceFrom": 14376,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-fda6f504",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42915,16 +42910,16 @@
    "departures": [
     {
      "date": "2027-05-29",
-     "priceFrom": 20198,
+     "priceFrom": 15149,
      "cruisehostId": "KM321729270621"
     }
    ],
-   "priceFrom": 20198,
+   "priceFrom": 15149,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-0928b670",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -42955,16 +42950,16 @@
    "departures": [
     {
      "date": "2027-05-15",
-     "priceFrom": 16298,
+     "priceFrom": 13854,
      "cruisehostId": "KM321717270529"
     }
    ],
-   "priceFrom": 16298,
+   "priceFrom": 13854,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-c45d5e21",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43003,16 +42998,16 @@
    "departures": [
     {
      "date": "2027-07-15",
-     "priceFrom": 20098,
+     "priceFrom": 20099,
      "cruisehostId": "KM321761270806"
     }
    ],
-   "priceFrom": 20098,
+   "priceFrom": 20099,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-ff2acc8d",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43051,16 +43046,16 @@
    "departures": [
     {
      "date": "2027-07-23",
-     "priceFrom": 66000,
+     "priceFrom": 20599,
      "cruisehostId": "KM321770270814"
     }
    ],
-   "priceFrom": 66000,
+   "priceFrom": 20599,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-b816d446",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43101,16 +43096,16 @@
    "departures": [
     {
      "date": "2027-06-05",
-     "priceFrom": 20598,
+     "priceFrom": 16454,
      "cruisehostId": "KM321733270629"
     }
    ],
-   "priceFrom": 20598,
+   "priceFrom": 16454,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-4c3a1091",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43184,16 +43179,16 @@
    "departures": [
     {
      "date": "2027-05-22",
-     "priceFrom": 22898,
+     "priceFrom": 17174,
      "cruisehostId": "KM359238270613"
     }
    ],
-   "priceFrom": 22898,
+   "priceFrom": 17174,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-ba1b9de1",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43231,16 +43226,16 @@
    "departures": [
     {
      "date": "2027-05-08",
-     "priceFrom": 22398,
+     "priceFrom": 19039,
      "cruisehostId": "KM321712270529"
     }
    ],
-   "priceFrom": 22398,
+   "priceFrom": 19039,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-6b95b91a",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43278,16 +43273,16 @@
    "departures": [
     {
      "date": "2027-05-15",
-     "priceFrom": 22098,
+     "priceFrom": 18784,
      "cruisehostId": "KM321718270605"
     }
    ],
-   "priceFrom": 22098,
+   "priceFrom": 18784,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-fe048704",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -43332,16 +43327,16 @@
    "departures": [
     {
      "date": "2027-10-09",
-     "priceFrom": 22098,
+     "priceFrom": 22099,
      "cruisehostId": "KM321848271106"
     }
    ],
-   "priceFrom": 22098,
+   "priceFrom": 22099,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-8101a443",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -44041,7 +44036,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-bbf84f58",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -44076,7 +44071,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-689be19b",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -44111,7 +44106,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-b34accb2",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -44200,11 +44195,6 @@
      "date": "2027-04-14",
      "priceFrom": 2845,
      "cruisehostId": "LI325111270421"
-    },
-    {
-     "date": "2028-04-05",
-     "priceFrom": 3990,
-     "cruisehostId": "LI367566280412"
     }
    ],
    "priceFrom": 2845,
@@ -44212,7 +44202,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-5bff00e7",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -44238,11 +44228,6 @@
      "date": "2027-04-12",
      "priceFrom": 2845,
      "cruisehostId": "L2324621270419"
-    },
-    {
-     "date": "2027-04-19",
-     "priceFrom": 3048,
-     "cruisehostId": "L2324622270426"
     }
    ],
    "priceFrom": 2845,
@@ -44250,7 +44235,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-5dc6a21e",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -44333,7 +44318,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-25e9b94d",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -44368,7 +44353,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-5d188a29",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -44529,17 +44514,17 @@
    ],
    "departures": [
     {
-     "date": "2027-12-12",
-     "priceFrom": 3045,
-     "cruisehostId": "L6325035271219"
+     "date": "2027-11-28",
+     "priceFrom": 5309,
+     "cruisehostId": "L6325029271205"
     }
    ],
-   "priceFrom": 3045,
+   "priceFrom": 5309,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-ea444519",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -45047,7 +45032,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-2f48fe32",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -45281,47 +45266,27 @@
    ],
    "departures": [
     {
-     "date": "2027-03-30",
-     "priceFrom": 3395,
-     "cruisehostId": "L8324887270406"
+     "date": "2027-05-03",
+     "priceFrom": 5557,
+     "cruisehostId": "L8324891270510"
     },
     {
-     "date": "2027-04-06",
-     "priceFrom": 3756,
-     "cruisehostId": "L8324888270413"
+     "date": "2027-10-22",
+     "priceFrom": 4835,
+     "cruisehostId": "L8324918271029"
     },
     {
-     "date": "2027-06-09",
-     "priceFrom": 3895,
-     "cruisehostId": "L8324897270616"
-    },
-    {
-     "date": "2027-07-26",
-     "priceFrom": 3595,
-     "cruisehostId": "L8324904270802"
-    },
-    {
-     "date": "2027-08-12",
-     "priceFrom": 3595,
-     "cruisehostId": "L8324906270819"
-    },
-    {
-     "date": "2028-04-06",
-     "priceFrom": 4490,
-     "cruisehostId": "L8367567280413"
-    },
-    {
-     "date": "2028-04-13",
-     "priceFrom": 4490,
-     "cruisehostId": "L8367576280420"
+     "date": "2028-05-30",
+     "priceFrom": 4795,
+     "cruisehostId": "L8367621280606"
     }
    ],
-   "priceFrom": 3395,
+   "priceFrom": 4795,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L8.jpg",
    "itineraryId": "SLC-2e5b65b2",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L8.jpg"
   },
   {
@@ -45460,47 +45425,17 @@
    ],
    "departures": [
     {
-     "date": "2027-04-06",
-     "priceFrom": 4345,
-     "cruisehostId": "LF350992270413"
-    },
-    {
-     "date": "2027-05-03",
-     "priceFrom": 4610,
-     "cruisehostId": "LF351003270510"
-    },
-    {
-     "date": "2027-06-29",
-     "priceFrom": 3445,
-     "cruisehostId": "LF351022270706"
-    },
-    {
-     "date": "2027-08-02",
-     "priceFrom": 3445,
-     "cruisehostId": "LF351031270809"
-    },
-    {
-     "date": "2027-08-19",
-     "priceFrom": 3445,
-     "cruisehostId": "LF351034270826"
-    },
-    {
-     "date": "2028-03-30",
-     "priceFrom": 4395,
-     "cruisehostId": "LF367559280406"
-    },
-    {
-     "date": "2028-04-06",
-     "priceFrom": 4395,
-     "cruisehostId": "LF367568280413"
+     "date": "2028-05-03",
+     "priceFrom": 4740,
+     "cruisehostId": "LF367596280510"
     }
    ],
-   "priceFrom": 3445,
+   "priceFrom": 4740,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LF.jpg",
    "itineraryId": "SLC-c0e5276c",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LF.jpg"
   },
   {
@@ -45713,7 +45648,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-6bcd4e3a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -45738,17 +45673,22 @@
    ],
    "departures": [
     {
-     "date": "2027-06-16",
-     "priceFrom": 4301,
-     "cruisehostId": "L5324819270623"
+     "date": "2028-05-24",
+     "priceFrom": 4790,
+     "cruisehostId": "L5367613280531"
+    },
+    {
+     "date": "2028-06-21",
+     "priceFrom": 4790,
+     "cruisehostId": "L5367643280628"
     }
    ],
-   "priceFrom": 4301,
+   "priceFrom": 4790,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-10e18618",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -45773,37 +45713,37 @@
    ],
    "departures": [
     {
-     "date": "2027-06-28",
-     "priceFrom": 3895,
-     "cruisehostId": "L2324643270705"
+     "date": "2027-08-23",
+     "priceFrom": 4944,
+     "cruisehostId": "L2324660270830"
     },
     {
-     "date": "2027-07-12",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324647270719"
+     "date": "2028-05-05",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367598280512"
     },
     {
-     "date": "2027-07-26",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324651270802"
+     "date": "2028-05-19",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367609280526"
     },
     {
-     "date": "2027-08-09",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324655270816"
+     "date": "2028-06-02",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367626280609"
     },
     {
-     "date": "2027-10-04",
-     "priceFrom": 4354,
-     "cruisehostId": "L2324668271011"
+     "date": "2028-06-16",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367640280623"
     }
    ],
-   "priceFrom": 3595,
+   "priceFrom": 4790,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-c4961f07",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -45828,42 +45768,37 @@
    ],
    "departures": [
     {
-     "date": "2027-06-21",
-     "priceFrom": 4098,
-     "cruisehostId": "L2324639270628"
+     "date": "2028-04-28",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367590280505"
     },
     {
-     "date": "2027-07-05",
-     "priceFrom": 4695,
-     "cruisehostId": "L2324644270712"
+     "date": "2028-05-12",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367603280519"
     },
     {
-     "date": "2027-07-19",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324648270726"
+     "date": "2028-05-26",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367617280602"
     },
     {
-     "date": "2027-08-02",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324652270809"
+     "date": "2028-06-09",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367632280616"
     },
     {
-     "date": "2027-08-16",
-     "priceFrom": 3595,
-     "cruisehostId": "L2324656270823"
-    },
-    {
-     "date": "2027-09-27",
-     "priceFrom": 4504,
-     "cruisehostId": "L2324665271004"
+     "date": "2028-06-23",
+     "priceFrom": 4790,
+     "cruisehostId": "L2367646280630"
     }
    ],
-   "priceFrom": 3595,
+   "priceFrom": 4790,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-dfaad124",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -46010,37 +45945,17 @@
    ],
    "departures": [
     {
-     "date": "2027-04-14",
-     "priceFrom": 3648,
-     "cruisehostId": "LH357622270421"
-    },
-    {
-     "date": "2027-05-05",
-     "priceFrom": 4098,
-     "cruisehostId": "LH357631270512"
-    },
-    {
-     "date": "2027-05-26",
-     "priceFrom": 4098,
-     "cruisehostId": "LH357640270602"
-    },
-    {
-     "date": "2027-06-09",
-     "priceFrom": 3895,
-     "cruisehostId": "LH357643270616"
-    },
-    {
-     "date": "2027-08-25",
-     "priceFrom": 4695,
-     "cruisehostId": "LH357672270901"
+     "date": "2027-09-15",
+     "priceFrom": 5012,
+     "cruisehostId": "LH357678270922"
     }
    ],
-   "priceFrom": 3648,
+   "priceFrom": 5012,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-ef3a3335",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -46143,17 +46058,17 @@
    ],
    "departures": [
     {
-     "date": "2027-05-18",
-     "priceFrom": 4555,
-     "cruisehostId": "LN313261270525"
+     "date": "2027-05-04",
+     "priceFrom": 5045,
+     "cruisehostId": "LN313254270511"
     }
    ],
-   "priceFrom": 4555,
+   "priceFrom": 5045,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LN.jpg",
    "itineraryId": "SLC-6585cadf",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LN.jpg"
   },
   {
@@ -46178,17 +46093,27 @@
    ],
    "departures": [
     {
-     "date": "2027-05-11",
-     "priceFrom": 3645,
-     "cruisehostId": "LN313259270518"
+     "date": "2027-04-13",
+     "priceFrom": 5355,
+     "cruisehostId": "LN313240270420"
+    },
+    {
+     "date": "2027-10-05",
+     "priceFrom": 5420,
+     "cruisehostId": "LN345465271012"
+    },
+    {
+     "date": "2027-10-19",
+     "priceFrom": 5260,
+     "cruisehostId": "LN345474271026"
     }
    ],
-   "priceFrom": 3645,
+   "priceFrom": 5260,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LN.jpg",
    "itineraryId": "SLC-f0c89091",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LN.jpg"
   },
   {
@@ -46770,22 +46695,47 @@
    ],
    "departures": [
     {
-     "date": "2027-07-03",
-     "priceFrom": 4599,
-     "cruisehostId": "L3324746270710"
+     "date": "2027-06-26",
+     "priceFrom": 5201,
+     "cruisehostId": "L3324741270703"
     },
     {
-     "date": "2027-11-22",
-     "priceFrom": 3545,
-     "cruisehostId": "L3347282271129"
+     "date": "2027-08-29",
+     "priceFrom": 5253,
+     "cruisehostId": "L3324771270905"
+    },
+    {
+     "date": "2027-10-29",
+     "priceFrom": 5292,
+     "cruisehostId": "L3324799271105"
+    },
+    {
+     "date": "2028-03-20",
+     "priceFrom": 4920,
+     "cruisehostId": "L3367549280327"
+    },
+    {
+     "date": "2028-03-27",
+     "priceFrom": 4920,
+     "cruisehostId": "L3367554280403"
+    },
+    {
+     "date": "2028-04-23",
+     "priceFrom": 5395,
+     "cruisehostId": "L3367585280430"
+    },
+    {
+     "date": "2028-05-30",
+     "priceFrom": 5647,
+     "cruisehostId": "L3367620280606"
     }
    ],
-   "priceFrom": 3545,
+   "priceFrom": 4920,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L3.jpg",
    "itineraryId": "SLC-8a1df9c0",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L3.jpg"
   },
   {
@@ -46887,17 +46837,17 @@
    ],
    "departures": [
     {
-     "date": "2027-04-04",
-     "priceFrom": 3935,
-     "cruisehostId": "LI350990270414"
+     "date": "2028-04-02",
+     "priceFrom": 5270,
+     "cruisehostId": "LI368040280412"
     }
    ],
-   "priceFrom": 3935,
+   "priceFrom": 5270,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-5ebb6c9b",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -46934,7 +46884,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-21a07df7",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -46959,17 +46909,17 @@
    ],
    "departures": [
     {
-     "date": "2027-10-05",
-     "priceFrom": 4151,
-     "cruisehostId": "L1325060271012"
+     "date": "2027-09-21",
+     "priceFrom": 4707,
+     "cruisehostId": "L1325056270928"
     }
    ],
-   "priceFrom": 4151,
+   "priceFrom": 4707,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-33996f60",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -47005,7 +46955,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-dbe282e7",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -47052,7 +47002,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-a6b27c49",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -47098,7 +47048,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-ec312eb4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -47213,7 +47163,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-3b2d0120",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -47238,16 +47188,16 @@
    "departures": [
     {
      "date": "2027-04-26",
-     "priceFrom": 5716,
+     "priceFrom": 5501,
      "cruisehostId": "LG344604270503"
     }
    ],
-   "priceFrom": 5716,
+   "priceFrom": 5501,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-9e7270eb",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -47497,22 +47447,62 @@
    ],
    "departures": [
     {
-     "date": "2027-10-12",
-     "priceFrom": 4495,
-     "cruisehostId": "LF351053271022"
+     "date": "2027-05-20",
+     "priceFrom": 5405,
+     "cruisehostId": "LF351011270530"
     },
     {
-     "date": "2027-10-29",
-     "priceFrom": 4245,
-     "cruisehostId": "LF351056271108"
+     "date": "2027-05-30",
+     "priceFrom": 5195,
+     "cruisehostId": "LF351014270609"
+    },
+    {
+     "date": "2027-06-19",
+     "priceFrom": 5195,
+     "cruisehostId": "LF351019270629"
+    },
+    {
+     "date": "2027-07-06",
+     "priceFrom": 4895,
+     "cruisehostId": "LF351024270716"
+    },
+    {
+     "date": "2027-07-16",
+     "priceFrom": 4895,
+     "cruisehostId": "LF351026270726"
+    },
+    {
+     "date": "2027-08-09",
+     "priceFrom": 4705,
+     "cruisehostId": "LF351032270819"
+    },
+    {
+     "date": "2027-08-26",
+     "priceFrom": 5005,
+     "cruisehostId": "LF351035270905"
+    },
+    {
+     "date": "2027-09-05",
+     "priceFrom": 5005,
+     "cruisehostId": "LF351040270915"
+    },
+    {
+     "date": "2027-09-15",
+     "priceFrom": 5005,
+     "cruisehostId": "LF351045270925"
+    },
+    {
+     "date": "2027-10-02",
+     "priceFrom": 5005,
+     "cruisehostId": "LF351051271012"
     }
    ],
-   "priceFrom": 4245,
+   "priceFrom": 4705,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LF.jpg",
    "itineraryId": "SLC-20a2a958",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LF.jpg"
   },
   {
@@ -47549,7 +47539,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-00c4b39c",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -47955,7 +47945,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-7f0f7a73",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -48057,22 +48047,47 @@
    ],
    "departures": [
     {
-     "date": "2027-07-23",
-     "priceFrom": 4565,
-     "cruisehostId": "L2324650270802"
+     "date": "2027-06-25",
+     "priceFrom": 4955,
+     "cruisehostId": "L2324642270705"
     },
     {
-     "date": "2027-08-06",
-     "priceFrom": 4565,
-     "cruisehostId": "L2324654270816"
+     "date": "2027-08-20",
+     "priceFrom": 5365,
+     "cruisehostId": "L2324659270830"
+    },
+    {
+     "date": "2027-10-01",
+     "priceFrom": 4805,
+     "cruisehostId": "L2324667271011"
+    },
+    {
+     "date": "2028-05-02",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368083280512"
+    },
+    {
+     "date": "2028-05-16",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368101280526"
+    },
+    {
+     "date": "2028-05-30",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368122280609"
+    },
+    {
+     "date": "2028-06-13",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368148280623"
     }
    ],
-   "priceFrom": 4565,
+   "priceFrom": 4805,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-b954e400",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -48100,27 +48115,47 @@
    ],
    "departures": [
     {
-     "date": "2027-07-19",
-     "priceFrom": 4565,
-     "cruisehostId": "L2324649270729"
+     "date": "2027-06-21",
+     "priceFrom": 4955,
+     "cruisehostId": "L2324640270701"
     },
     {
-     "date": "2027-08-02",
-     "priceFrom": 4565,
-     "cruisehostId": "L2325276270812"
+     "date": "2027-07-05",
+     "priceFrom": 5665,
+     "cruisehostId": "L2324645270715"
     },
     {
-     "date": "2027-08-16",
-     "priceFrom": 4565,
-     "cruisehostId": "L2324657270826"
+     "date": "2027-09-27",
+     "priceFrom": 4955,
+     "cruisehostId": "L2324666271007"
+    },
+    {
+     "date": "2028-04-28",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368076280508"
+    },
+    {
+     "date": "2028-05-12",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368095280522"
+    },
+    {
+     "date": "2028-05-26",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368113280605"
+    },
+    {
+     "date": "2028-06-09",
+     "priceFrom": 5645,
+     "cruisehostId": "L2368141280619"
     }
    ],
-   "priceFrom": 4565,
+   "priceFrom": 4955,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-c7a65da0",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -48239,7 +48274,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-554034bd",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -48267,6 +48302,11 @@
    ],
    "departures": [
     {
+     "date": "2027-06-13",
+     "priceFrom": 4955,
+     "cruisehostId": "L5324818270623"
+    },
+    {
      "date": "2028-05-21",
      "priceFrom": 5645,
      "cruisehostId": "L5368111280531"
@@ -48277,12 +48317,12 @@
      "cruisehostId": "L5368153280628"
     }
    ],
-   "priceFrom": 5645,
+   "priceFrom": 4955,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-322afe25",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -48728,9 +48768,24 @@
    ],
    "departures": [
     {
+     "date": "2027-06-16",
+     "priceFrom": 4995,
+     "cruisehostId": "L8324898270626"
+    },
+    {
      "date": "2027-08-19",
      "priceFrom": 4695,
      "cruisehostId": "L8324907270829"
+    },
+    {
+     "date": "2027-08-29",
+     "priceFrom": 5580,
+     "cruisehostId": "L8324908270908"
+    },
+    {
+     "date": "2027-10-12",
+     "priceFrom": 5085,
+     "cruisehostId": "L8324916271022"
     }
    ],
    "priceFrom": 4695,
@@ -48738,7 +48793,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L8.jpg",
    "itineraryId": "SLC-2ba85e6d",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L8.jpg"
   },
   {
@@ -48775,7 +48830,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-aa812872",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -48832,22 +48887,17 @@
    ],
    "departures": [
     {
-     "date": "2027-01-30",
-     "priceFrom": 9125,
-     "cruisehostId": "LN313186270209"
-    },
-    {
-     "date": "2027-03-13",
-     "priceFrom": 9125,
-     "cruisehostId": "LN313219270323"
+     "date": "2027-05-08",
+     "priceFrom": 5445,
+     "cruisehostId": "LN313257270518"
     }
    ],
-   "priceFrom": 9125,
+   "priceFrom": 5445,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LN.jpg",
    "itineraryId": "SLC-a03bead5",
-   "syncedAt": "2026-12-11",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LN.jpg"
   },
   {
@@ -48874,17 +48924,17 @@
    ],
    "departures": [
     {
-     "date": "2027-11-23",
-     "priceFrom": 8245,
-     "cruisehostId": "LN345501271203"
+     "date": "2027-05-18",
+     "priceFrom": 4955,
+     "cruisehostId": "LN313262270528"
     }
    ],
-   "priceFrom": 8245,
+   "priceFrom": 4955,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LN.jpg",
    "itineraryId": "SLC-4162e3ed",
-   "syncedAt": "2026-12-11",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LN.jpg"
   },
   {
@@ -48911,27 +48961,32 @@
    ],
    "departures": [
     {
-     "date": "2027-05-10",
-     "priceFrom": 7410,
-     "cruisehostId": "LG325146270520"
+     "date": "2027-05-30",
+     "priceFrom": 5425,
+     "cruisehostId": "LG325148270609"
     },
     {
-     "date": "2027-09-05",
-     "priceFrom": 7830,
-     "cruisehostId": "LG325155270915"
+     "date": "2027-06-09",
+     "priceFrom": 5215,
+     "cruisehostId": "LG325149270619"
     },
     {
-     "date": "2027-10-09",
-     "priceFrom": 7530,
-     "cruisehostId": "LG325159271019"
+     "date": "2027-06-19",
+     "priceFrom": 5005,
+     "cruisehostId": "LG325150270629"
+    },
+    {
+     "date": "2027-08-12",
+     "priceFrom": 4895,
+     "cruisehostId": "LG325154270822"
     }
    ],
-   "priceFrom": 7410,
+   "priceFrom": 4895,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-9335f79d",
-   "syncedAt": "2026-12-10",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -49025,7 +49080,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-dc346030",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -49068,7 +49123,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-c12055f3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -49111,7 +49166,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-134ece2f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -49154,7 +49209,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-6b81eed3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -49197,7 +49252,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-5163fd7d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -49240,7 +49295,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-564bcd5d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -49283,7 +49338,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-5474d910",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -49321,7 +49376,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-fd633657",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -49388,27 +49443,37 @@
    ],
    "departures": [
     {
-     "date": "2027-10-19",
-     "priceFrom": 6880,
-     "cruisehostId": "L3324793271029"
+     "date": "2027-06-23",
+     "priceFrom": 5700,
+     "cruisehostId": "L3324739270703"
     },
     {
-     "date": "2028-04-20",
-     "priceFrom": 6505,
-     "cruisehostId": "L3368068280430"
+     "date": "2027-06-30",
+     "priceFrom": 5350,
+     "cruisehostId": "L3324743270710"
     },
     {
-     "date": "2028-05-27",
-     "priceFrom": 6505,
-     "cruisehostId": "L3368115280606"
+     "date": "2027-08-26",
+     "priceFrom": 5500,
+     "cruisehostId": "L3324769270905"
+    },
+    {
+     "date": "2027-10-26",
+     "priceFrom": 5350,
+     "cruisehostId": "L3324797271105"
+    },
+    {
+     "date": "2027-11-19",
+     "priceFrom": 4800,
+     "cruisehostId": "L3353624271129"
     }
    ],
-   "priceFrom": 6505,
+   "priceFrom": 4800,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L3.jpg",
    "itineraryId": "SLC-df69adba",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L3.jpg"
   },
   {
@@ -49560,7 +49625,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L8.jpg",
    "itineraryId": "SLC-ca41a7d4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L8.jpg"
   },
   {
@@ -49596,7 +49661,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-9a01baa7",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -49790,11 +49855,6 @@
    ],
    "departures": [
     {
-     "date": "2027-06-29",
-     "priceFrom": 5905,
-     "cruisehostId": "L5324822270711"
-    },
-    {
      "date": "2027-09-01",
      "priceFrom": 5505,
      "cruisehostId": "L5332865270913"
@@ -49805,7 +49865,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-02a876b1",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -49839,11 +49899,6 @@
      "cruisehostId": "L5352336270603"
     },
     {
-     "date": "2027-06-23",
-     "priceFrom": 5815,
-     "cruisehostId": "L5324821270705"
-    },
-    {
      "date": "2027-08-26",
      "priceFrom": 5705,
      "cruisehostId": "L5324838270907"
@@ -49854,7 +49909,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-b9aa09cf",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -49896,7 +49951,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-37435c37",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -49964,17 +50019,27 @@
    ],
    "departures": [
     {
-     "date": "2027-10-02",
-     "priceFrom": 11260,
-     "cruisehostId": "L3324787271012"
+     "date": "2027-07-20",
+     "priceFrom": 5655,
+     "cruisehostId": "L3324755270730"
+    },
+    {
+     "date": "2027-07-30",
+     "priceFrom": 5655,
+     "cruisehostId": "L3324759270809"
+    },
+    {
+     "date": "2027-08-09",
+     "priceFrom": 5255,
+     "cruisehostId": "L3324763270819"
     }
    ],
-   "priceFrom": 11260,
+   "priceFrom": 5255,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L3.jpg",
    "itineraryId": "SLC-6bf5cb57",
-   "syncedAt": "2026-12-12",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L3.jpg"
   },
   {
@@ -50114,17 +50179,17 @@
    ],
    "departures": [
     {
-     "date": "2027-10-22",
-     "priceFrom": 6690,
-     "cruisehostId": "L3324796271031"
+     "date": "2027-07-03",
+     "priceFrom": 5160,
+     "cruisehostId": "L3324747270712"
     }
    ],
-   "priceFrom": 6690,
+   "priceFrom": 5160,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L3.jpg",
    "itineraryId": "SLC-2f3475eb",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L3.jpg"
   },
   {
@@ -50475,7 +50540,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-67018a25",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -50504,17 +50569,22 @@
    ],
    "departures": [
     {
-     "date": "2027-05-01",
-     "priceFrom": 6370,
-     "cruisehostId": "LF325225270510"
+     "date": "2027-06-27",
+     "priceFrom": 5350,
+     "cruisehostId": "LF325259270706"
+    },
+    {
+     "date": "2027-07-31",
+     "priceFrom": 5280,
+     "cruisehostId": "LF353603270809"
     }
    ],
-   "priceFrom": 6370,
+   "priceFrom": 5280,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LF.jpg",
    "itineraryId": "SLC-7ba5c179",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LF.jpg"
   },
   {
@@ -50725,7 +50795,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-98bd1a9a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -50765,7 +50835,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-1753fdc6",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -50806,7 +50876,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-73f697d3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -50847,7 +50917,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-1dd2a9ec",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -51086,17 +51156,17 @@
    ],
    "departures": [
     {
-     "date": "2027-03-24",
-     "priceFrom": 6690,
-     "cruisehostId": "LI325208270407"
+     "date": "2027-10-27",
+     "priceFrom": 5495,
+     "cruisehostId": "LI355061271110"
     }
    ],
-   "priceFrom": 6690,
+   "priceFrom": 5495,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-71fa0835",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -51129,22 +51199,17 @@
    ],
    "departures": [
     {
-     "date": "2028-05-16",
-     "priceFrom": 8180,
-     "cruisehostId": "L6367604280530"
-    },
-    {
-     "date": "2028-06-13",
-     "priceFrom": 8180,
-     "cruisehostId": "L6367633280627"
+     "date": "2027-10-22",
+     "priceFrom": 5495,
+     "cruisehostId": "L6325309271105"
     }
    ],
-   "priceFrom": 8180,
+   "priceFrom": 5495,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-c6aa9c1a",
-   "syncedAt": "2026-12-11",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -51187,7 +51252,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-2ca3f369",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -51223,17 +51288,17 @@
    ],
    "departures": [
     {
-     "date": "2027-10-11",
-     "priceFrom": 10488,
-     "cruisehostId": "L5324844271026"
+     "date": "2027-03-27",
+     "priceFrom": 5495,
+     "cruisehostId": "L5324807270411"
     }
    ],
-   "priceFrom": 10488,
+   "priceFrom": 5495,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-1c13eba0",
-   "syncedAt": "2026-12-12",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -51266,32 +51331,17 @@
    ],
    "departures": [
     {
-     "date": "2027-03-26",
-     "priceFrom": 8995,
-     "cruisehostId": "L7325209270409"
-    },
-    {
-     "date": "2027-06-04",
-     "priceFrom": 8121,
-     "cruisehostId": "L7325247270618"
-    },
-    {
-     "date": "2028-05-16",
-     "priceFrom": 8180,
-     "cruisehostId": "L7367605280530"
-    },
-    {
-     "date": "2028-06-13",
-     "priceFrom": 8180,
-     "cruisehostId": "L7367634280627"
+     "date": "2027-10-22",
+     "priceFrom": 5495,
+     "cruisehostId": "L7325310271105"
     }
    ],
-   "priceFrom": 8121,
+   "priceFrom": 5495,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-3c5681a6",
-   "syncedAt": "2026-12-11",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -51381,7 +51431,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-f39a9773",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -51501,7 +51551,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-d1f70e35",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -51586,7 +51636,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-905067b5",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -51652,17 +51702,17 @@
    ],
    "departures": [
     {
-     "date": "2027-10-17",
-     "priceFrom": 4675,
-     "cruisehostId": "L2324677271027"
+     "date": "2027-06-13",
+     "priceFrom": 4975,
+     "cruisehostId": "L2324638270623"
     }
    ],
-   "priceFrom": 4675,
+   "priceFrom": 4975,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-544d7472",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -51738,7 +51788,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-8e48db76",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -51863,7 +51913,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-ad60dcf6",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -51942,7 +51992,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-c49c9e51",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -51982,7 +52032,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LF.jpg",
    "itineraryId": "SLC-17bc7c7d",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LF.jpg"
   },
   {
@@ -52390,7 +52440,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-d230e822",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -52417,17 +52467,17 @@
    ],
    "departures": [
     {
-     "date": "2028-04-06",
-     "priceFrom": 6625,
-     "cruisehostId": "L0368048280416"
+     "date": "2027-04-26",
+     "priceFrom": 4975,
+     "cruisehostId": "L0324964270506"
     }
    ],
-   "priceFrom": 6625,
+   "priceFrom": 4975,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-18be2ae0",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -54652,17 +54702,17 @@
    ],
    "departures": [
     {
-     "date": "2028-03-03",
-     "priceFrom": 6390,
-     "cruisehostId": "L0367544280317"
+     "date": "2027-11-09",
+     "priceFrom": 4845,
+     "cruisehostId": "L0325317271123"
     }
    ],
-   "priceFrom": 6390,
+   "priceFrom": 4845,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-1ee85c3e",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -54698,7 +54748,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-70060032",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -56236,7 +56286,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-fbe1351a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -67852,16 +67902,16 @@
    "departures": [
     {
      "date": "2028-02-24",
-     "priceFrom": 5200,
+     "priceFrom": 6100,
      "cruisehostId": "T6365877280303"
     }
    ],
-   "priceFrom": 5200,
+   "priceFrom": 6100,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-1a05bfb4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -67887,16 +67937,16 @@
    "departures": [
     {
      "date": "2028-02-10",
-     "priceFrom": 5650,
+     "priceFrom": 6450,
      "cruisehostId": "T6365876280219"
     }
    ],
-   "priceFrom": 5650,
+   "priceFrom": 6450,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-946776e3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -67929,7 +67979,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-fe3e9bd7",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -67956,16 +68006,16 @@
    "departures": [
     {
      "date": "2028-01-15",
-     "priceFrom": 5300,
+     "priceFrom": 5850,
      "cruisehostId": "T6339014280125"
     }
    ],
-   "priceFrom": 5300,
+   "priceFrom": 5850,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-935dbb2e",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -68003,7 +68053,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LL.jpg",
    "itineraryId": "SLC-85af2ca9",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LL.jpg"
   },
   {
@@ -68040,7 +68090,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-807d4889",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -68240,17 +68290,17 @@
    ],
    "departures": [
     {
-     "date": "2027-04-14",
-     "priceFrom": 4540,
-     "cruisehostId": "LH373264270423"
+     "date": "2027-05-05",
+     "priceFrom": 5040,
+     "cruisehostId": "LH373266270514"
     }
    ],
-   "priceFrom": 4540,
+   "priceFrom": 5040,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-dc4a75c2",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -68287,7 +68337,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-9fb31c38",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -68320,7 +68370,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-d9059050",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -68363,7 +68413,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-696ef24f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -68453,7 +68503,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-9e07189c",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -68490,7 +68540,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-49ac499b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -68525,7 +68575,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L1.jpg",
    "itineraryId": "SLC-c7bb14b0",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L1.jpg"
   },
   {
@@ -68560,7 +68610,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-7c458a94",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -68595,7 +68645,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-0140ff8b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -68662,7 +68712,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-50e72f64",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -68699,7 +68749,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-5be77e2a",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -68736,7 +68786,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L5.jpg",
    "itineraryId": "SLC-512722df",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L5.jpg"
   },
   {
@@ -68811,7 +68861,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-cc5a7519",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -68849,7 +68899,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-5bc93b98",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -68884,7 +68934,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-d7658ccc",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -68913,16 +68963,16 @@
    "departures": [
     {
      "date": "2027-08-21",
-     "priceFrom": 5050,
+     "priceFrom": 5550,
      "cruisehostId": "TA331851270902"
     }
    ],
-   "priceFrom": 5050,
+   "priceFrom": 5550,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TA.jpg",
    "itineraryId": "SSE-804c3347",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TA.jpg"
   },
   {
@@ -68957,7 +69007,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-32e2ed46",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -69027,16 +69077,16 @@
    "departures": [
     {
      "date": "2028-03-24",
-     "priceFrom": 6100,
+     "priceFrom": 6600,
      "cruisehostId": "T6364654280408"
     }
    ],
-   "priceFrom": 6100,
+   "priceFrom": 6600,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
    "itineraryId": "SSE-8e364048",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T6.jpg"
   },
   {
@@ -69110,7 +69160,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-c16731d0",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -69179,16 +69229,16 @@
    "departures": [
     {
      "date": "2028-04-01",
-     "priceFrom": 5900,
+     "priceFrom": 6350,
      "cruisehostId": "U8366888280415"
     }
    ],
-   "priceFrom": 5900,
+   "priceFrom": 6350,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U8.jpg",
    "itineraryId": "SSE-9140ccc9",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U8.jpg"
   },
   {
@@ -69219,16 +69269,16 @@
    "departures": [
     {
      "date": "2028-03-18",
-     "priceFrom": 6350,
+     "priceFrom": 6450,
      "cruisehostId": "TD331866280401"
     }
    ],
-   "priceFrom": 6350,
+   "priceFrom": 6450,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-f857bd41",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -69385,7 +69435,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-589fe127",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M2.jpg"
   },
   {
@@ -69664,17 +69714,17 @@
    ],
    "departures": [
     {
-     "date": "2028-05-20",
-     "priceFrom": 6420,
-     "cruisehostId": "LG367942280530"
+     "date": "2028-03-27",
+     "priceFrom": 5595,
+     "cruisehostId": "LG367938280406"
     }
    ],
-   "priceFrom": 6420,
+   "priceFrom": 5595,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-deca10d6",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -69705,11 +69755,6 @@
      "date": "2028-04-06",
      "priceFrom": 5595,
      "cruisehostId": "LG367939280416"
-    },
-    {
-     "date": "2028-05-10",
-     "priceFrom": 6210,
-     "cruisehostId": "LG367941280520"
     }
    ],
    "priceFrom": 5595,
@@ -69717,7 +69762,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LG.jpg",
    "itineraryId": "SLC-9221532e",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LG.jpg"
   },
   {
@@ -69754,7 +69799,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-f09eebc7",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -73048,16 +73093,16 @@
    "departures": [
     {
      "date": "2027-05-08",
-     "priceFrom": 19389,
+     "priceFrom": 19299,
      "cruisehostId": "U5318996270525"
     }
    ],
-   "priceFrom": 19389,
+   "priceFrom": 19299,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U5.jpg",
    "itineraryId": "REG-7990fb78",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U5.jpg"
   },
   {
@@ -73088,16 +73133,16 @@
    "departures": [
     {
      "date": "2027-07-23",
-     "priceFrom": 17498,
+     "priceFrom": 17499,
      "cruisehostId": "KM321769270806"
     }
    ],
-   "priceFrom": 17498,
+   "priceFrom": 17499,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-5c435089",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -73141,7 +73186,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U5.jpg",
    "itineraryId": "REG-a409be89",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U5.jpg"
   },
   {
@@ -73525,21 +73570,21 @@
    "departures": [
     {
      "date": "2028-01-22",
-     "priceFrom": 4800,
+     "priceFrom": 5750,
      "cruisehostId": "TD332201280129"
     },
     {
      "date": "2028-01-29",
-     "priceFrom": 4800,
+     "priceFrom": 5750,
      "cruisehostId": "TD332202280205"
     }
    ],
-   "priceFrom": 4800,
+   "priceFrom": 5750,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TD.jpg",
    "itineraryId": "SSE-2599c14f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TD.jpg"
   },
   {
@@ -73574,7 +73619,8 @@
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M2.jpg",
    "itineraryId": "EXP-fb8ed2e4",
    "syncedAt": "2026-11-22",
-   "shipImage": "media/cruisehost/M2.jpg"
+   "shipImage": "media/cruisehost/M2.jpg",
+   "hidden": true
   },
   {
    "cruisehostId": "CLP-930a0871",
@@ -74322,16 +74368,16 @@
    "departures": [
     {
      "date": "2028-04-06",
-     "priceFrom": 16898,
+     "priceFrom": 16899,
      "cruisehostId": "KM352617280429"
     }
    ],
-   "priceFrom": 16898,
+   "priceFrom": 16899,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-2a535e35",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -74517,7 +74563,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-c05a3b61",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -74554,7 +74600,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L6.jpg",
    "itineraryId": "SLC-d5bc27d4",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L6.jpg"
   },
   {
@@ -76356,7 +76402,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-b60cbf2b",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -76621,16 +76667,16 @@
    "departures": [
     {
      "date": "2028-05-06",
-     "priceFrom": 5025,
+     "priceFrom": 5260,
      "cruisehostId": "M4325668280518"
     }
    ],
-   "priceFrom": 5025,
+   "priceFrom": 5260,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-9dfec6b2",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -76666,7 +76712,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-e4197c2f",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -77182,7 +77228,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-eb177797",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -77221,7 +77267,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-fda2c3bd",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -77260,7 +77306,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-e4894949",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -77295,7 +77341,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L7.jpg",
    "itineraryId": "SLC-9f74d8a2",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L7.jpg"
   },
   {
@@ -77337,7 +77383,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-6e7ae0ad",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -77374,7 +77420,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-f6dc97e8",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -77447,7 +77493,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-ec2d11f0",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -78264,7 +78310,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L2.jpg",
    "itineraryId": "SLC-15efbae9",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L2.jpg"
   },
   {
@@ -79844,7 +79890,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ER.jpg",
    "itineraryId": "CLP-b5af048f",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ER.jpg"
   },
   {
@@ -79874,7 +79920,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/ES.jpg",
    "itineraryId": "CLP-acc96572",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/ES.jpg"
   },
   {
@@ -79936,16 +79982,16 @@
    "departures": [
     {
      "date": "2028-05-06",
-     "priceFrom": 13198,
+     "priceFrom": 13199,
      "cruisehostId": "KM352633280520"
     }
    ],
-   "priceFrom": 13198,
+   "priceFrom": 13199,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-b1e4f3cb",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -79991,7 +80037,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/U5.jpg",
    "itineraryId": "REG-5589e873",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/U5.jpg"
   },
   {
@@ -80029,16 +80075,16 @@
    "departures": [
     {
      "date": "2028-04-15",
-     "priceFrom": 16198,
+     "priceFrom": 16199,
      "cruisehostId": "KM352622280506"
     }
    ],
-   "priceFrom": 16198,
+   "priceFrom": 16199,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-2058a267",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -80076,16 +80122,16 @@
    "departures": [
     {
      "date": "2028-04-22",
-     "priceFrom": 16998,
+     "priceFrom": 16999,
      "cruisehostId": "KM352626280513"
     }
    ],
-   "priceFrom": 16998,
+   "priceFrom": 16999,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-7703b9cb",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -80123,16 +80169,16 @@
    "departures": [
     {
      "date": "2028-04-29",
-     "priceFrom": 17598,
+     "priceFrom": 17599,
      "cruisehostId": "KM352630280520"
     }
    ],
-   "priceFrom": 17598,
+   "priceFrom": 17599,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-387aa015",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -80170,16 +80216,16 @@
    "departures": [
     {
      "date": "2028-05-06",
-     "priceFrom": 17698,
+     "priceFrom": 17699,
      "cruisehostId": "KM352634280527"
     }
    ],
-   "priceFrom": 17698,
+   "priceFrom": 17699,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-58718d08",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -81147,16 +81193,16 @@
    "departures": [
     {
      "date": "2028-04-06",
-     "priceFrom": 21998,
+     "priceFrom": 21999,
      "cruisehostId": "KM352618280506"
     }
    ],
-   "priceFrom": 21998,
+   "priceFrom": 21999,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-80f6afc3",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -81201,16 +81247,16 @@
    "departures": [
     {
      "date": "2028-04-29",
-     "priceFrom": 22598,
+     "priceFrom": 22599,
      "cruisehostId": "KM352631280527"
     }
    ],
-   "priceFrom": 22598,
+   "priceFrom": 22599,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-09af94ed",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -81255,16 +81301,16 @@
    "departures": [
     {
      "date": "2028-04-15",
-     "priceFrom": 22598,
+     "priceFrom": 22599,
      "cruisehostId": "KM352623280513"
     }
    ],
-   "priceFrom": 22598,
+   "priceFrom": 22599,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-e248c362",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -83711,22 +83757,17 @@
    ],
    "departures": [
     {
-     "date": "2028-01-23",
-     "priceFrom": 7103,
-     "cruisehostId": "LO378193280203"
-    },
-    {
-     "date": "2028-03-11",
-     "priceFrom": 6910,
-     "cruisehostId": "LO379233280322"
+     "date": "2028-05-14",
+     "priceFrom": 5415,
+     "cruisehostId": "LO378273280525"
     }
    ],
-   "priceFrom": 6910,
+   "priceFrom": 5415,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LO.jpg",
    "itineraryId": "SLC-4ae33cf8",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LO.jpg"
   },
   {
@@ -83757,22 +83798,17 @@
    ],
    "departures": [
     {
-     "date": "2028-01-28",
-     "priceFrom": 6910,
-     "cruisehostId": "LO378196280208"
-    },
-    {
-     "date": "2028-02-29",
-     "priceFrom": 6910,
-     "cruisehostId": "LO378221280311"
+     "date": "2028-05-03",
+     "priceFrom": 5415,
+     "cruisehostId": "LO378267280514"
     }
    ],
-   "priceFrom": 6910,
+   "priceFrom": 5415,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LO.jpg",
    "itineraryId": "SLC-2ac800ab",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LO.jpg"
   },
   {
@@ -83800,32 +83836,17 @@
    ],
    "departures": [
     {
-     "date": "2028-01-15",
-     "priceFrom": 7073,
-     "cruisehostId": "LO378184280123"
-    },
-    {
-     "date": "2028-01-31",
-     "priceFrom": 7073,
-     "cruisehostId": "LO378201280208"
-    },
-    {
-     "date": "2028-03-03",
-     "priceFrom": 6880,
-     "cruisehostId": "LO378226280311"
-    },
-    {
-     "date": "2028-04-20",
-     "priceFrom": 6510,
-     "cruisehostId": "LO378260280428"
+     "date": "2028-05-06",
+     "priceFrom": 5565,
+     "cruisehostId": "LO378269280514"
     }
    ],
-   "priceFrom": 6510,
+   "priceFrom": 5565,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LO.jpg",
    "itineraryId": "SLC-98273d49",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LO.jpg"
   },
   {
@@ -83851,42 +83872,17 @@
    ],
    "departures": [
     {
-     "date": "2028-01-23",
-     "priceFrom": 7073,
-     "cruisehostId": "LO378192280131"
-    },
-    {
-     "date": "2028-02-08",
-     "priceFrom": 7073,
-     "cruisehostId": "LO378209280216"
-    },
-    {
-     "date": "2028-03-11",
-     "priceFrom": 6880,
-     "cruisehostId": "LO379607280319"
-    },
-    {
-     "date": "2028-03-27",
-     "priceFrom": 7073,
-     "cruisehostId": "LO378242280404"
-    },
-    {
-     "date": "2028-04-12",
-     "priceFrom": 6510,
-     "cruisehostId": "LO378254280420"
-    },
-    {
-     "date": "2028-04-28",
-     "priceFrom": 6510,
-     "cruisehostId": "LO378264280506"
+     "date": "2028-05-14",
+     "priceFrom": 5565,
+     "cruisehostId": "LO378272280522"
     }
    ],
-   "priceFrom": 6510,
+   "priceFrom": 5565,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LO.jpg",
    "itineraryId": "SLC-a88f7679",
-   "syncedAt": "2026-12-09",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LO.jpg"
   },
   {
@@ -84388,16 +84384,16 @@
    "departures": [
     {
      "date": "2027-07-01",
-     "priceFrom": 6175,
+     "priceFrom": 5330,
      "cruisehostId": "M4379163270707"
     }
    ],
-   "priceFrom": 6175,
+   "priceFrom": 5330,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M4.jpg",
    "itineraryId": "EXP-d128d961",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M4.jpg"
   },
   {
@@ -85028,7 +85024,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-fb8a7106",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -85143,7 +85139,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-79d51658",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85183,7 +85179,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-bd8c5578",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85223,7 +85219,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-3d27aecb",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85263,7 +85259,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-888e0288",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85303,7 +85299,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-7184e830",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85343,7 +85339,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-73d313cb",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85383,7 +85379,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M5.jpg",
    "itineraryId": "EXP-fa5bb5ca",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M5.jpg"
   },
   {
@@ -85466,7 +85462,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-43aae470",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -86272,7 +86268,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M1.jpg",
    "itineraryId": "EXP-727cc739",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M1.jpg"
   },
   {
@@ -86800,7 +86796,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/EF.jpg",
    "itineraryId": "CLP-8e7973b1",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/EF.jpg"
   },
   {
@@ -89309,17 +89305,22 @@
    ],
    "departures": [
     {
-     "date": "2027-09-08",
-     "priceFrom": 8342,
-     "cruisehostId": "LI357676270922"
+     "date": "2027-07-28",
+     "priceFrom": 5395,
+     "cruisehostId": "LI357662270811"
+    },
+    {
+     "date": "2027-08-18",
+     "priceFrom": 5395,
+     "cruisehostId": "LI357669270901"
     }
    ],
-   "priceFrom": 8342,
+   "priceFrom": 5395,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-deb91586",
-   "syncedAt": "2026-12-11",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -92159,21 +92160,21 @@
    "departures": [
     {
      "date": "2028-06-08",
-     "priceFrom": 4700,
+     "priceFrom": 5300,
      "cruisehostId": "T1365274280615"
     },
     {
      "date": "2028-06-22",
-     "priceFrom": 4800,
+     "priceFrom": 5400,
      "cruisehostId": "T1365280280629"
     }
    ],
-   "priceFrom": 4700,
+   "priceFrom": 5300,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T1.jpg",
    "itineraryId": "SSE-fc4ef4c3",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T1.jpg"
   },
   {
@@ -92266,21 +92267,21 @@
    "departures": [
     {
      "date": "2028-06-01",
-     "priceFrom": 4850,
+     "priceFrom": 5500,
      "cruisehostId": "T0365272280608"
     },
     {
      "date": "2028-06-15",
-     "priceFrom": 5200,
+     "priceFrom": 5750,
      "cruisehostId": "T0365278280622"
     }
    ],
-   "priceFrom": 4850,
+   "priceFrom": 5500,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T0.jpg",
    "itineraryId": "SSE-b5904adc",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T0.jpg"
   },
   {
@@ -92304,21 +92305,21 @@
    "departures": [
     {
      "date": "2028-06-08",
-     "priceFrom": 4850,
+     "priceFrom": 5500,
      "cruisehostId": "T0365275280615"
     },
     {
      "date": "2028-06-22",
-     "priceFrom": 5400,
+     "priceFrom": 5900,
      "cruisehostId": "T0365281280629"
     }
    ],
-   "priceFrom": 4850,
+   "priceFrom": 5500,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T0.jpg",
    "itineraryId": "SSE-3c66f678",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T0.jpg"
   },
   {
@@ -92489,7 +92490,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/M3.jpg",
    "itineraryId": "EXP-b48d1ad0",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/M3.jpg"
   },
   {
@@ -92515,16 +92516,16 @@
    "departures": [
     {
      "date": "2028-05-30",
-     "priceFrom": 5900,
+     "priceFrom": 6350,
      "cruisehostId": "T1365271280608"
     }
    ],
-   "priceFrom": 5900,
+   "priceFrom": 6350,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T1.jpg",
    "itineraryId": "SSE-54390156",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T1.jpg"
   },
   {
@@ -92552,16 +92553,16 @@
    "departures": [
     {
      "date": "2028-05-21",
-     "priceFrom": 6150,
+     "priceFrom": 6500,
      "cruisehostId": "TP365932280601"
     }
    ],
-   "priceFrom": 6150,
+   "priceFrom": 6500,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
    "itineraryId": "SSE-63aa40ce",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/TP.jpg"
   },
   {
@@ -92587,16 +92588,16 @@
    "departures": [
     {
      "date": "2028-05-23",
-     "priceFrom": 6150,
+     "priceFrom": 6500,
      "cruisehostId": "T0365269280601"
     }
    ],
-   "priceFrom": 6150,
+   "priceFrom": 6500,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/T0.jpg",
    "itineraryId": "SSE-5002946c",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/T0.jpg"
   },
   {
@@ -92717,7 +92718,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LA.jpg",
    "itineraryId": "SDM-c5be0079",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LA.jpg"
   },
   {
@@ -92755,16 +92756,16 @@
    "departures": [
     {
      "date": "2028-05-13",
-     "priceFrom": 16498,
+     "priceFrom": 16499,
      "cruisehostId": "KM352638280603"
     }
    ],
-   "priceFrom": 16498,
+   "priceFrom": 16499,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-67e87361",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -92792,17 +92793,17 @@
    ],
    "departures": [
     {
-     "date": "2027-07-18",
-     "priceFrom": 4565,
-     "cruisehostId": "LI357657270728"
+     "date": "2027-05-02",
+     "priceFrom": 4965,
+     "cruisehostId": "LI357630270512"
     }
    ],
-   "priceFrom": 4565,
+   "priceFrom": 4965,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LI.jpg",
    "itineraryId": "SLC-6c769959",
-   "syncedAt": "2026-12-13",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LI.jpg"
   },
   {
@@ -92878,7 +92879,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/LH.jpg",
    "itineraryId": "SLC-f6935d4d",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/LH.jpg"
   },
   {
@@ -92919,7 +92920,7 @@
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/L0.jpg",
    "itineraryId": "SLC-98a9b894",
-   "syncedAt": "2026-12-07",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/L0.jpg"
   },
   {
@@ -93148,16 +93149,16 @@
    "departures": [
     {
      "date": "2028-05-06",
-     "priceFrom": 22698,
+     "priceFrom": 22699,
      "cruisehostId": "KM352635280603"
     }
    ],
-   "priceFrom": 22698,
+   "priceFrom": 22699,
    "priceStrike": null,
    "currency": "EUR",
    "shipImageSource": "https://images.cruisec.net/images/ships/ships/KM.jpg",
    "itineraryId": "SBN-85735ae0",
-   "syncedAt": "2026-12-08",
+   "syncedAt": "2026-12-14",
    "shipImage": "media/cruisehost/KM.jpg"
   },
   {
@@ -94396,6 +94397,156 @@
    "itineraryId": "SLC-618e329b",
    "syncedAt": "2026-12-13",
    "shipImage": "media/cruisehost/L1.jpg"
+  },
+  {
+   "cruisehostId": "SSE-e70a14d9",
+   "line": "Silversea",
+   "kind": "SEA",
+   "lineCode": "SSE",
+   "ship": "Silver Muse",
+   "nights": 7,
+   "region": "Alaska",
+   "route": [
+    "Vancouver",
+    "Cruising Day",
+    "Ketchikan, Alaska",
+    "Endicott Arm, Alaska",
+    "Juneau, Alaska",
+    "Skagway, Alaska",
+    "Icy Bay",
+    "Valdez, Alaska",
+    "Seward, Alaska"
+   ],
+   "departures": [
+    {
+     "date": "2028-06-15",
+     "priceFrom": 5300,
+     "cruisehostId": "T1365277280622"
+    }
+   ],
+   "priceFrom": 5300,
+   "priceStrike": null,
+   "currency": "EUR",
+   "shipImageSource": "https://images.cruisec.net/images/ships/ships/T1.jpg",
+   "itineraryId": "SSE-e70a14d9",
+   "syncedAt": "2026-12-14",
+   "shipImage": "media/cruisehost/T1.jpg"
+  },
+  {
+   "cruisehostId": "SSE-62f6d3b4",
+   "line": "Silversea",
+   "kind": "SEA",
+   "lineCode": "SSE",
+   "ship": "Silver Whisper",
+   "nights": 7,
+   "region": "Alaska",
+   "route": [
+    "Vancouver",
+    "Inside Passage",
+    "Ketchikan, Alaska",
+    "Endicott Arm, Alaska",
+    "Juneau, Alaska",
+    "Skagway, Alaska",
+    "Icy Bay",
+    "Valdez, Alaska",
+    "Seward, Alaska"
+   ],
+   "departures": [
+    {
+     "date": "2027-07-01",
+     "priceFrom": 5550,
+     "cruisehostId": "TP331668270708"
+    },
+    {
+     "date": "2027-08-12",
+     "priceFrom": 5500,
+     "cruisehostId": "TP331674270819"
+    },
+    {
+     "date": "2027-08-26",
+     "priceFrom": 5900,
+     "cruisehostId": "TP331676270902"
+    }
+   ],
+   "priceFrom": 5500,
+   "priceStrike": null,
+   "currency": "EUR",
+   "shipImageSource": "https://images.cruisec.net/images/ships/ships/TP.jpg",
+   "itineraryId": "SSE-62f6d3b4",
+   "syncedAt": "2026-12-14",
+   "shipImage": "media/cruisehost/TP.jpg"
+  },
+  {
+   "cruisehostId": "SSE-6cdd468b",
+   "line": "Silversea",
+   "kind": "SEA",
+   "lineCode": "SSE",
+   "ship": "Silver Dawn",
+   "nights": 11,
+   "region": "Southern Caribbean",
+   "route": [
+    "San Juan",
+    "Jost Van Dyke",
+    "Gustavia, St. Barthelemy",
+    "Basseterre",
+    "Fort-de-France",
+    "Canouan Islands",
+    "Cruising Day",
+    "Kralendijk, Bonaire",
+    "Willemstad, Curacao",
+    "Oranjestad",
+    "Cruising Day",
+    "San Juan"
+   ],
+   "departures": [
+    {
+     "date": "2028-01-04",
+     "priceFrom": 6700,
+     "cruisehostId": "T6381734280115"
+    }
+   ],
+   "priceFrom": 6700,
+   "priceStrike": null,
+   "currency": "EUR",
+   "shipImageSource": "https://images.cruisec.net/images/ships/ships/T6.jpg",
+   "itineraryId": "SSE-6cdd468b",
+   "syncedAt": "2026-12-14",
+   "shipImage": "media/cruisehost/T6.jpg"
+  },
+  {
+   "cruisehostId": "REG-628474e3",
+   "line": "Regent Seven Seas",
+   "kind": "SEA",
+   "lineCode": "REG",
+   "ship": "Seven Seas Grandeur",
+   "nights": 9,
+   "region": "Western Mediterranean",
+   "route": [
+    "Barcelona",
+    "Alicante",
+    "Cruising Day",
+    "Valletta",
+    "Solar Eclipse",
+    "Catania",
+    "Salerno",
+    "Golfo Aranci",
+    "Livorno",
+    "Civitavecchia, Rome"
+   ],
+   "departures": [
+    {
+     "date": "2027-07-29",
+     "priceFrom": 15539,
+     "cruisehostId": "U5318743270807"
+    }
+   ],
+   "priceFrom": 15539,
+   "priceStrike": null,
+   "currency": "EUR",
+   "shipImageSource": "https://images.cruisec.net/images/ships/ships/U5.jpg",
+   "itineraryId": "REG-628474e3",
+   "syncedAt": "2026-12-14",
+   "shipImage": "media/cruisehost/U5.jpg"
   }
  ]
 }
