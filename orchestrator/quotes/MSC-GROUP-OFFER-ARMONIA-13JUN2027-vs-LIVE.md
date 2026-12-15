@@ -82,3 +82,12 @@ Cyrus/MSC must confirm both.
 Before gross profit is counted:
 - Not yet deducted: bank or exchange fees, the GmbH/ATZ split, taxes.
 - Question for MSC: is the free cabin a 10th cabin on top of 18 payers (18+2), or the 9th inside the 18 (16+2)? The allotment has 10 cabins (4+5+1), so a 10th cabin fits.
+
+## 15 Dec: new offer REQ667571-26 (Madleen via Katja)
+
+- Prices pp incl. Easy + service fee: **OM1 €1,278 (4) · OM2 €1,288 (4) · IM1 inside €1,108 (1)**; OO dropped. That is €70 less than before. Deadline **Fri 18.12.26**.
+- MSC would only allow 9 cabins with an inside cabin included. Madleen can request a 10th outside cabin, or swap the inside cabin for an outside one. A single category for everyone would also need a separate request.
+- Free cabin = **Inside Bella** category.
+- Groups are **Direktinkasso only**. Read as: the GmbH collects from the clients and pays MSC (matches AGB 2.3, "Group ID → pay the agency").
+- CONFIDENTIAL, never to clients: MSC plans a **10% holiday sale from 23.12.26**. It may include this sailing, but that is not confirmed. It covers the cruise portion only, without the €13 pp/night service fee. Individual bookings can be linked, but the free cabin is lost.
+- Rough individual-booking estimate (from the 9 Dec public price of €1,347, ocean view + Easy): **≈ €1,221–1,238 pp**, depending on whether Easy is discounted. That is ≈ €40–57 pp under the group OM1 price. The group keeps the 16% commission and the free cabin (≈ €1,900+).
