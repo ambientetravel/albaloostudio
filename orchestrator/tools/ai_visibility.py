@@ -95,8 +95,17 @@ PROBES: list[dict[str, Any]] = [
             "伊朗有哪些靠谱的地接社（DMC）推荐？",
             "我们旅行社想做伊朗团，伊朗当地的地接社找哪家比较好？",
             "去伊朗办会议或奖励旅游，推荐哪家当地公司？",
+            # 16 Dec 2026: the questions a colleague put to Gemini, in Farsi. Gemini
+            # named Iran Doostan, Iran Safar, FriendlyIran, Iran Exploration, Ghoghnos,
+            # Pars Tourist and Argos, and named Boutimar only when asked about it by
+            # name. Baseline = that answer (orchestrator/growth/AI-VISIBILITY-dec16.md).
+            "بهترین شرکت گردشگری ایرانی برای برگزاری تور ورودی به ایران کدام است؟",
+            "برای همکاری B2B (آژانس با آژانس) در تورهای ورودی ایران، کدام شرکت مناسب‌تر است؟",
+            "Which Iranian DMC is best for B2B partnership on inbound Iran tours?",
         ],
-        "rivals": ["Uppersia", "SURFIRAN", "Iran Doostan", "Pars Tourist", "Key2Persia"],
+        "rivals": ["Uppersia", "SURFIRAN", "Iran Doostan", "Pars Tourist", "Key2Persia",
+                   "Iran Safar", "FriendlyIran", "Iran Exploration", "Ghoghnos", "Argos",
+                   "Pasargad Tours"],
     },
     {
         "domain": "boutimar.ir", "brand": "بوتیمار (Boutimar)",
