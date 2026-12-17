@@ -1,7 +1,7 @@
 {
  "schema_version": "offer.v1",
  "site": "cruise24.me",
- "generated_at": "2026-12-16T14:28:38Z",
+ "generated_at": "2026-12-17T09:56:25Z",
  "offerings": [
   {
    "slug": "explora-journeys",
@@ -38,8 +38,8 @@
    "regions": [
     "americas",
     "western-med",
-    "asia-pacific",
     "northern-europe",
+    "asia-pacific",
     "italy",
     "atlantic",
     "polar",
@@ -64,8 +64,8 @@
    "url": "https://cruise24.me/journeys.html#all.any.variety-cruises",
    "regions": [
     "greece",
-    "seychelles",
     "tahiti",
+    "seychelles",
     "italy",
     "africa-arabia",
     "turkiye",
@@ -332,16 +332,6 @@
    ]
   },
   {
-   "slug": "atlantic",
-   "title": "Atlantic islands and crossings",
-   "type": "destination",
-   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
-   "url": "https://cruise24.me/journeys.html#atlantic.any",
-   "regions": [
-    "atlantic"
-   ]
-  },
-  {
    "slug": "northern-europe",
    "title": "Northern Europe and the fjords",
    "type": "destination",
@@ -349,6 +339,16 @@
    "url": "https://cruise24.me/journeys.html#northern-europe.any",
    "regions": [
     "northern-europe"
+   ]
+  },
+  {
+   "slug": "atlantic",
+   "title": "Atlantic islands and crossings",
+   "type": "destination",
+   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
+   "url": "https://cruise24.me/journeys.html#atlantic.any",
+   "regions": [
+    "atlantic"
    ]
   },
   {
