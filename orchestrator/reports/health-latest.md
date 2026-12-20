@@ -1,4 +1,4 @@
-# Orchestration health — 2026-12-20T12:11 UTC
+# Orchestration health — 2026-12-20T13:09 UTC
 
 **0 broke · 1 need you · 3 to watch.**
 
@@ -35,16 +35,16 @@
 
 | Agent | Last result | Age | |
 |---|---|---:|---|
-| Scout | ✓ success | 0.3d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50579789056) |
-| Writer | ✓ success | 0.3d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50580593621) |
-| Broadcaster | ✓ success | 0.3d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50581441516) |
-| Closer | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50620179000) |
+| Scout | ✓ success | 0.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50579789056) |
+| Writer | ✓ success | 0.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50580593621) |
+| Broadcaster | ✓ success | 0.4d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50581441516) |
+| Closer | ✗ failure | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50626210843) |
 | Auditor+Analyst | ✓ success | 5.6d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49403615898) |
-| Cartographer | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49416422539) |
-| Watcher | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50619254160) |
+| Cartographer | ✓ success | 5.6d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49416422539) |
+| Watcher | ✓ success | 0.1d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50619254160) |
 | Oracle | ✓ success | 18.3d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/46816253096) |
-| Merge-watch | ✓ success | 1.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50490050950) |
-| PR gate | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50620904640) |
+| Merge-watch | ✓ success | 0.0d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50628587885) |
+| PR gate | ✓ success | 0.1d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/50620904640) |
 | Dashboard | ✓ success | 5.5d | [run](https://github.com/ambientetravel/albaloostudio/actions/runs/49432471300) |
 
 ## ✓ Fine
