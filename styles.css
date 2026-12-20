@@ -175,6 +175,33 @@ ul,ol{list-style:none}
 .eps li{counter-increment:ep;display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:#d0d0d8}
 .eps li::before{content:"0" counter(ep);font:600 13px/1.6 var(--sans);color:var(--gold);letter-spacing:.1em}
 
+
+/* ---------- sound: compact roster + album ---------- */
+.roster-artists{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.mini{padding:22px 18px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center;transition:transform .35s var(--ease),border-color .35s}
+.mini:hover{transform:translateY(-5px);border-color:var(--c)}
+.mini-face{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;overflow:hidden;border:2px solid var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 16%,transparent),0 14px 40px -14px var(--c);background:#000}
+.mini-face video{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.mini-face.mono{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 40%,#000),#0b0b11 70%)}
+.mini-face.mono span{font:700 22px/1 var(--serif);letter-spacing:.12em;color:var(--c)}
+.mini-id{font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.mini h3{font:600 22px/1.1 var(--serif);color:var(--bright);margin-bottom:10px}
+.mini h3 span{display:block;font-size:14px;color:var(--c);font-weight:400;margin-top:4px}
+.mini p:not(.mini-id){font-size:13.5px;line-height:1.55;color:#a8a8b2}
+.album{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,3.5vw,44px);border:1px solid var(--line2);border-radius:24px;background:linear-gradient(135deg,rgba(212,165,116,.08),rgba(168,85,247,.05))}
+.album h3{font:600 clamp(26px,3.2vw,40px)/1.1 var(--serif);color:var(--bright);margin-bottom:12px}
+.album h3 span{display:block;text-align:left;font-size:.55em;color:var(--gold);font-weight:400;margin-top:6px}
+.album-sub{color:#b9b9c2;font-size:15.5px;max-width:44ch}
+.tracks{counter-reset:t;display:grid}
+.tracks li{counter-increment:t;display:flex;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;color:#d4d4da}
+.tracks li::before{content:"0" counter(t);font:600 12px/1 var(--sans);color:var(--gold);letter-spacing:.1em;flex:none}
+.tracks li b{font-weight:500;flex:1}
+.tracks li span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.fine{margin-top:26px;text-align:center;font-size:14px;color:var(--muted)}
+@media (max-width:1080px){.roster-artists{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.album{grid-template-columns:1fr}}
+@media (max-width:640px){.roster-artists{grid-template-columns:1fr 1fr}.mini-face{width:92px;height:92px}.mini{padding:18px 12px 20px}.tracks li span{display:none}}
+
 /* ---------- games ---------- */
 .game{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(64px,9vw,120px)}
 .game:last-child{margin-bottom:0}
