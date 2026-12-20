@@ -2,6 +2,7 @@
    The flight (canvas, scroll-driven), reveal-on-scroll, lazy video, the agent ring. */
 (() => {
   'use strict';
+  document.documentElement.classList.add('js');
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
