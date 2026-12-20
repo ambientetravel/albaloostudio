@@ -10,7 +10,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="alBaloo Studio">
-  <meta property="og:title" content="alBaloo Studio — One cherry, five worlds, built from code">
+  <meta property="og:title" content="alBaloo Studio — One cherry, six worlds, built from code">
   <meta property="og:description" content="Travel software, AI-assisted music and film, games from real history, and a language app that teaches along painted maps.">
   <meta property="og:url" content="https://albaloostudio.com/">
   <meta property="og:image" content="https://albaloostudio.com/logo.png">
@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <link rel="stylesheet" href="styles.css?v=20261220c">
 </head>
 <body>
   <a class="skip" href="#worlds">Skip the flight</a>
@@ -69,7 +69,7 @@
 
   <main>
   <!-- ============ THE FLIGHT: pinned scroll scene ============ -->
-  <section class="flight" id="top" aria-label="alBaloo Studio: five worlds">
+  <section class="flight" id="top" aria-label="alBaloo Studio: six worlds">
     <div class="flight-pin">
       <canvas id="sky" aria-hidden="true"></canvas>
       <div class="flight-scrim" aria-hidden="true"></div>
@@ -77,41 +77,48 @@
       <div class="flight-copy">
         <article class="chap is-on" data-chap="0">
           <p class="eyebrow">Where code meets mythology &nbsp;·&nbsp; <span lang="fa" dir="rtl">آلبالو</span></p>
-          <h1>One cherry.<br><em>Five worlds,</em> built from code.</h1>
+          <h1>One cherry.<br><em>Six worlds,</em> built from code.</h1>
           <p class="lede">We build travel software, compose music and film, make games from real history and teach languages along painted maps. Scroll to fly through the studio.</p>
           <a class="btn btn-ghost" href="#worlds">Skip the flight <span aria-hidden="true">↓</span></a>
         </article>
 
         <article class="chap" data-chap="1">
-          <p class="eyebrow"><b>01</b> / 05 &nbsp;·&nbsp; Travel software</p>
+          <p class="eyebrow"><b>01</b> / 06 &nbsp;·&nbsp; Travel software</p>
           <h2>Travel brands, built as software.</h2>
           <p class="lede">Websites, cruise search, enquiry flows and partner widgets for tour operators and cruise sellers, in English and Farsi.</p>
           <a class="chap-link" href="#travel">See the sites <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="chap" data-chap="2">
-          <p class="eyebrow"><b>02</b> / 05 &nbsp;·&nbsp; The engine room</p>
+          <p class="eyebrow"><b>02</b> / 06 &nbsp;·&nbsp; Orchestration</p>
           <h2>Nine agents, one weekly cycle.</h2>
           <p class="lede">Scouts find the gaps, writers draft, auditors check. A person approves every page before it goes live.</p>
           <a class="chap-link" href="#pipeline">Meet the pipeline <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="chap" data-chap="3">
-          <p class="eyebrow"><b>03</b> / 05 &nbsp;·&nbsp; Sound &amp; motion</p>
+          <p class="eyebrow"><b>03</b> / 06 &nbsp;·&nbsp; Sound</p>
           <h2>Music, written in code.</h2>
-          <p class="lede">DAVAN runs on war drums and 808s. ROXANA sings Rumi over ney. Two AI artists, each with their own films.</p>
+          <p class="lede">DAVAN runs on war drums and 808s. ROXANA sings Rumi over ney. Two AI artists, composed and produced with code.</p>
           <a class="chap-link" href="#sound">Hear the artists <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="chap" data-chap="4">
-          <p class="eyebrow"><b>04</b> / 05 &nbsp;·&nbsp; Games from real history</p>
+          <p class="eyebrow"><b>04</b> / 06 &nbsp;·&nbsp; Motion</p>
+          <h2>Every song gets a film.</h2>
+          <p class="lede">Music videos and motion portraits for each artist, made with AI video tools and directed by hand.</p>
+          <a class="chap-link" href="#sound">Watch the films <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="chap" data-chap="5">
+          <p class="eyebrow"><b>05</b> / 06 &nbsp;·&nbsp; Games from real history</p>
           <h2>Persia at War. Karvansara.</h2>
           <p class="lede">A draft-and-fight battler on real battles, and a trading game where your family’s house survives 700 years.</p>
           <a class="chap-link" href="#games">Enter the games <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="chap" data-chap="5">
-          <p class="eyebrow"><b>05</b> / 05 &nbsp;·&nbsp; Learning</p>
+        <article class="chap" data-chap="6">
+          <p class="eyebrow"><b>06</b> / 06 &nbsp;·&nbsp; Education</p>
           <h2>JahanGo: learn a language by travelling its map.</h2>
           <p class="lede">Painted city maps, spoken lessons, pictures and stories. Persian, Turkish and Italian, in graded levels.</p>
           <a class="chap-link" href="#jahango">Open the map <span aria-hidden="true">→</span></a>
@@ -119,7 +126,7 @@
       </div>
 
       <div class="flight-hud" aria-hidden="true">
-        <div class="hud-count"><span id="hudNow">00</span><i></i><span>05</span></div>
+        <div class="hud-count"><span id="hudNow">00</span><i></i><span>06</span></div>
         <div class="hud-bar"><span id="hudBar"></span></div>
         <div class="hud-cue" id="hudCue">Scroll</div>
       </div>
@@ -131,40 +138,46 @@
     <div class="wrap">
       <header class="sec-head" data-reveal>
         <p class="tag">The studio</p>
-        <h2 class="title">One studio, <em>five worlds.</em></h2>
+        <h2 class="title">One studio, <em>six worlds.</em></h2>
         <p class="sub">Everything here is made by the same small team with the same habit: start from a source, build it in code, check it twice. Pick a world.</p>
       </header>
 
       <div class="worlds">
         <a class="world" href="#travel" data-reveal style="--c:#2dd4bf">
-          <img src="assets/img/orb-travel.webp" alt="" loading="lazy" width="600" height="600">
+          <img src="assets/img/icon-travel.webp" alt="" loading="lazy" width="560" height="560">
           <span class="world-n">01</span>
-          <h3>Travel software</h3>
-          <p>Five live travel sites, search and booking flows, partner widgets.</p>
+          <h3>Travel</h3>
+          <p>Six live travel sites, search and booking flows, partner widgets.</p>
         </a>
         <a class="world" href="#pipeline" data-reveal style="--c:#d4a574">
-          <span class="world-art world-art-engine" aria-hidden="true"></span>
+          <img src="assets/img/icon-orchestration.webp" alt="" loading="lazy" width="560" height="560">
           <span class="world-n">02</span>
-          <h3>The pipeline</h3>
+          <h3>Orchestration</h3>
           <p>Nine agents that scout, write, audit and report, every week.</p>
         </a>
         <a class="world" href="#sound" data-reveal style="--c:#c8872e">
-          <img src="assets/img/orb-sound.webp" alt="" loading="lazy" width="720" height="720">
+          <img src="assets/img/icon-sound.webp" alt="" loading="lazy" width="560" height="560">
           <span class="world-n">03</span>
-          <h3>Sound &amp; motion</h3>
-          <p>DAVAN and ROXANA: AI artists, music, films, stories.</p>
+          <h3>Sound</h3>
+          <p>DAVAN and ROXANA: AI artists, composed and produced in code.</p>
+        </a>
+        <a class="world" href="#sound" data-reveal style="--c:#2dd4bf">
+          <img src="assets/img/icon-motion.webp" alt="" loading="lazy" width="560" height="560">
+          <span class="world-n">04</span>
+          <h3>Motion</h3>
+          <p>Music videos and motion portraits for every artist.</p>
         </a>
         <a class="world" href="#games" data-reveal style="--c:#e0a24a">
-          <img src="assets/img/orb-play.webp" alt="" loading="lazy" width="720" height="720">
-          <span class="world-n">04</span>
+          <img src="assets/img/icon-games.webp" alt="" loading="lazy" width="560" height="560">
+          <span class="world-n">05</span>
           <h3>Games</h3>
           <p>Persia at War and Karvansara, built from sources, not myths.</p>
         </a>
         <a class="world" href="#jahango" data-reveal style="--c:#a855f7">
-          <img src="assets/img/orb-learn.webp" alt="" loading="lazy" width="720" height="720">
-          <span class="world-n">05</span>
-          <h3>JahanGo</h3>
-          <p>Learn Persian, Turkish and Italian along painted maps.</p>
+          <img src="assets/img/icon-education.webp" alt="" loading="lazy" width="560" height="560">
+          <span class="world-n">06</span>
+          <h3>Education</h3>
+          <p>JahanGo: learn Persian, Turkish and Italian along painted maps.</p>
         </a>
       </div>
     </div>
@@ -242,6 +255,19 @@
             <h3>Four houses under one roof</h3>
             <p>The group site for AmbiMENAT, AmbiMEDI, AmbiMARE and AmbiDACH: destination management, meetings and events, tours and cruises in one navigable family.</p>
             <a class="site-link" href="https://ambientetravel.com" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="site" data-reveal>
+          <a class="shot" href="https://exploreorient.com" target="_blank" rel="noopener">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <img src="assets/img/site-exploreorient.webp" alt="ExploreOrient.com, curated journeys through the Orient" loading="lazy" width="1000" height="625">
+          </a>
+          <div class="site-body">
+            <p class="site-meta"><b>exploreorient.com</b><span>EN · 7 languages</span></p>
+            <h3>Journeys through the Orient, drawn by hand</h3>
+            <p>A quiet, editorial site for request-based journeys across Iran, Türkiye, the Caucasus and beyond: hand-built itineraries, a journal of travel guides and an atlas of venues for events.</p>
+            <a class="site-link" href="https://exploreorient.com" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -402,10 +428,11 @@
           <dl class="specs"><div><dt>37</dt><dd>real battles</dd></div><div><dt>40</dt><dd>units</dd></div><div><dt>14</dt><dd>arenas</dd></div><div><dt>18</dt><dd>commanders</dd></div></dl>
           <p class="status"><i></i>In closed testing</p>
         </div>
-        <div class="game-art game-art-tall">
-          <img src="assets/img/paw-persepolis.webp" alt="Persepolis arena from Persia at War" loading="lazy" width="640" height="1147">
-          <img src="assets/img/paw-ionia.webp" alt="Ionia arena from Persia at War" loading="lazy" width="640" height="1147">
-          <img src="assets/img/paw-babylon.webp" alt="Babylon arena from Persia at War" loading="lazy" width="640" height="1147">
+        <div class="game-art game-art-plates">
+          <img src="assets/img/paw-unit-immortal.webp" alt="A Persian Immortal, Persia at War" loading="lazy" width="480" height="650">
+          <img src="assets/img/paw-unit-parthian.webp" alt="A Parthian cataphract with armoured horse, Persia at War" loading="lazy" width="480" height="650">
+          <img src="assets/img/paw-unit-sasanian.webp" alt="A Sasanian cavalryman, Persia at War" loading="lazy" width="480" height="650">
+          <img src="assets/img/paw-unit-safavid.webp" alt="A Safavid Qizilbash, Persia at War" loading="lazy" width="480" height="650">
         </div>
       </article>
 
@@ -511,6 +538,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261220" defer></script>
+  <script src="script.js?v=20261220c" defer></script>
 </body>
 </html>

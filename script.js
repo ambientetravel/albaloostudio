@@ -86,56 +86,31 @@
   const ctx = canvas.getContext('2d');
 
   const ORBS = [
-    { label: 'Travel software', src: 'assets/img/orb-travel.webp', col: '#2dd4bf' },
-    { label: 'The engine room', src: null, col: '#d4a574' },
-    { label: 'Sound & motion', src: 'assets/img/orb-sound.webp', col: '#c8872e' },
-    { label: 'Games from history', src: 'assets/img/orb-play.webp', col: '#e0a24a' },
-    { label: 'JahanGo', src: 'assets/img/orb-learn.webp', col: '#a855f7' }
+    { label: 'Travel', src: 'assets/img/icon-travel.webp', col: '#2dd4bf' },
+    { label: 'Orchestration', src: 'assets/img/icon-orchestration.webp', col: '#d4a574' },
+    { label: 'Sound', src: 'assets/img/icon-sound.webp', col: '#c8872e' },
+    { label: 'Motion', src: 'assets/img/icon-motion.webp', col: '#2dd4bf' },
+    { label: 'Games', src: 'assets/img/icon-games.webp', col: '#e0a24a' },
+    { label: 'Education', src: 'assets/img/icon-education.webp', col: '#a855f7' }
   ];
-  const N = ORBS.length, ORBIT = 640, RO = 150, SUN = 170;
+  const N = ORBS.length, ORBIT = 660, RO = 150, SUN = 170, STEP = 0.13;
   ORBS.forEach((o, i) => {
-    const a = (-90 + i * 72) * Math.PI / 180;
+    const a = (-90 + i * 60) * Math.PI / 180;
     o.x = ORBIT * Math.cos(a); o.y = ORBIT * Math.sin(a);
-    if (o.src) { o.img = new Image(); o.img.decoding = 'async'; o.img.src = o.src; }
+    o.img = new Image(); o.img.decoding = 'async'; o.img.src = o.src;
   });
-
-  // the engine room orb is drawn in code: nine nodes round a ruby core
-  const engine = (() => {
-    const c = document.createElement('canvas'); c.width = c.height = 720;
-    const g = c.getContext('2d'), m = 360;
-    const bg = g.createRadialGradient(m, m, 20, m, m, m);
-    bg.addColorStop(0, '#2a1420'); bg.addColorStop(1, '#0d0a12');
-    g.fillStyle = bg; g.fillRect(0, 0, 720, 720);
-    g.strokeStyle = 'rgba(212,165,116,.35)'; g.lineWidth = 2;
-    [250, 160].forEach((r, k) => { g.setLineDash(k ? [3, 10] : [2, 8]); g.beginPath(); g.arc(m, m, r, 0, 7); g.stroke(); });
-    g.setLineDash([]);
-    const P = Array.from({ length: 9 }, (_, i) => { const a = (-90 + i * 40) * Math.PI / 180; return [m + 250 * Math.cos(a), m + 250 * Math.sin(a)]; });
-    g.strokeStyle = 'rgba(212,165,116,.3)'; g.lineWidth = 2;
-    P.forEach(([x, y], i) => { const [x2, y2] = P[(i + 1) % 9]; g.beginPath(); g.moveTo(x, y); g.lineTo(x2, y2); g.moveTo(x, y); g.lineTo(m, m); g.stroke(); });
-    const core = g.createRadialGradient(m - 14, m - 16, 4, m, m, 56);
-    core.addColorStop(0, '#ff7b93'); core.addColorStop(.5, '#c1183b'); core.addColorStop(1, '#4a0817');
-    g.fillStyle = core; g.beginPath(); g.arc(m, m, 56, 0, 7); g.fill();
-    P.forEach(([x, y], i) => {
-      g.fillStyle = '#0e0e14'; g.strokeStyle = '#d4a574'; g.lineWidth = 3;
-      g.beginPath(); g.arc(x, y, 22, 0, 7); g.fill(); g.stroke();
-      g.fillStyle = '#fafafa'; g.font = '700 22px Inter, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText(i + 1, x, y + 1);
-    });
-    return c;
-  })();
-  ORBS[1].img = engine;
 
   /* camera path: hold on the cherry, zoom out to the whole system, fly orb to orb */
   const KF = [
     { p: 0.00, x: 0, y: 0, z: 2.0 },
     { p: 0.06, x: 0, y: 0, z: 2.0 },
-    { p: 0.18, x: 0, y: 0, z: 0.56, move: 1 },
-    { p: 0.20, x: 0, y: 0, z: 0.56 }
+    { p: 0.18, x: 0, y: 0, z: 0.5, move: 1 },
+    { p: 0.20, x: 0, y: 0, z: 0.5 }
   ];
   ORBS.forEach((o, k) => {
-    const s = 0.2 + 0.16 * k;
-    KF.push({ p: s + 0.075, x: o.x, y: o.y, z: 1.22, move: 1, orb: 1 });
-    KF.push({ p: s + 0.16, x: o.x, y: o.y, z: 1.42, orb: 1 });
+    const s = 0.2 + STEP * k;
+    KF.push({ p: s + 0.06, x: o.x, y: o.y, z: 1.22, move: 1, orb: 1 });
+    KF.push({ p: s + STEP, x: o.x, y: o.y, z: 1.42, orb: 1 });
   });
   const camAt = p => {
     p = clamp(p);
@@ -154,7 +129,7 @@
   /* chapters: [fade-in start, full, full end, fade-out end] */
   const chaps = $$('.chap');
   const WIN = [[-1, -1, 0.09, 0.17]];
-  ORBS.forEach((_, k) => { const s = 0.2 + 0.16 * k; WIN.push([s + 0.05, s + 0.09, k === N - 1 ? 9 : s + 0.145, k === N - 1 ? 9 : s + 0.175]); });
+  ORBS.forEach((_, k) => { const s = 0.2 + STEP * k; WIN.push([s + 0.04, s + 0.075, k === N - 1 ? 9 : s + 0.115, k === N - 1 ? 9 : s + 0.145]); });
   const opac = (p, w) => p < w[1] ? smooth(clamp((p - w[0]) / (w[1] - w[0] || 1))) : 1 - smooth(clamp((p - w[2]) / (w[3] - w[2] || 1)));
 
   /* stars + embers */
@@ -263,10 +238,10 @@
     ring(ORBIT * 0.55, -t, 0, px * 1.4);
     ring(ORBIT * 1.5, t * .6, 96, px * 1.4);
 
-    // the constellation: a pentagram joins the five worlds
+    // the constellation: two triangles join the six worlds
     ctx.strokeStyle = 'rgba(212,165,116,.22)'; ctx.lineWidth = 1.4 * px; ctx.setLineDash([6 * px * 2, 8 * px * 2]); ctx.lineDashOffset = -t * 6 * px * 2;
     ctx.beginPath();
-    for (let i = 0; i <= N; i++) { const o = ORBS[(i * 2) % N]; i ? ctx.lineTo(o.x, o.y) : ctx.moveTo(o.x, o.y); }
+    [[0, 2, 4, 0], [1, 3, 5, 1]].forEach(t => t.forEach((k, i) => { const o = ORBS[k]; i ? ctx.lineTo(o.x, o.y) : ctx.moveTo(o.x, o.y); }));
     ctx.stroke(); ctx.setLineDash([]);
 
     cherry(t, z);
