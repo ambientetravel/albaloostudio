@@ -27,7 +27,7 @@ ul,ol{list-style:none}
 .nav.solid{background:rgba(247,244,238,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:12px;font:500 20px/1 var(--serif);color:var(--ink)}
-.brand img{width:40px;height:40px;object-fit:contain}
+.brand img{width:auto;height:42px;object-fit:contain}
 .brand em{font-style:normal;color:var(--accent)}
 .nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{font-size:14px;font-weight:500;color:var(--ink2);transition:color .2s}
@@ -102,7 +102,9 @@ ul,ol{list-style:none}
 .worlds{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .world{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 20px 24px;transition:transform .3s var(--ease),border-color .3s}
 .world:hover{transform:translateY(-3px);border-color:var(--ink)}
-.world img{width:100%;height:auto;flex:none;aspect-ratio:1;border-radius:50%;object-fit:cover;margin-bottom:20px;box-shadow:var(--shadow)}
+.world{display:grid;grid-template-columns:112px 1fr;column-gap:22px;align-items:center;padding:20px 24px}
+.world img{grid-row:1/4;width:112px;height:112px;flex:none;aspect-ratio:1;border-radius:50%;object-fit:cover;margin:0;box-shadow:var(--shadow)}
+.world>*:not(img){grid-column:2}
 .world-n{font:500 14px/1 var(--serif);color:var(--accent);margin-bottom:8px}
 .world h3{font:500 24px/1.2 var(--serif);color:var(--ink);margin-bottom:8px}
 .world p{font-size:15px;color:var(--ink2);line-height:1.55}
@@ -276,8 +278,9 @@ ul,ol{list-style:none}
 }
 @media (max-width:640px){
   .wrap{width:min(1180px,100% - 32px)}
-  .worlds{grid-template-columns:1fr 1fr;gap:12px}
-  .world{padding:12px 12px 16px}
+  .worlds{grid-template-columns:1fr;gap:12px}
+  .world{padding:14px 16px;grid-template-columns:72px 1fr;column-gap:14px}
+  .world img{width:72px;height:72px}
   .game-art-plates{grid-template-columns:repeat(2,1fr)}
   .world h3{font-size:19px}.world p{font-size:14px}
   .sites,.engines{grid-template-columns:1fr}
