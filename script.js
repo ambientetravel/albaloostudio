@@ -288,8 +288,8 @@
     [[0, 2, 4, 0], [1, 3, 5, 1]].forEach(t => t.forEach((k, i) => { const o = ORBS[k]; i ? ctx.lineTo(o.x, o.y) : ctx.moveTo(o.x, o.y); }));
     ctx.stroke(); ctx.setLineDash([]);
 
-    ctx.globalAlpha = 1;
-    cherry(t, z, p);
+    ctx.globalAlpha = 1 - smooth(clamp((p - .17) / .05));
+    if (ctx.globalAlpha > .01) cherry(t, z, p);
     ctx.globalAlpha = rev;
     ORBS.forEach(o => {
       const focus = 1 - clamp(Math.hypot(cam.x - o.x, cam.y - o.y) / (ORBIT * 0.45));

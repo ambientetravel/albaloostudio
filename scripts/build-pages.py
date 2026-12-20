@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261221c"
+V = "20261221e"
 SITE = "https://albaloostudio.com"
 LASTMOD = "2026-12-21"
 
@@ -139,7 +139,7 @@ def footer() -> str:
           <li><a href="/products/">Products</a></li>
           <li><a href="/services/">Services</a></li>
           <li><a href="/#order">Start a project</a></li>
-          <li><a href="mailto:albaloostudio@gmail.com">albaloostudio@gmail.com</a></li>
+          <li><a href="mailto:hello@albaloostudio.com">hello@albaloostudio.com</a></li>
         </ul>
       </nav>
     </div>
@@ -445,6 +445,6 @@ sm.append("</urlset>\n")
 llm = ["# alBaloo Studio", "", "> A small studio that builds travel software and agent pipelines, composes AI-assisted music and film, makes games from real history and teaches languages along painted maps.", ""]
 for s in order_urls[1:]:
     llm.append("- [%s](%s/%s/): %s" % (META[s]["title"].split(" — ")[0], SITE, s, META[s]["desc"]))
-llm += ["", "Contact: albaloostudio@gmail.com", ""]
+llm += ["", "Contact: hello@albaloostudio.com", ""]
 (ROOT / "llms.txt").write_text("\n".join(llm), encoding="utf-8")
 print("built", len(PAGES) + 1, "pages")

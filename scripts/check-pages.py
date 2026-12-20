@@ -9,7 +9,7 @@ import importlib.util
 spec = importlib.util.spec_from_file_location("stage", ROOT / "scripts" / "stage-site.py"); stage = importlib.util.module_from_spec(spec); spec.loader.exec_module(stage)
 PUB = set(stage.PUBLISH)
 pages = [p for p in stage.SOURCES if p.endswith(".html")]
-BAN = [r"boutimar", r"cruise24\.ir", r"Kaveh|Roya|Bijan|Hooman|Darius|Nasrin|Oracle", r"Arabian Gulf", r"formsubmit\.co/(?!albaloostudio)"]
+BAN = [r"boutimar", r"cruise24\.ir", r"Kaveh|Roya|Bijan|Hooman|Darius|Nasrin|Oracle", r"Arabian Gulf", r"formsubmit\.co/(?!hello@albaloostudio\.com)"]
 bad = []; seen = {"title": {}, "desc": {}, "canon": {}}
 for pg in pages:
     h = (ROOT / pg).read_text(encoding="utf-8")
