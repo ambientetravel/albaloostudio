@@ -155,8 +155,8 @@
 
   /* camera path: hold on the cherry, zoom out to the whole system, fly orb to orb */
   const KF = [
-    { p: 0.00, x: 0, y: 0, z: 2.0 },
-    { p: 0.06, x: 0, y: 0, z: 2.0 },
+    { p: 0.00, x: 0, y: 0, z: 0.84 },
+    { p: 0.06, x: 0, y: 0, z: 0.84 },
     { p: 0.18, x: 0, y: 0, z: 0.5, move: 1 },
     { p: 0.20, x: 0, y: 0, z: 0.5 }
   ];
@@ -231,22 +231,26 @@
     ctx.stroke(); ctx.restore();
   };
 
-  const cherry = (t, z) => {
-    const r = SUN, px = 1 / (z * S);
+  /* the logo pair: two cherries on one stalk, twisted like rope as you scroll */
+  const PAIR = new Image(); PAIR.decoding = 'async'; PAIR.src = 'assets/img/cherries.webp?v=1';
+  const PW = 900, PH = 949, PAX = 348, PAY = 560, PK = 0.76;
+  const cherry = (t, z, p) => {
+    const base = p * 11 + Math.sin(t * .6) * .1;
+    const k = 1.05 * Math.sin(p * 15) + Math.sin(t * .5) * .06;
     // soft neutral shadow on the paper
-    ctx.save(); ctx.translate(r * .1, r * 1.14); ctx.scale(1, .2);
-    const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, r * .95);
-    sh.addColorStop(0, 'rgba(31,27,22,.3)'); sh.addColorStop(1, 'rgba(31,27,22,0)');
-    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, r * .95, 0, 7); ctx.fill(); ctx.restore();
-    let g = ctx.createRadialGradient(-r * .36, -r * .42, r * .08, 0, 0, r * 1.06);
-    g.addColorStop(0, '#e8566f'); g.addColorStop(.38, '#b3122f'); g.addColorStop(.78, '#7e0b22'); g.addColorStop(1, '#4a0614');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.ellipse(-r * .4, -r * .46, r * .2, r * .1, -.62, 0, 7); ctx.fill();
-    ctx.lineCap = 'round'; ctx.strokeStyle = '#5b4a2e'; ctx.lineWidth = 8; ctx.beginPath();
-    ctx.moveTo(0, -r * .95); ctx.quadraticCurveTo(r * .08, -r * 1.5, r * .55, -r * 1.78); ctx.stroke();
-    ctx.fillStyle = '#5f7a3a'; ctx.beginPath();
-    ctx.moveTo(r * .3, -r * 1.46); ctx.quadraticCurveTo(r * .8, -r * 1.86, r * 1.12, -r * 1.42);
-    ctx.quadraticCurveTo(r * .66, -r * 1.14, r * .3, -r * 1.46); ctx.fill();
+    ctx.save(); ctx.translate(0, PH * PK * .5); ctx.scale(1, .16);
+    const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, 300);
+    sh.addColorStop(0, 'rgba(31,27,22,.28)'); sh.addColorStop(1, 'rgba(31,27,22,0)');
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill(); ctx.restore();
+    if (!(PAIR.complete && PAIR.naturalWidth)) return;
+    const flat = Math.abs(base) < .002 && Math.abs(k) < .002;
+    if (flat) { ctx.drawImage(PAIR, -PAX * PK, -PAY * PK, PW * PK, PH * PK); return; }
+    const SH = 2;                                   // source rows per strip
+    for (let y = 0; y < PH; y += SH) {
+      const v = y / PH - .5, ang = base + k * v * 3.1416, c = Math.cos(ang);
+      const w = PW * PK * c, x0 = -PAX * PK * c;    // negative width mirrors the back of the pair
+      ctx.drawImage(PAIR, 0, y, PW, SH + 1, x0, (y - PAY) * PK, w, SH * PK + 1);
+    }
   };
 
   const orb = (o, focus, t, z) => {
@@ -270,6 +274,8 @@
 
     ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (cx - cam.x * k), dpr * (cy - cam.y * k));
     const px = 1 / k;
+    const rev = smooth(clamp((p - .045) / .11));
+    ctx.globalAlpha = rev;
     ring(ORBIT, t, 144, 1.2 * px * 1.4);
     ring(ORBIT * 0.55, -t, 0, px * 1.4);
     ring(ORBIT * 1.5, t * .6, 96, px * 1.4);
@@ -280,11 +286,14 @@
     [[0, 2, 4, 0], [1, 3, 5, 1]].forEach(t => t.forEach((k, i) => { const o = ORBS[k]; i ? ctx.lineTo(o.x, o.y) : ctx.moveTo(o.x, o.y); }));
     ctx.stroke(); ctx.setLineDash([]);
 
-    cherry(t, z);
+    ctx.globalAlpha = 1;
+    cherry(t, z, p);
+    ctx.globalAlpha = rev;
     ORBS.forEach(o => {
       const focus = 1 - clamp(Math.hypot(cam.x - o.x, cam.y - o.y) / (ORBIT * 0.45));
       orb(o, smooth(focus), t, z);
     });
+    ctx.globalAlpha = 1;
 
     // labels (screen space)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
