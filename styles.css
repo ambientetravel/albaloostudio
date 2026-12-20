@@ -136,15 +136,26 @@ ul,ol{list-style:none}
 /* ---------- pipeline ---------- */
 .pipe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
 .pipe .sec-head{margin-bottom:0}
-.orrery svg{width:100%;max-width:520px;margin-inline:auto}
-.o-ring{fill:none;stroke:rgba(212,165,116,.28);stroke-width:1;stroke-dasharray:2 7}
-.o-ring-s{stroke:rgba(168,85,247,.3)}
-.o-links line{stroke:rgba(212,165,116,.22);stroke-width:1}
-.o-core{font:700 11px var(--sans);letter-spacing:.2em;fill:#fff}
-.o-node circle{fill:#0e0e14;stroke:var(--gold);stroke-width:1.5;transition:fill .3s,r .3s}
-.o-node text{font:600 11px var(--sans);fill:var(--bright);text-anchor:middle}
-.o-node.hot circle{fill:var(--gold);r:16}
+.orrery{min-width:0}
+.orrery svg{width:100%;max-width:520px;margin-inline:auto;overflow:visible;touch-action:manipulation}
+.o-ring{fill:none;stroke:rgba(212,165,116,.4);stroke-width:1;stroke-dasharray:2 7}
+.o-ring-s{stroke:rgba(168,85,247,.45)}
+.o-ring-o{stroke:rgba(212,165,116,.18)}
+.o-links line{stroke:rgba(212,165,116,.3);stroke-width:1}
+.o-links .spoke{stroke:rgba(212,165,116,.14)}
+.o-core{font:700 11px var(--sans);letter-spacing:.2em;fill:#fff;pointer-events:none}
+#orrCore{animation:corepulse 3.2s ease-in-out infinite;transform-origin:260px 260px}
+@keyframes corepulse{50%{transform:scale(1.06)}}
+.o-node{cursor:pointer}
+.o-node .o-hit{fill:transparent}
+.o-node .o-dot{fill:#0e0e14;stroke:var(--gold);stroke-width:1.6;transition:fill .5s,transform .5s var(--ease)}
+.o-node text{font:600 11px var(--sans);fill:var(--bright);text-anchor:middle;pointer-events:none;transition:fill .5s}
+.o-node.hot .o-dot{fill:var(--gold);transform:scale(1.4)}
 .o-node.hot text{fill:#111}
+.o-node:focus-visible .o-dot{stroke:#fff}
+.orr-cap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:6px;min-height:46px}
+.orr-cap b{font:600 20px/1.2 var(--serif);color:var(--gold)}
+.orr-cap span{font-size:14px;color:var(--muted)}
 .roster{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:20px;font-size:13.5px}
 .roster li{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid var(--line)}
 .roster b{color:var(--bright);font-weight:600;transition:color .3s}

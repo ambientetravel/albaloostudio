@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220f">
+  <link rel="stylesheet" href="styles.css?v=20261220g">
 </head>
 <body>
   <a class="skip" href="#worlds">Skip the flight</a>
@@ -331,17 +331,21 @@
       </header>
 
       <div class="orrery" data-reveal>
-        <svg viewBox="0 0 520 520" role="img" aria-label="The nine agents arranged in a ring around the weekly cycle">
+        <svg viewBox="0 0 520 520" role="img" aria-label="Nine agents orbiting the weekly cycle">
           <defs>
-            <radialGradient id="cherry" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff6b86"/><stop offset=".45" stop-color="#c1183b"/><stop offset="1" stop-color="#4a0817"/></radialGradient>
+            <radialGradient id="cherry" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff7b93"/><stop offset=".45" stop-color="#c1183b"/><stop offset="1" stop-color="#4a0817"/></radialGradient>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c1183b" stop-opacity=".45"/><stop offset="1" stop-color="#c1183b" stop-opacity="0"/></radialGradient>
           </defs>
-          <circle cx="260" cy="260" r="190" class="o-ring"/>
+          <circle cx="260" cy="260" r="150" fill="url(#halo)" id="orrHalo"/>
+          <circle cx="260" cy="260" r="185" class="o-ring"/>
           <circle cx="260" cy="260" r="120" class="o-ring o-ring-s"/>
+          <circle cx="260" cy="260" r="225" class="o-ring o-ring-o"/>
           <g class="o-links" id="orrLinks"></g>
-          <circle cx="260" cy="260" r="46" fill="url(#cherry)"/>
-          <text x="260" y="265" text-anchor="middle" class="o-core">WEEK</text>
+          <circle cx="260" cy="260" r="44" fill="url(#cherry)" id="orrCore"/>
+          <text x="260" y="264" text-anchor="middle" class="o-core">WEEK</text>
           <g id="orrNodes"></g>
         </svg>
+        <p class="orr-cap" id="orrCap" aria-live="polite"><b>Kaveh</b><span>Scout · finds the gaps</span></p>
         <ol class="roster" id="roster">
           <li><b>Kaveh</b><span>Scout · finds the gaps</span></li>
           <li><b>Roya</b><span>Writer · drafts pages</span></li>
@@ -541,6 +545,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261220f" defer></script>
+  <script src="script.js?v=20261220g" defer></script>
 </body>
 </html>

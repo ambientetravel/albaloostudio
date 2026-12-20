@@ -59,40 +59,56 @@
     tr.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   });
 
-  /* ---------- the agent ring ---------- */
+  /* ---------- the agent ring: nine nodes orbit a ruby core ---------- */
   (() => {
-    const gN = $('#orrNodes'), gL = $('#orrLinks'), items = $$('#roster li');
+    const gN = $('#orrNodes'), gL = $('#orrLinks'), items = $$('#roster li'), cap = $('#orrCap'), orr = $('.orrery');
     if (!gN) return;
-    const NS = 'http://www.w3.org/2000/svg', cx = 260, cy = 260, r = 190, n = 9;
-    const pts = Array.from({ length: n }, (_, i) => {
-      const a = (-90 + i * (360 / n)) * Math.PI / 180;
-      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-    });
-    const mk = (tag, attrs, parent) => {
-      const el = document.createElementNS(NS, tag);
-      for (const k in attrs) el.setAttribute(k, attrs[k]);
-      parent.appendChild(el); return el;
-    };
-    pts.forEach(([x, y], i) => {
-      const [x2, y2] = pts[(i + 1) % n];
-      mk('line', { x1: x, y1: y, x2, y2 }, gL);
-      mk('line', { x1: x, y1: y, x2: cx, y2: cy }, gL);
-    });
-    const nodes = pts.map(([x, y], i) => {
-      const g = mk('g', { class: 'o-node' }, gN);
-      mk('circle', { cx: x, cy: y, r: 13 }, g);
-      const t = mk('text', { x, y: y + 4 }, g); t.textContent = i + 1;
+    const NS = 'http://www.w3.org/2000/svg', cx = 260, cy = 260, R = 185, n = 9;
+    const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+    const spokes = [], chords = [];
+    for (let i = 0; i < n; i++) { chords.push(mk('line', {}, gL)); spokes.push(mk('line', { class: 'spoke' }, gL)); }
+    const nodes = Array.from({ length: n }, (_, i) => {
+      const g = mk('g', { class: 'o-node', tabindex: 0, role: 'button', 'aria-label': items[i] ? items[i].textContent : 'agent ' + (i + 1) }, gN);
+      mk('circle', { r: 20, class: 'o-hit' }, g);
+      mk('circle', { r: 13, class: 'o-dot' }, g);
+      mk('text', { y: 4 }, g).textContent = i + 1;
+      g.addEventListener('click', () => pick(i, true));
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } });
       return g;
     });
-    let hot = 0, timer = 0;
-    const set = i => {
+    let hot = -1, pauseUntil = 0, ang = -Math.PI / 2, visible = false, last = 0, raf = 0;
+    const pick = (i, user) => {
+      hot = i; if (user) pauseUntil = performance.now() + 5000;
       nodes.forEach((g, k) => g.classList.toggle('hot', k === i));
       items.forEach((li, k) => li.classList.toggle('hot', k === i));
+      if (items[i]) { cap.innerHTML = '<b>' + items[i].querySelector('b').textContent + '</b><span>' + items[i].querySelector('span').textContent + '</span>'; }
     };
-    set(0);
-    nodes.forEach((g, i) => g.addEventListener('mouseenter', () => { hot = i; set(i); }));
-    const run = on => { clearInterval(timer); if (on && !reduce) timer = setInterval(() => { hot = (hot + 1) % n; set(hot); }, 1500); };
-    new IntersectionObserver(es => run(es[0].isIntersecting), { threshold: 0.2 }).observe($('.orrery'));
+    const place = () => {
+      const P = [];
+      for (let i = 0; i < n; i++) {
+        const a = ang + i * 2 * Math.PI / n, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+        P.push([x, y]); nodes[i].setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+      }
+      for (let i = 0; i < n; i++) {
+        const [x, y] = P[i], [x2, y2] = P[(i + 1) % n];
+        chords[i].setAttribute('x1', x); chords[i].setAttribute('y1', y); chords[i].setAttribute('x2', x2); chords[i].setAttribute('y2', y2);
+        spokes[i].setAttribute('x1', x); spokes[i].setAttribute('y1', y); spokes[i].setAttribute('x2', cx); spokes[i].setAttribute('y2', cy);
+      }
+    };
+    const loop = ms => {
+      raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (ms - last) / 1000 || 0.016); last = ms;
+      ang += dt * 0.12;
+      place();
+      if (ms > pauseUntil && Math.floor(ms / 2400) !== Math.floor((ms - dt * 1000) / 2400)) pick((hot + 1) % n);
+    };
+    pick(0); place();
+    if (!reduce && 'IntersectionObserver' in window) {
+      new IntersectionObserver(es => {
+        visible = es[0].isIntersecting;
+        cancelAnimationFrame(raf); if (visible) { last = performance.now(); raf = requestAnimationFrame(loop); }
+      }, { threshold: 0.15 }).observe(orr);
+    }
   })();
 
   /* ---------- the flight ---------- */
