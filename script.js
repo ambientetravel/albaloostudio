@@ -49,7 +49,7 @@
   $$('[data-slider]').forEach(sl => {
     const tr = $('.slide-track', sl), btns = $$('.sl-btn', sl);
     const step = () => { const c = tr.firstElementChild; return (c ? c.getBoundingClientRect().width : 300) + 18; };
-    const sync = () => { btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
+    const sync = () => { sl.classList.toggle('fits', tr.scrollWidth <= tr.clientWidth + 4); btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
     btns.forEach(b => b.addEventListener('click', () => tr.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
     tr.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
     let down = false, sx = 0, sl0 = 0, moved = false;
@@ -93,7 +93,7 @@
       const g = mk('g', { class: 'o-node', tabindex: 0, role: 'button', 'aria-label': items[i] ? items[i].textContent : 'agent ' + (i + 1) }, gN);
       mk('circle', { r: 20, class: 'o-hit' }, g);
       mk('circle', { r: 13, class: 'o-dot' }, g);
-      mk('text', { y: 4 }, g).textContent = i + 1;
+      mk('text', { y: 3.6 }, g).textContent = ['I','II','III','IV','V','VI','VII','VIII','IX'][i];
       g.addEventListener('click', () => pick(i, true));
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i, true); } });
       return g;

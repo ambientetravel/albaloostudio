@@ -333,3 +333,8 @@ ul,ol{list-style:none}
 @media (max-width:900px){.order{grid-template-columns:1fr}.order-copy{position:static}}
 @media (max-width:640px){.picks{grid-template-columns:1fr}}
 .form[hidden]{display:none}
+.slider.fits .slider-bar{display:none}
+.slider.fits .slide-track{cursor:auto;overflow:visible}
+.sites.slide-track>.site{flex:1 1 0;width:auto;min-width:min(300px,82vw)}
+.o-node text{font-size:10px}
+.wm{font-family:var(--sans);font-weight:600;letter-spacing:-.025em}

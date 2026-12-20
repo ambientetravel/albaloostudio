@@ -79,9 +79,6 @@ PUBLISH: list[str] = [
     "assets/img/paw-unit-sasanian.webp",
     "assets/img/roxana-portrait.webp",
     "assets/img/site-ambientetravel.webp",
-    "assets/img/site-boutimar-com.webp",
-    "assets/img/site-boutimar-ir.webp",
-    "assets/img/site-cruise24-ir.webp",
     "assets/img/site-cruise24-me.webp",
     "assets/img/site-exploreorient.webp",
 ]
