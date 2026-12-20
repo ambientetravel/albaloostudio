@@ -27,6 +27,7 @@ on:
       - "robots.txt"
       - "*.png"
       - "*.mp4"
+      - "assets/**"
       - "*.jpg"
       - "scripts/stage-site.py"
       - ".github/workflows/deploy-albaloostudio.yml"

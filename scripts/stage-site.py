@@ -54,12 +54,29 @@ PUBLISH: list[str] = [
     # beside them — "Davan_motion.Full_body_front-facing…mp4" and friends are
     # ~20MB of superseded originals that the site never references.
     "logo.png",
-    "hero-video.mp4",
-    "davan-portrait.png",
-    "davan-motion.mp4",
     "davan-card-motion.mp4",
-    "roxana-portrait.png",
     "roxana-motion.mp4",
+    "assets/img/davan-portrait.webp",
+    "assets/img/jg-kusadasi.webp",
+    "assets/img/jg-milano.webp",
+    "assets/img/jg-tehran.webp",
+    "assets/img/kv-han.webp",
+    "assets/img/kv-office2026.webp",
+    "assets/img/kv-pera.webp",
+    "assets/img/kv-stable.webp",
+    "assets/img/orb-learn.webp",
+    "assets/img/orb-play.webp",
+    "assets/img/orb-sound.webp",
+    "assets/img/orb-travel.webp",
+    "assets/img/paw-babylon.webp",
+    "assets/img/paw-ionia.webp",
+    "assets/img/paw-persepolis.webp",
+    "assets/img/roxana-portrait.webp",
+    "assets/img/site-ambientetravel.webp",
+    "assets/img/site-boutimar-com.webp",
+    "assets/img/site-boutimar-ir.webp",
+    "assets/img/site-cruise24-ir.webp",
+    "assets/img/site-cruise24-me.webp",
 ]
 
 # Never publishable, whatever else happens. Belt and braces against someone
