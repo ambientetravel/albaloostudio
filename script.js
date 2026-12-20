@@ -59,6 +59,28 @@
     tr.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   });
 
+
+  /* ---------- order form ---------- */
+  (() => {
+    const form = $('#orderForm'); if (!form) return;
+    const boxes = $$('.pick input', form), call = $('#callBox'), phone = $('#phoneField'), err = $('#orderErr');
+    const radios = $$('input[name="reply_by"]', form);
+    const sync = () => { const on = radios.find(r => r.checked).value === 'Call me'; call.hidden = !on; phone.required = on; };
+    radios.forEach(r => r.addEventListener('change', sync)); sync();
+    $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
+      boxes.forEach(b => { if (b.value === a.dataset.pick) b.checked = true; });
+    }));
+    form.addEventListener('submit', e => {
+      const chosen = boxes.filter(b => b.checked).map(b => b.value);
+      let msg = '';
+      if (!chosen.length) msg = 'Please pick at least one thing you need.';
+      else if (!form.checkValidity()) { form.reportValidity(); e.preventDefault(); return; }
+      if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      err.hidden = true; $('#needField').value = chosen.join(', ');
+    });
+    if (/[?&]sent=1/.test(location.search)) { form.hidden = true; $('#orderSent').hidden = false; }
+  })();
+
   /* ---------- the agent ring: nine nodes orbit a ruby core ---------- */
   (() => {
     const gN = $('#orrNodes'), gL = $('#orrLinks'), items = $$('#roster li'), cap = $('#orrCap'), orr = $('.orrery');
