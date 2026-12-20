@@ -44,6 +44,21 @@
     vids.forEach(v => vio.observe(v));
   }
 
+
+  /* ---------- sliders: arrows, drag, swipe ---------- */
+  $$('[data-slider]').forEach(sl => {
+    const tr = $('.slide-track', sl), btns = $$('.sl-btn', sl);
+    const step = () => { const c = tr.firstElementChild; return (c ? c.getBoundingClientRect().width : 300) + 18; };
+    const sync = () => { btns[0].disabled = tr.scrollLeft < 4; btns[1].disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4; };
+    btns.forEach(b => b.addEventListener('click', () => tr.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' })));
+    tr.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    let down = false, sx = 0, sl0 = 0, moved = false;
+    tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl0 = tr.scrollLeft; });
+    addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; tr.classList.add('drag'); } tr.scrollLeft = sl0 - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; tr.classList.remove('drag'); });
+    tr.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
+
   /* ---------- the agent ring ---------- */
   (() => {
     const gN = $('#orrNodes'), gL = $('#orrLinks'), items = $$('#roster li');

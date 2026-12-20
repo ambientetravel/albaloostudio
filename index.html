@@ -46,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261220e">
+  <link rel="stylesheet" href="styles.css?v=20261220f">
 </head>
 <body>
   <a class="skip" href="#worlds">Skip the flight</a>
@@ -57,11 +57,11 @@
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       <nav class="nav-links" id="navLinks" aria-label="Main">
         <a href="#travel">Travel</a>
-        <a href="#pipeline">Pipeline</a>
+        <a href="#pipeline">Orchestration</a>
         <a href="#sound">Sound</a>
+        <a href="#motion">Motion</a>
         <a href="#games">Games</a>
-        <a href="#jahango">JahanGo</a>
-        <a href="#studio">Studio</a>
+        <a href="#jahango">Education</a>
         <a href="#contact" class="nav-cta">Talk to us</a>
       </nav>
     </div>
@@ -192,7 +192,9 @@
         <p class="sub">We design, code and run the websites and the engines behind them for a family of tour operators and cruise sellers. Static where it can be fast, live where it has to be right, and always with the rules of the route (visas, ports, dates) stated before the price.</p>
       </header>
 
-      <div class="sites">
+      <div class="slider" data-slider>
+        <div class="slider-bar"><button class="sl-btn" data-dir="-1" aria-label="Previous">←</button><button class="sl-btn" data-dir="1" aria-label="Next">→</button></div>
+        <div class="sites slide-track">
         <article class="site" data-reveal>
           <a class="shot" href="https://boutimar.com" target="_blank" rel="noopener">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -270,6 +272,7 @@
             <a class="site-link" href="https://exploreorient.com" target="_blank" rel="noopener">Visit the site <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+      </div>
       </div>
 
       <header class="sec-head sec-head-tight" data-reveal>
@@ -363,7 +366,7 @@
         <p class="sub">In Farsi, <i>albaloo</i> is the sour cherry: bright, sharp and sweet at once. As a label we bring the old stories of Persia, Greece, Rome and Anatolia into the present, with AI as the instrument. Five artists, each with a film language of their own.</p>
       </header>
 
-      <div class="roster-artists">
+      <div class="roster-artists" id="motion">
         <article class="mini" id="davan" data-reveal style="--c:#c8872e">
           <div class="mini-face"><video muted loop playsinline preload="none" data-lazy="davan-card-motion.mp4" poster="assets/img/davan-portrait.webp" aria-label="DAVAN in motion"></video></div>
           <p class="mini-id">DA1 · The Runner</p>
@@ -402,15 +405,10 @@
           <h3>Kārvān-e Sedā <span lang="fa" dir="rtl">کاروان صدا</span></h3>
           <p class="album-sub">The Caravan of Sound: seven journeys of Persian instruments, following each one out of Persia, across the Silk Road and sometimes home.</p>
         </div>
-        <ol class="tracks">
-          <li><b>The Exile of Barbat</b><span>barbat → oud</span></li>
-          <li><b>A Hundred Strings, a Thousand Miles</b><span>santur</span></li>
-          <li><b>Chang: The Instrument That Was Killed</b><span>chang</span></li>
-          <li><b>Khorasan to the Ganges</b><span>robab</span></li>
-          <li><b>The Bow That Changed Europe</b><span>kamancheh</span></li>
-          <li><b>Every Wedding from Here to Delhi</b><span>sorna / ney</span></li>
-          <li><b>The Caravan Returns</b><span>full ensemble</span></li>
-        </ol>
+        <div class="slider" data-slider>
+          <div class="slider-bar"><button class="sl-btn" data-dir="-1" aria-label="Previous track">←</button><button class="sl-btn" data-dir="1" aria-label="Next track">→</button></div>
+          <ol class="tracks slide-track"><li class="trk"><span class="trk-n">01</span><b>The Exile of Barbat</b><em>barbat → oud</em><p>Sassanid Persia → Baghdad → Córdoba → Europe (lute) → home as the oud</p></li><li class="trk"><span class="trk-n">02</span><b>A Hundred Strings, a Thousand Miles</b><em>santur</em><p>Persia → Hungary (cimbalom) → China (yangqin) → Europe (dulcimer)</p></li><li class="trk"><span class="trk-n">03</span><b>Chang: The Instrument That Was Killed</b><em>chang</em><p>Elamite courts → Sassanid glory → Mongol destruction → silence → a ghost of itself</p></li><li class="trk"><span class="trk-n">04</span><b>Khorasan to the Ganges</b><em>robab</em><p>Khorasan → Afghanistan (rubab) → Mughal India → the sarod</p></li><li class="trk"><span class="trk-n">05</span><b>The Bow That Changed Europe</b><em>kamancheh</em><p>Persia → Moorish Spain → the rebec → toward the violin</p></li><li class="trk"><span class="trk-n">06</span><b>Every Wedding from Here to Delhi</b><em>sorna / ney</em><p>Persia (sorna) → Ottoman (zurna) → India (shehnai) → Europe (oboe)</p></li><li class="trk"><span class="trk-n">07</span><b>The Caravan Returns</b><em>full ensemble</em><p>Every instrument converges → modern Tehran → one ensemble</p></li></ol>
+        </div>
       </div>
       <p class="fine" data-reveal>More in production: DAVAN’s <i>7 Layers of Legends Run</i>, ROXANA’s <i>Smoke &amp; Saffron</i>, and a podcast on the myths behind the music.</p>
     </div>
@@ -537,12 +535,12 @@
       <a href="#top" class="brand"><img src="logo.png" alt="" width="40" height="40"><span>alBaloo <em>Studio</em></span></a>
       <p class="foot-line">The sweet sour cherry. Travel software, music, games and learning, built from code.</p>
       <nav aria-label="Footer">
-        <a href="#travel">Travel</a><a href="#pipeline">Pipeline</a><a href="#sound">Sound</a><a href="#games">Games</a><a href="#jahango">JahanGo</a><a href="#contact">Contact</a>
+        <a href="#travel">Travel</a><a href="#pipeline">Orchestration</a><a href="#sound">Sound</a><a href="#motion">Motion</a><a href="#games">Games</a><a href="#jahango">Education</a><a href="#contact">Contact</a>
       </nav>
       <p class="foot-c">&copy; 2026 alBaloo Studio. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=20261220e" defer></script>
+  <script src="script.js?v=20261220f" defer></script>
 </body>
 </html>
