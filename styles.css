@@ -344,7 +344,7 @@ ul,ol{list-style:none}
 
 /* ---- multi-page ---- */
 .nav-links a.on{color:var(--ink)}
-.nav-links{gap:22px}
+@media (min-width:901px){.nav-links{gap:22px}}
 .page{padding-top:68px}
 .crumbs-wrap{padding-top:28px}
 .crumbs{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink3)}
@@ -378,5 +378,8 @@ ul,ol{list-style:none}
 .foot-grid nav ul{display:grid;gap:10px;list-style:none}
 .foot-grid nav{display:block;font-size:15px}
 .foot .foot-c{margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
-@media (max-width:1100px){.nav-links{gap:16px}.nav-links a{font-size:13px}}
+@media (min-width:901px) and (max-width:1100px){.nav-links{gap:16px}.nav-links a{font-size:13px}}
 @media (max-width:860px){.svcs,.films{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}.cta-in{flex-direction:column;align-items:flex-start}}
+.worlds{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1080px){.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.worlds{grid-template-columns:minmax(0,1fr)}}

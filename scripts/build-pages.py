@@ -20,12 +20,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261221a"
+V = "20261221c"
 SITE = "https://albaloostudio.com"
 LASTMOD = "2026-12-21"
 
 WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
-    ("travel", "Travel", "01", "icon-travel.webp", "Six live travel sites, search and booking flows, partner widgets."),
+    ("travel", "Travel", "01", "icon-travel.webp", "Travel websites, search and booking flows and partner widgets for tourism businesses worldwide."),
     ("orchestration", "Orchestration", "02", "icon-orchestration.webp", "Nine agents that scout, write, audit and report, every week."),
     ("sound", "Sound", "03", "icon-sound.webp", "Five AI artists, from war drums to Persian stillness."),
     ("motion", "Motion", "04", "icon-motion.webp", "Music videos and motion portraits for every artist."),
@@ -85,7 +85,9 @@ def head(p: dict) -> str:
   <meta property="og:title" content="{html.escape(p.get("og", p["title"]), quote=True)}">
   <meta property="og:description" content="{html.escape(p["desc"], quote=True)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/logo.png">
+  <meta property="og:image" content="{SITE}/assets/img/og-albaloo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 {ld}
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,15 +249,15 @@ p, h = world_page("games", "Games", "games",
     "Games from real history: Persia at War and Karvansara — alBaloo Studio",
     "Persia at War, a draft-and-fight battler on 37 real battles, and Karvansara, a trading game that follows a family house for 700 years. Both are built from sources and in closed testing.",
     "A game", "Want a game built from sources?", "Order a game",
-    {"more": [{"@context": "https://schema.org", "@type": "VideoGame", "name": "Persia at War", "description": "A draft-and-fight battler on real battles of Achaemenid, Parthian and Safavid Iran. In closed testing.", "author": ORG},
-              {"@context": "https://schema.org", "@type": "VideoGame", "name": "Karvansara", "description": "A trading game where your family's house survives 700 years, starting from Pera in 1275. In closed testing, built for phones.", "author": ORG}]})
+    {"more": [{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Strategy game", "name": "Persia at War", "description": "A draft-and-fight battler on real battles of Achaemenid, Parthian and Safavid Iran. In closed testing.", "author": ORG},
+              {"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Trading game", "name": "Karvansara", "description": "A trading game where your family's house survives 700 years, starting from Pera in 1275. In closed testing, built for phones.", "author": ORG}]})
 add("games", p, h)
 
 p, h = world_page("education", "Education", "jahango",
     "JahanGo language app: Persian, Turkish, Italian — alBaloo Studio",
     "JahanGo teaches a language by travelling its map: painted city maps, spoken lessons, pictures and stories, in Persian, Turkish and Italian. In closed testing with learners.",
     "Learning app", "Want a learning app of your own?", "Order a learning app",
-    {"more": [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JahanGo", "applicationCategory": "EducationalApplication",
+    {"more": [{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Language-learning app", "name": "JahanGo",
                "description": "A language-learning app that teaches Persian, Turkish and Italian along painted city maps. In closed testing with learners.", "author": ORG}]})
 add("education", p, h)
 

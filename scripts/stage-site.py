@@ -84,6 +84,7 @@ PUBLISH: list[str] = [
     "assets/img/kv-han.webp",
     "assets/img/kv-office2026.webp",
     "assets/img/kv-pera.webp",
+    "assets/img/og-albaloo.jpg",
     "assets/img/paw-unit-immortal.webp",
     "assets/img/paw-unit-parthian.webp",
     "assets/img/paw-unit-safavid.webp",

@@ -37,6 +37,11 @@ for pg in pages:
     for b in BAN:
         if re.search(b, h): bad.append(f"{pg}: banned pattern {b}")
     if pg != "index.html" and 'name="robots"' in h and "noindex" in h: bad.append(f"{pg}: noindex")
+home=(ROOT/"index.html").read_text(encoding="utf-8")
+for slug in ["about","products","services","travel","orchestration","sound","motion","games","education"]:
+    if f'href="/{slug}/"' not in home: bad.append(f"home does not link to /{slug}/")
+for pg in pages:
+    if re.search(r"Six live|VideoGame|SoftwareApplication", (ROOT/pg).read_text(encoding="utf-8")): bad.append(f"{pg}: stale claim or risky schema type")
 print(f"{len(pages)} pages checked")
 for b in bad: print("  -", b)
 sys.exit(1 if bad else 0)
