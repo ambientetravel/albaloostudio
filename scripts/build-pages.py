@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""
+Build albaloostudio.com's pages (home + about, products, services and the six
+worlds) from scripts/src-full.html, the single long source of the section copy.
+
+    python3 scripts/build-pages.py
+
+Writes index.html and <slug>/index.html at the repo root, plus sitemap.xml and
+llms.txt. Every page carries its own title, description, canonical, one h1,
+Open Graph tags, a breadcrumb and JSON-LD. All asset and page links are
+root-absolute so they work one folder down.
+
+Content rules (see CLAUDE.md / advisor): no Iranian-market sites, no agent names,
+no supplier/partner/tester names, no invented dates, counts or ratings. Anything
+unreleased says so.
+"""
+from __future__ import annotations
+import html, json, re, sys, urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
+V = "20261221a"
+SITE = "https://albaloostudio.com"
+LASTMOD = "2026-12-21"
+
+WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
+    ("travel", "Travel", "01", "icon-travel.webp", "Six live travel sites, search and booking flows, partner widgets."),
+    ("orchestration", "Orchestration", "02", "icon-orchestration.webp", "Nine agents that scout, write, audit and report, every week."),
+    ("sound", "Sound", "03", "icon-sound.webp", "Five AI artists, from war drums to Persian stillness."),
+    ("motion", "Motion", "04", "icon-motion.webp", "Music videos and motion portraits for every artist."),
+    ("games", "Games", "05", "icon-games.webp", "Persia at War and Karvansara, built from sources, not myths."),
+    ("education", "Education", "06", "icon-education.webp", "JahanGo: Persian, Turkish and Italian along painted city maps."),
+]
+NEED = {  # service value -> world page
+    "Travel website or booking engine": "/travel/", "Orchestration agents": "/orchestration/",
+    "App or custom software": "/products/", "Music or film": "/sound/", "A game": "/games/",
+    "Learning app": "/education/", "Something else": "/about/",
+}
+PAGEURL = {"#travel": "/travel/", "#pipeline": "/orchestration/", "#sound": "/sound/", "#motion": "/motion/",
+           "#games": "/games/", "#jahango": "/education/", "#studio": "/about/", "#worlds": "/#worlds"}
+
+# ---------------------------------------------------------------- extraction
+def section(sid: str) -> str:
+    m = re.search(r'  <section class="[^"]*" id="%s"[^>]*>.*?\n  </section>' % re.escape(sid), SRC, re.S)
+    assert m, sid
+    return m.group(0)
+
+def fix_links(h: str) -> str:
+    h = re.sub(r'href="#order"([^>]*?) data-pick="([^"]+)"',
+               lambda m: 'href="/?need=%s#order"%s' % (urllib.parse.quote(m.group(2)), m.group(1)), h)
+    h = h.replace('href="#order"', 'href="/#order"')
+    for k, v in PAGEURL.items():
+        h = h.replace('href="%s"' % k, 'href="%s"' % v)
+    for a in ("src", "poster"):
+        h = h.replace('%s="assets/' % a, '%s="/assets/' % a)
+    h = re.sub(r'data-lazy="([^/"][^"]*)"', r'data-lazy="/\1"', h)
+    return h
+
+def as_h1(h: str) -> str:
+    return re.sub(r'<h2 class="title">(.*?)</h2>', r'<h1 class="title">\1</h1>', h, count=1, flags=re.S)
+
+def retag(h: str, old: str, new: str) -> str:
+    assert old in h, old
+    return h.replace(old, new, 1)
+
+# -------------------------------------------------------------------- shell
+NAV = [("travel", "Travel"), ("orchestration", "Orchestration"), ("sound", "Sound"), ("motion", "Motion"),
+       ("games", "Games"), ("education", "Education"), ("products", "Products"), ("about", "About")]
+
+def head(p: dict) -> str:
+    url = SITE + p["path"]
+    ld = "\n".join('  <script type="application/ld+json">\n  %s\n  </script>' % json.dumps(j, ensure_ascii=False, indent=2).replace("\n", "\n  ") for j in p["ld"])
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{html.escape(p["title"])}</title>
+  <meta name="description" content="{html.escape(p["desc"], quote=True)}">
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="alBaloo Studio">
+  <meta property="og:title" content="{html.escape(p.get("og", p["title"]), quote=True)}">
+  <meta property="og:description" content="{html.escape(p["desc"], quote=True)}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+{ld}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v={V}">
+</head>
+<body>
+'''
+
+def header(active: str, home: bool) -> str:
+    links = "\n".join('        <a href="/%s/"%s>%s</a>' % (s, ' class="on" aria-current="page"' if s == active else "", l) for s, l in NAV)
+    skip = '  <a class="skip" href="#worlds">Skip the flight</a>\n\n' if home else '  <a class="skip" href="#main">Skip to content</a>\n\n'
+    return f'''{skip}  <header class="nav" id="nav">
+    <div class="wrap nav-in">
+      <a href="/" class="brand" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-wordmark.webp" alt="ALBAloo Studio" width="194" height="42"></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+{links}
+        <a href="/#order" class="nav-cta">Start a project</a>
+      </nav>
+    </div>
+  </header>
+
+'''
+
+def footer() -> str:
+    w = "\n".join('          <li><a href="/%s/">%s</a></li>' % (s, l) for s, l, *_ in WORLDS)
+    return f'''  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="brand"><img src="/assets/img/albaloo-wordmark.webp" alt="ALBAloo Studio" width="194" height="42"></a>
+        <p class="foot-line">The sweet sour cherry. Travel software, music, games and learning, built from code.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/albaloostudio" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/albaloostudio" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.39H7.08v-3.46h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.46h-2.8v8.39C19.61 23.02 24 18.06 24 12.07z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Worlds">
+        <h2>Worlds</h2>
+        <ul>
+{w}
+        </ul>
+      </nav>
+      <nav aria-label="Studio">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/products/">Products</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/#order">Start a project</a></li>
+          <li><a href="mailto:albaloostudio@gmail.com">albaloostudio@gmail.com</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved.</p>
+  </footer>
+
+  <script src="/script.js?v={V}" defer></script>
+</body>
+</html>
+'''
+
+def crumbs(label: str) -> str:
+    return f'''    <div class="wrap crumbs-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(label)}</span></nav></div>
+'''
+
+def bc(label: str, path: str) -> dict:
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+        {"@type": "ListItem", "position": 2, "name": label, "item": SITE + path}]}
+
+ORG = {"@type": "Organization", "name": "alBaloo Studio", "url": SITE + "/"}
+
+def webpage(p: dict, kind="WebPage", extra=None) -> dict:
+    d = {"@context": "https://schema.org", "@type": kind, "name": p["title"], "description": p["desc"],
+         "url": SITE + p["path"], "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "alBaloo Studio", "url": SITE + "/"},
+         "publisher": ORG}
+    d.update(extra or {})
+    return d
+
+def cta(need: str, line: str, label: str) -> str:
+    return f'''  <section class="sec cta-band">
+    <div class="wrap cta-in" data-reveal>
+      <div><h2 class="title title-s">{line}</h2><p class="sub">Tell us what you need and how to reach you. A person reads every request.</p></div>
+      <div class="cta-btns"><a class="btn btn-primary" href="/?need={urllib.parse.quote(need)}#order">{label} <span aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/services/">See all services</a></div>
+    </div>
+  </section>
+'''
+
+def more(current: str) -> str:
+    cards = "\n".join(f'''        <a class="world" href="/{s}/">
+          <img src="/assets/img/{ic}" alt="" loading="lazy" width="560" height="560">
+          <span class="world-n">{n}</span>
+          <h3>{l}</h3>
+          <p>{t}</p>
+        </a>''' for s, l, n, ic, t in WORLDS if s != current)
+    return f'''  <section class="sec sec-alt more">
+    <div class="wrap">
+      <header class="sec-head" data-reveal><p class="tag">The other worlds</p><h2 class="title title-s">Keep <em>exploring.</em></h2></header>
+      <div class="worlds">
+{cards}
+      </div>
+    </div>
+  </section>
+'''
+
+def page(p: dict, body: str, active: str) -> str:
+    return head(p) + header(active, False) + '  <main id="main" class="page">\n' + body + '  </main>\n\n' + footer()
+
+# -------------------------------------------------------------- world pages
+def world_page(slug, label, sec_id, title, desc, need, cta_line, cta_label, ld_extra, tweaks=()):
+    s = fix_links(section(sec_id))
+    for old, new in tweaks:
+        s = retag(s, old, new)
+    s = as_h1(s)
+    p = {"path": f"/{slug}/", "title": title, "desc": desc}
+    p["ld"] = [webpage(p, "CollectionPage" if slug in ("sound", "games") else "WebPage", ld_extra.get("page")), bc(label, p["path"])] + ld_extra.get("more", [])
+    body = crumbs(label) + s + "\n" + cta(need, cta_line, cta_label) + more(slug)
+    return p, page(p, body, slug)
+
+def svc(name, desc):
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "description": desc, "provider": ORG, "serviceType": name}
+
+PAGES: dict[str, str] = {}
+META: dict[str, dict] = {}
+
+def add(slug, p, h):
+    PAGES[slug] = h; META[slug] = p
+
+p, h = world_page("travel", "Travel", "travel",
+    "Travel website and booking engine development — alBaloo Studio",
+    "We design, code and run travel websites, cruise search, enquiry flows, partner widgets and agent panels for tour operators, agencies and cruise sellers worldwide. See three live samples.",
+    "Travel website or booking engine", "Want a travel site or engine like these?", "Order a travel site",
+    {"more": [svc("Travel website and booking engine development", "Websites, cruise and tour search, enquiry flows, embeddable partner widgets, apps and API access for tourism businesses around the world.")]},
+    tweaks=[('<p class="tag">01 · Travel software</p>', '<p class="tag">01 · Travel software</p>')])
+add("travel", p, h)
+
+p, h = world_page("orchestration", "Orchestration", "pipeline",
+    "Nine-agent content and growth pipeline — alBaloo Studio",
+    "A pipeline of nine agents that scouts gaps, drafts sourced pages, audits them and reports every week, with a person approving everything before it goes live. Built for search and answer engines.",
+    "Orchestration agents", "Want a pipeline like this for your content?", "Order an agent pipeline",
+    {"more": [svc("Agent orchestration for content and growth", "A weekly pipeline of agents that finds gaps, drafts from your own catalogue, audits against your rules and reports, stopping at a person before anything goes live.")]})
+add("orchestration", p, h)
+
+p, h = world_page("sound", "Sound", "sound",
+    "AI music from Persian myth: five artists, one album — alBaloo Studio",
+    "Five AI-assisted artists — DAVAN, ROXANA, ARAM, XIROCCO and FRAVAR — and ARAM's album Kārvān-e Sedā, in production. Persian, Greek, Roman and Anatolian stories in music, composed with code.",
+    "Music or film", "Need music or a film for your project?", "Order music or film",
+    {"more": [{"@context": "https://schema.org", "@type": "MusicGroup", "name": n, "description": d, "url": SITE + "/sound/", "founder": ORG}
+              for n, d in [("DAVAN", "Percussion-driven electronic on war-cry shouts and 808s."), ("ROXANA", "Persian and Turkish poetry over dance rhythms."),
+                           ("ARAM", "Beatless, close-miked Persian instruments for deep focus."), ("XIROCCO", "Afro-Oriental house: desert wind, darbuka and chanted Arabic fragments."),
+                           ("FRAVAR", "Songs and spoken word for freedom and human rights, set to the poets of Iran.")]]},
+    tweaks=[('<p class="tag">03–04 · Sound &amp; motion</p>', '<p class="tag">03 · Sound</p>'),
+            ('<div class="roster-artists" id="motion">', '<div class="roster-artists" id="artists">')])
+add("sound", p, h)
+
+p, h = world_page("games", "Games", "games",
+    "Games from real history: Persia at War and Karvansara — alBaloo Studio",
+    "Persia at War, a draft-and-fight battler on 37 real battles, and Karvansara, a trading game that follows a family house for 700 years. Both are built from sources and in closed testing.",
+    "A game", "Want a game built from sources?", "Order a game",
+    {"more": [{"@context": "https://schema.org", "@type": "VideoGame", "name": "Persia at War", "description": "A draft-and-fight battler on real battles of Achaemenid, Parthian and Safavid Iran. In closed testing.", "author": ORG},
+              {"@context": "https://schema.org", "@type": "VideoGame", "name": "Karvansara", "description": "A trading game where your family's house survives 700 years, starting from Pera in 1275. In closed testing, built for phones.", "author": ORG}]})
+add("games", p, h)
+
+p, h = world_page("education", "Education", "jahango",
+    "JahanGo language app: Persian, Turkish, Italian — alBaloo Studio",
+    "JahanGo teaches a language by travelling its map: painted city maps, spoken lessons, pictures and stories, in Persian, Turkish and Italian. In closed testing with learners.",
+    "Learning app", "Want a learning app of your own?", "Order a learning app",
+    {"more": [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JahanGo", "applicationCategory": "EducationalApplication",
+               "description": "A language-learning app that teaches Persian, Turkish and Italian along painted city maps. In closed testing with learners.", "author": ORG}]})
+add("education", p, h)
+
+# motion: built only from what exists (two motion portraits + the line on the home page)
+motion_body = f'''  <section class="sec" id="motion">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="tag">04 · Motion</p>
+        <h1 class="title">Every song <em>gets a film.</em></h1>
+        <p class="sub">Music videos and motion portraits for each artist, made with AI video tools and directed by hand. DAVAN and ROXANA already move; the other three artists have their faces and are next. The music itself is on the <a class="inline" href="/sound/">Sound page</a>.</p>
+        <a class="chap-link order-link" href="/?need=Music%20or%20film#order">Order this <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="films">
+        <figure class="film" data-reveal>
+          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/davan-card-motion.mp4" poster="/assets/img/davan-portrait.webp" aria-label="DAVAN, motion portrait"></video></div>
+          <figcaption><b>DAVAN</b><span>DA1 · The Runner. A motion portrait to match percussion-driven electronic music.</span></figcaption>
+        </figure>
+        <figure class="film" data-reveal>
+          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/roxana-motion.mp4" poster="/assets/img/roxana-portrait.webp" aria-label="ROXANA, motion portrait"></video></div>
+          <figcaption><b>ROXANA</b><span>RX1 · The Poet. A motion portrait for Persian and Turkish poetry over dance rhythms.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+'''
+p = {"path": "/motion/", "title": "AI music videos and motion portraits — alBaloo Studio",
+     "desc": "Music videos and motion portraits for every alBaloo Studio artist, made with AI video tools and directed by hand. See DAVAN and ROXANA in motion."}
+p["ld"] = [webpage(p), bc("Motion", p["path"])]
+add("motion", p, page(p, crumbs("Motion") + motion_body + cta("Music or film", "Need a film for your music?", "Order a film") + more("motion"), "motion"))
+
+# --------------------------------------------------------------------- about
+studio = fix_links(section("studio")).replace('<h2 class="title">Why <em>albaloo?</em></h2>', '<h2 class="title">Why <em>albaloo?</em></h2>')
+steps = re.search(r'<ol class="steps">.*?</ol>', SRC, re.S).group(0)
+about_body = crumbs("About") + f'''  <section class="sec page-head">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="tag">About the studio</p>
+        <h1 class="title">One small studio. <em>One cherry, six worlds.</em></h1>
+        <p class="sub">alBaloo Studio builds travel software and the agents that keep it found, composes AI-assisted music and film, makes games from real history and teaches languages along painted maps. Everything is made by the same small team with the same habit: start from a source, build it in code, check it twice.</p>
+      </header>
+    </div>
+  </section>
+''' + studio + f'''
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <header class="sec-head" data-reveal><p class="tag">How we work</p><h2 class="title title-s">From a brief to <em>working pages.</em></h2></header>
+      <div data-reveal class="steps-wrap">{steps}</div>
+    </div>
+  </section>
+''' + more("about") + cta("Something else", "Tell us what you are building.", "Start a project")
+p = {"path": "/about/", "title": "About alBaloo Studio — travel software, music, games and learning",
+     "desc": "A small studio that builds travel software and agent pipelines, composes AI music and film, makes games from real history and teaches languages on painted maps. Why albaloo, and how we work."}
+p["ld"] = [webpage(p, "AboutPage", {"mainEntity": {"@type": "Organization", "name": "alBaloo Studio", "url": SITE + "/", "alternateName": ["Albaloo Studio", "آلبالو"],
+           "slogan": "Where code meets mythology", "sameAs": ["https://www.instagram.com/albaloostudio", "https://www.facebook.com/albaloostudio"]}}), bc("About", p["path"])]
+add("about", p, page(p, about_body, "about"))
+
+# ------------------------------------------------------------------ products
+def pcard(img, alt, meta, status, h3, text, href, cta_label, ar=None):
+    return f'''        <article class="site" data-reveal>
+          <a class="shot" href="{href}"><img src="/assets/img/{img}" alt="{alt}" loading="lazy" width="1200" height="750"></a>
+          <div class="site-body">
+            <p class="site-meta"><b>{meta}</b><span>{status}</span></p>
+            <h3>{h3}</h3>
+            <p>{text}</p>
+            <a class="site-link" href="{href}">{cta_label} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>'''
+cards = "\n\n".join([
+    pcard("icon-education.webp", "JahanGo, a painted-map language app", "JahanGo", "In closed testing", "Learn a language by travelling its map",
+          "Persian, Turkish and Italian, taught from the learner’s own language in graded levels, along painted city maps with pictures, sound, dialogues and stories.", "/education/", "About JahanGo"),
+    pcard("paw-unit-immortal.webp", "A Persian Immortal from Persia at War", "Persia at War", "In closed testing", "A draft-and-fight battler on real battles",
+          "37 real battles, 40 units, 14 arenas and 18 commanders across Achaemenid, Parthian and Safavid Iran. Cards never sell power, only looks and story.", "/games/", "About Persia at War"),
+    pcard("kv-pera.webp", "Pera harbour in 1275, Karvansara", "Karvansara", "In closed testing · built for phones", "A trading game where your family’s house survives 700 years",
+          "Open the old account books in Pera, 1275. Prices, roads and rivals are drawn from the historical record.", "/games/", "About Karvansara"),
+    pcard("face-aram.webp", "ARAM, the Still One", "Kārvān-e Sedā", "Album in production", "The Caravan of Sound, seven journeys of Persian instruments",
+          "ARAM’s album follows each instrument out of Persia, across the Silk Road and sometimes home.", "/sound/", "Hear the artists"),
+    pcard("site-cruise24-me.webp", "Cruise24.me, a cruise site built by alBaloo Studio", "Travel software", "Three live samples", "Travel sites, search and booking engines",
+          "Websites, cruise and tour search, enquiry flows, embeddable partner widgets, an agent reservation panel and open feeds, with apps and API access for tourism businesses worldwide.", "/travel/", "See the samples"),
+    pcard("icon-orchestration.webp", "The nine-agent pipeline", "Agent pipeline", "Running weekly", "Nine agents, one weekly cycle",
+          "Scouts find the gaps, writers draft from your own catalogue, auditors check, and a person approves every page before it goes live.", "/orchestration/", "Meet the pipeline"),
+])
+products_body = crumbs("Products") + f'''  <section class="sec">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="tag">Products</p>
+        <h1 class="title">What we have <em>built.</em></h1>
+        <p class="sub">Our own products, each with its honest status, and the travel software and agents we also build for others. Unreleased things say so.</p>
+      </header>
+      <div class="sites">
+{cards}
+      </div>
+    </div>
+  </section>
+''' + cta("App or custom software", "Need an app or custom software?", "Start a project") + more("products")
+p = {"path": "/products/", "title": "Products: JahanGo, Persia at War, Karvansara — alBaloo Studio",
+     "desc": "The JahanGo language app, the games Persia at War and Karvansara, the Kārvān-e Sedā album, travel software and a nine-agent growth pipeline, each with its honest status."}
+items = [("JahanGo", "/education/"), ("Persia at War", "/games/"), ("Karvansara", "/games/"), ("Kārvān-e Sedā", "/sound/"), ("Travel software", "/travel/"), ("Agent pipeline", "/orchestration/")]
+p["ld"] = [webpage(p, "CollectionPage", {"mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + u} for i, (n, u) in enumerate(items)]}}), bc("Products", p["path"])]
+add("products", p, page(p, products_body, "products"))
+
+# ------------------------------------------------------------------ services
+picks = re.findall(r'<label class="pick"><input type="checkbox" value="(.*?)"><span><b>(.*?)</b><i>(.*?)</i></span></label>', SRC)
+assert len(picks) == 7, picks
+srows = "\n".join(f'''        <article class="svc" data-reveal>
+          <h3><a href="{NEED[v]}">{b}</a></h3>
+          <p>{i}.</p>
+          <p class="svc-links"><a class="chap-link" href="/?need={urllib.parse.quote(v)}#order">Order this <span aria-hidden="true">→</span></a><a class="svc-more" href="{NEED[v]}">Read more</a></p>
+        </article>''' for v, b, i in picks)
+services_body = crumbs("Services") + f'''  <section class="sec">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="tag">Services</p>
+        <h1 class="title">What you can <em>order from us.</em></h1>
+        <p class="sub">Websites and engines, agent pipelines, apps, music and film, games and learning apps. Choose what you need, send a short brief, and a person replies by email, or calls you if you ask for a call. We will tell you honestly whether we are the right studio.</p>
+      </header>
+      <div class="svcs">
+{srows}
+      </div>
+    </div>
+  </section>
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <header class="sec-head" data-reveal><p class="tag">How it works</p><h2 class="title title-s">Three steps, <em>no surprises.</em></h2></header>
+      <div data-reveal class="steps-wrap">{steps}</div>
+    </div>
+  </section>
+''' + cta("Something else", "Ready when you are.", "Start a project")
+p = {"path": "/services/", "title": "Services: websites, agents, apps, music, games — alBaloo Studio",
+     "desc": "Order travel websites and booking engines, agent pipelines, apps and custom software, music and film, games and learning apps from alBaloo Studio. Send a brief, or ask for a call."}
+p["ld"] = [webpage(p, "CollectionPage", {"mainEntity": {"@type": "ItemList", "itemListElement": [
+    {"@type": "ListItem", "position": i + 1, "item": svc(b, re.sub('<[^>]+>', '', t))} for i, (v, b, t) in enumerate(picks)]}}), bc("Services", p["path"])]
+add("services", p, page(p, services_body, "services"))
+
+# ---------------------------------------------------------------------- home
+flight = fix_links(section("top")).replace('id="top" aria-label="alBaloo Studio: six worlds"', 'id="top" aria-label="alBaloo Studio: six worlds"')
+worlds = fix_links(section("worlds"))
+worlds = re.sub(r'(<a class="world" href=")[^"]+(")', lambda m: m.group(0), worlds)
+studio_home = fix_links(section("studio")).replace('</header>', '</header>', 1)
+studio_home = studio_home.replace('<div class="pillars">', '<p class="fine-c" data-reveal><a class="chap-link" href="/about/">About the studio <span aria-hidden="true">→</span></a></p>\n      <div class="pillars">', 1)
+order = section("order").replace('<a class="chap-link order-link" href="#order"', '<a class="chap-link order-link" href="#order"')
+tease = f'''  <section class="sec" id="products">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <p class="tag">Selected work</p>
+        <h2 class="title">Things we <em>have built.</em></h2>
+        <p class="sub">Live travel software, a language app and two games, each with its honest status.</p>
+        <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="sites">
+{pcard("site-cruise24-me.webp", "Cruise24.me, a cruise site built by alBaloo Studio", "Travel software", "Live", "Travel sites and engines", "Websites, cruise search, enquiry flows and partner widgets for tourism businesses around the world.", "/travel/", "See the samples")}
+
+{pcard("icon-education.webp", "JahanGo, a painted-map language app", "JahanGo", "In closed testing", "Learn a language by travelling its map", "Persian, Turkish and Italian along painted city maps.", "/education/", "About JahanGo")}
+
+{pcard("paw-unit-immortal.webp", "A Persian Immortal from Persia at War", "Persia at War", "In closed testing", "History you can play, with sources", "A draft-and-fight battler on 37 real battles, and Karvansara, a trading game across 700 years.", "/games/", "Enter the games")}
+      </div>
+    </div>
+  </section>
+'''
+home_meta = re.search(r'<meta name="description" content="(.*?)">', SRC).group(1)
+p = {"path": "/", "title": "alBaloo Studio — Travel software, music, games and learning",
+     "og": "alBaloo Studio — One cherry, six worlds, built from code", "desc": "alBaloo Studio builds travel websites and booking engines, runs nine-agent growth pipelines, makes AI-assisted music and film and games from real Persian history, and the JahanGo language app."}
+org_ld = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', SRC, re.S).group(1))
+org_ld["@id"] = SITE + "/#org"
+p["ld"] = [org_ld, {"@context": "https://schema.org", "@type": "WebSite", "name": "alBaloo Studio", "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}]
+home = head(p) + header("", True) + "  <main>\n" + flight + "\n" + worlds + "\n" + tease + "\n" + studio_home + "\n" + order + "\n  </main>\n\n" + footer()
+home = home.replace('class="foot-c wrap"', 'class="foot-c wrap"')
+(ROOT / "index.html").write_text(home, encoding="utf-8")
+META[""] = p
+
+# --------------------------------------------------------------------- write
+for slug, h in PAGES.items():
+    d = ROOT / slug; d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(h, encoding="utf-8")
+
+order_urls = ["", "about", "products", "services", "travel", "orchestration", "sound", "motion", "games", "education"]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+      "<!-- Generated by scripts/build-pages.py. lastmod is the build date of the page content. -->",
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for s in order_urls:
+    sm.append("  <url>\n    <loc>%s/%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>%s</priority>\n  </url>"
+              % (SITE, s, "/" if s else "", LASTMOD, "1.0" if not s else "0.8"))
+sm.append("</urlset>\n")
+(ROOT / "sitemap.xml").write_text("\n".join(sm), encoding="utf-8")
+
+llm = ["# alBaloo Studio", "", "> A small studio that builds travel software and agent pipelines, composes AI-assisted music and film, makes games from real history and teaches languages along painted maps.", ""]
+for s in order_urls[1:]:
+    llm.append("- [%s](%s/%s/): %s" % (META[s]["title"].split(" — ")[0], SITE, s, META[s]["desc"]))
+llm += ["", "Contact: albaloostudio@gmail.com", ""]
+(ROOT / "llms.txt").write_text("\n".join(llm), encoding="utf-8")
+print("built", len(PAGES) + 1, "pages")

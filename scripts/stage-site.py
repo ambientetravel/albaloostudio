@@ -43,6 +43,16 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLISH: list[str] = [
     # documents
     "index.html",
+    "about/index.html",
+    "products/index.html",
+    "services/index.html",
+    "travel/index.html",
+    "orchestration/index.html",
+    "sound/index.html",
+    "motion/index.html",
+    "games/index.html",
+    "education/index.html",
+    "llms.txt",
     # styling and behaviour
     "styles.css",
     "script.js",
@@ -98,7 +108,10 @@ FORBIDDEN_NAMES = {
 }
 
 # Files whose references we validate.
-SOURCES = ("index.html", "styles.css", "script.js")
+SOURCES = ("index.html", "about/index.html", "products/index.html", "services/index.html",
+           "travel/index.html", "orchestration/index.html", "sound/index.html",
+           "motion/index.html", "games/index.html", "education/index.html",
+           "styles.css", "script.js")
 
 _REF = re.compile(
     r"""src=["']([^"']+)["']|href=["']([^"']+)["']"""
@@ -126,7 +139,10 @@ def referenced_assets() -> set[str]:
         if raw.startswith(("http://", "https://", "//", "#",
                            "mailto:", "tel:", "data:", "javascript:")):
             continue
-        out.add(raw.split("?")[0].split("#")[0].lstrip("./"))
+        ref = raw.split("?")[0].split("#")[0].lstrip("./")
+        if ref == "" or ref.endswith("/"):      # a page link: /, /travel/ -> .../index.html
+            ref += "index.html"
+        out.add(ref)
     return out
 
 

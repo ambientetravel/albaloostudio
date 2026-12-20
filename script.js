@@ -70,6 +70,8 @@
     $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
       boxes.forEach(b => { if (b.value === a.dataset.pick) b.checked = true; });
     }));
+    const need = new URLSearchParams(location.search).get('need');
+    if (need) boxes.forEach(b => { if (b.value === need) b.checked = true; });
     form.addEventListener('submit', e => {
       const chosen = boxes.filter(b => b.checked).map(b => b.value);
       let msg = '';
