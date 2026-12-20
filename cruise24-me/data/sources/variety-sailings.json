@@ -1,7 +1,7 @@
 {
  "_about": "Variety Cruises sailings read from varietycruises.com cruise pages (the line's own booking data). priceFrom = cheapest cabin category with cabins left, EUR per person, port charges excluded; soldOut when none are left.",
  "source": "Variety Cruises",
- "synced": "2026-12-13",
+ "synced": "2026-12-20",
  "sailings": [
   {
    "id": "VAR-antiquity-to-byzantium-canal-crossing",
@@ -1269,14 +1269,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-19",
-     "code": "CVERHV261219",
-     "ship": "Harmony V",
-     "nights": 7,
-     "priceFrom": 2690,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-26",
      "code": "CVERHV261226",
      "ship": "Harmony V",
@@ -1732,14 +1724,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-16",
-     "code": "SEY261216D3",
-     "ship": "Pegasus",
-     "nights": 3,
-     "priceFrom": 2100,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-23",
      "code": "SEY261223D3",
      "ship": "Pegasus",
@@ -2142,14 +2126,6 @@
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-19",
-     "code": "SEY261219D5",
-     "ship": "Pegasus",
-     "nights": 4,
-     "priceFrom": 2150,
-     "soldOut": false
-    },
     {
      "date": "2026-12-26",
      "code": "SEY261226D5",
@@ -2569,14 +2545,6 @@
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-19",
-     "code": "SEY261219D7",
-     "ship": "Pegasus",
-     "nights": 7,
-     "priceFrom": 2850,
-     "soldOut": false
-    },
     {
      "date": "2026-12-26",
      "code": "SEY261226D7",
@@ -3053,14 +3021,6 @@
     "Starlink Wi-Fi (available at charge)."
    ],
    "departures": [
-    {
-     "date": "2026-12-18",
-     "code": "TAH10D261218",
-     "ship": "Panorama II",
-     "nights": 10,
-     "priceFrom": 3590,
-     "soldOut": false
-    },
     {
      "date": "2027-02-26",
      "code": "TAH10D270226",
