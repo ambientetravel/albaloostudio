@@ -1,7 +1,7 @@
 {
  "_comment": "Every (domain, keyword) Agent 1 has already emitted a brief for. Agent 1 reads this at the start of a run and skips any keyword briefed within the cooldown window, so it moves to NEW gaps instead of re-proposing the same ten every week. Seeded 31 Aug 2026 from run history — 53 briefs collapsed to the distinct keywords below.",
  "cooldown_days": 45,
- "updated_at": "2026-12-13T04:25:08+00:00",
+ "updated_at": "2026-12-20T04:24:10+00:00",
  "entries": [
   {
    "domain": "cruise24.me",
@@ -125,6 +125,14 @@
   },
   {
    "domain": "boutimar.com",
+   "query": "Isfahan Islamic architecture walking guide",
+   "first_briefed": "2026-12-20T04:17:24+00:00",
+   "last_briefed": "2026-12-20T04:17:24+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/isfahan-islamic-architecture-walking-guide/"
+  },
+  {
+   "domain": "boutimar.com",
    "query": "Isfahan or Shiraz which to visit",
    "first_briefed": "2026-10-18T04:17:31+00:00",
    "last_briefed": "2026-10-18T04:17:31+00:00",
@@ -212,6 +220,14 @@
    "target_url_path": "/journal/guides-samarkand-or-bukhara-comparison"
   },
   {
+   "domain": "exploreorient.com",
+   "query": "Saudi Arabia travel guide first time",
+   "first_briefed": "2026-12-20T04:20:26+00:00",
+   "last_briefed": "2026-12-20T04:20:26+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/guides-saudi-arabia-first-time-travel-guide/"
+  },
+  {
    "domain": "cruise24.me",
    "query": "Schengen visa for a Mediterranean cruise",
    "first_briefed": "2026-10-11T04:24:02+00:00",
@@ -234,14 +250,6 @@
    "last_briefed": "2026-09-27T10:01:08+00:00",
    "times_briefed": 1,
    "target_url_path": "/guides/skiing-in-iran-dizin-shemshak"
-  },
-  {
-   "domain": "cruise24.me",
-   "query": "Star Clippers tall ship cruise guide",
-   "first_briefed": "2026-12-13T04:25:08+00:00",
-   "last_briefed": "2026-12-13T04:25:08+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/guides/star-clippers-tall-ship-cruise-guide.html"
   },
   {
    "domain": "boutimar.com",
@@ -442,6 +450,14 @@
    "last_briefed": "2026-10-18T04:22:02+00:00",
    "times_briefed": 1,
    "target_url_path": "/journal/guides-bahrain-pearling-path/"
+  },
+  {
+   "domain": "boutimar.com",
+   "query": "best time to see Persian gardens",
+   "first_briefed": "2026-12-20T04:17:24+00:00",
+   "last_briefed": "2026-12-20T04:17:24+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/journal/best-time-to-see-persian-gardens/"
   },
   {
    "domain": "boutimar.com",
@@ -934,10 +950,18 @@
   {
    "domain": "cruise24.ir",
    "query": "انتخاب کشتی مناسب در ناوگان MSC",
-   "first_briefed": "2026-12-13T04:24:17+00:00",
-   "last_briefed": "2026-12-13T04:24:17+00:00",
+   "first_briefed": "2026-12-20T04:24:10+00:00",
+   "last_briefed": "2026-12-20T04:24:10+00:00",
    "times_briefed": 1,
-   "target_url_path": "/blog/how-to-choose-msc-ship/"
+   "target_url_path": "/blog/choosing-the-right-msc-cruise-ship/"
+  },
+  {
+   "domain": "boutimar.ir",
+   "query": "انواع کابین کشتی کروز",
+   "first_briefed": "2026-12-20T04:19:21+00:00",
+   "last_briefed": "2026-12-20T04:19:21+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/cruise-cabin-types-guide"
   },
   {
    "domain": "boutimar.ir",
@@ -959,9 +983,9 @@
    "domain": "cruise24.ir",
    "query": "برنامه‌ریزی کروز نوروز ۱۴۰۶",
    "first_briefed": "2026-11-01T04:22:13+00:00",
-   "last_briefed": "2026-11-01T04:22:13+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/nowruz-cruise-planning-guide/"
+   "last_briefed": "2026-12-20T04:24:10+00:00",
+   "times_briefed": 2,
+   "target_url_path": "/blog/nowruz-1406-cruise-planning/"
   },
   {
    "domain": "boutimar.ir",
@@ -988,6 +1012,14 @@
    "target_url_path": "/blog/mediterranean-cruise-first-timer-route-guide/"
   },
   {
+   "domain": "cruise24.ir",
+   "query": "بهترین کشتی کروز برای ماه عسل",
+   "first_briefed": "2026-12-20T04:24:10+00:00",
+   "last_briefed": "2026-12-20T04:24:10+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/blog/best-cruise-ship-for-honeymoon/"
+  },
+  {
    "domain": "cruisebaz.com",
    "query": "تفاوت رویال کاریبین و نورویجن",
    "first_briefed": "2026-11-29T04:21:56+00:00",
@@ -1002,14 +1034,6 @@
    "last_briefed": "2026-10-18T04:19:21+00:00",
    "times_briefed": 1,
    "target_url_path": "/celestyal-journey-vs-discovery"
-  },
-  {
-   "domain": "cruise24.ir",
-   "query": "تفاوت ویزای کروز ترکیه با کروز یونان برای ایرانیان",
-   "first_briefed": "2026-12-13T04:24:17+00:00",
-   "last_briefed": "2026-12-13T04:24:17+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/turkey-vs-greece-cruise-visa-for-iranians/"
   },
   {
    "domain": "cruise24.ir",
@@ -1068,20 +1092,20 @@
    "target_url_path": "/celestyal-greek-islands-cruise"
   },
   {
+   "domain": "boutimar.ir",
+   "query": "دبی یا ابوظبی برای شروع کروز",
+   "first_briefed": "2026-12-20T04:19:21+00:00",
+   "last_briefed": "2026-12-20T04:19:21+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/dubai-vs-abu-dhabi-cruise-departure"
+  },
+  {
    "domain": "cruise24.ir",
    "query": "دریازدگی در سفر دریایی و راه‌های پیشگیری",
    "first_briefed": "2026-11-22T04:22:50+00:00",
    "last_briefed": "2026-11-22T04:22:50+00:00",
    "times_briefed": 1,
    "target_url_path": "/blog/seasickness-prevention-guide/"
-  },
-  {
-   "domain": "cruise24.ir",
-   "query": "راهنمای انتخاب کابین کشتی کروز",
-   "first_briefed": "2026-12-13T04:24:17+00:00",
-   "last_briefed": "2026-12-13T04:24:17+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/how-to-choose-cruise-cabin/"
   },
   {
    "domain": "cruise24.ir",
@@ -1114,14 +1138,6 @@
    "last_briefed": "2026-11-22T04:19:04+00:00",
    "times_briefed": 2,
    "target_url_path": "/world-cruise-guide-iranians"
-  },
-  {
-   "domain": "cruise24.ir",
-   "query": "رستوران و غذا در کشتی MSC",
-   "first_briefed": "2026-12-13T04:24:17+00:00",
-   "last_briefed": "2026-12-13T04:24:17+00:00",
-   "times_briefed": 1,
-   "target_url_path": "/blog/dining-on-msc-cruise-ships/"
   },
   {
    "domain": "boutimar.ir",
@@ -1309,11 +1325,11 @@
   },
   {
    "domain": "cruisebaz.com",
-   "query": "کروز قطب شمال برای ایرانیان",
-   "first_briefed": "2026-12-13T04:21:50+00:00",
-   "last_briefed": "2026-12-13T04:21:50+00:00",
+   "query": "کروز قطب شمال و اسپیتسبرگن",
+   "first_briefed": "2026-12-20T04:22:02+00:00",
+   "last_briefed": "2026-12-20T04:22:02+00:00",
    "times_briefed": 1,
-   "target_url_path": "/arctic-cruise-guide-for-iranians"
+   "target_url_path": "/spitsbergen-arctic-cruise-guide"
   },
   {
    "domain": "boutimar.ir",
@@ -1346,6 +1362,14 @@
    "last_briefed": "2026-11-15T04:19:49+00:00",
    "times_briefed": 2,
    "target_url_path": "/baltic-capitals-cruise-stockholm-tallinn"
+  },
+  {
+   "domain": "cruisebaz.com",
+   "query": "کروز کارائیب برای ایرانیان",
+   "first_briefed": "2026-12-20T04:22:02+00:00",
+   "last_briefed": "2026-12-20T04:22:02+00:00",
+   "times_briefed": 1,
+   "target_url_path": "/caribbean-cruise-guide-for-iranians"
   },
   {
    "domain": "boutimar.ir",
