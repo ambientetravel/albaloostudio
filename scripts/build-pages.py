@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261221e"
+V = "20261221f"
 SITE = "https://albaloostudio.com"
 LASTMOD = "2026-12-21"
 
@@ -103,7 +103,7 @@ def header(active: str, home: bool) -> str:
     skip = '  <a class="skip" href="#worlds">Skip the flight</a>\n\n' if home else '  <a class="skip" href="#main">Skip to content</a>\n\n'
     return f'''{skip}  <header class="nav" id="nav">
     <div class="wrap nav-in">
-      <a href="/" class="brand" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-wordmark.webp" alt="ALBAloo Studio" width="194" height="42"></a>
+      <a href="/" class="brand" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-wordmark-b.webp" alt="ALBAloo Studio" width="166" height="68"></a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       <nav class="nav-links" id="navLinks" aria-label="Main">
 {links}

@@ -67,6 +67,7 @@ PUBLISH: list[str] = [
     "davan-card-motion.mp4",
     "roxana-motion.mp4",
     "assets/img/albaloo-wordmark.webp",
+    "assets/img/albaloo-wordmark-b.webp",
     "assets/img/cherries.webp",
     "assets/img/davan-portrait.webp",
     "assets/img/face-aram.webp",

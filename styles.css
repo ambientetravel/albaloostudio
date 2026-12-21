@@ -25,9 +25,10 @@ ul,ol{list-style:none}
 /* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:100;padding-top:env(safe-area-inset-top);transition:background-color .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.solid{background:rgba(247,244,238,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:80px}
 .brand{display:flex;align-items:center;gap:12px;font:500 20px/1 var(--serif);color:var(--ink)}
 .brand img{width:auto;height:42px;object-fit:contain}
+.nav .brand img{height:68px}
 .brand em{font-style:normal;color:var(--accent)}
 .nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{font-size:14px;font-weight:500;color:var(--ink2);transition:color .2s}
@@ -258,7 +259,7 @@ ul,ol{list-style:none}
 }
 @media (max-width:900px){
   .nav-toggle{display:block}
-  .nav-links{position:fixed;inset:68px 0 auto;flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 24px;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s var(--ease);max-height:calc(100svh - 68px);overflow:auto}
+  .nav-links{position:fixed;inset:80px 0 auto;flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 24px;background:var(--paper);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s var(--ease);max-height:calc(100svh - 68px);overflow:auto}
   .nav-links.open{transform:none}
   .nav-links a{width:100%;padding:16px 0;font-size:18px;border-bottom:1px solid var(--line)}
   .nav-links .nav-cta{margin-top:16px;justify-content:center;height:48px;border:0;color:var(--paper)}
@@ -345,7 +346,7 @@ ul,ol{list-style:none}
 /* ---- multi-page ---- */
 .nav-links a.on{color:var(--ink)}
 @media (min-width:901px){.nav-links{gap:22px}}
-.page{padding-top:68px}
+.page{padding-top:80px}
 .crumbs-wrap{padding-top:28px}
 .crumbs{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink3)}
 .crumbs a{color:var(--ink2)}.crumbs a:hover{color:var(--accent)}
