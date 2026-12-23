@@ -637,8 +637,9 @@ def render(payload: dict[str, Any]) -> str:
 
     L += ["## Portfolio", "", "| Site | Score | Findings | Note |", "|---|---:|---:|---|"]
     for s in a["portfolio"]:
-        note = "placeholder — nothing to audit" if s.get("placeholder") else ""
-        L.append(f"| `{s['domain']}` | {s['score']} | {s['findings']} | {note} |")
+        note = "placeholder — nothing to audit" if s.get("placeholder") else (
+            "not measured, the host's browser check answered" if s.get("not_measured") else "")
+        L.append(f"| `{s['domain']}` | {'—' if s.get('not_measured') else s['score']} | {s['findings']} | {note} |")
     L += ["", f"Mean score **{a['mean_score']}/100** across "
           f"{a['sites_audited']} audited "
           f"({a['placeholders']} placeholder(s) excluded)."]
@@ -760,8 +761,10 @@ def load_gaps(path: Path | None) -> list[dict[str, Any]]:
 def analyse(audit: dict[str, Any], gaps: list[dict[str, Any]], *, use_llm: bool,
             profile: str = "boutimar_v1") -> dict[str, Any]:
     sites = audit.get("sites", [])
-    real = [s for s in sites if not s.get("stats", {}).get("placeholder")]
-    placeholders = len(sites) - len(real)
+    # A site whose host answered with a browser check has no score to average (Agent 5, 23 Dec 2026).
+    unmeasured = {s["domain"] for s in sites if s.get("stats", {}).get("not_measured")}
+    placeholders = sum(1 for s in sites if s.get("stats", {}).get("placeholder"))
+    real = [s for s in sites if not s.get("stats", {}).get("placeholder") and s["domain"] not in unmeasured]
 
     recs = roll_up(audit)
     opps = build_matrix(gaps)
@@ -796,6 +799,7 @@ def analyse(audit: dict[str, Any], gaps: list[dict[str, Any]], *, use_llm: bool,
         "portfolio": [
             {"domain": s["domain"], "score": s["score"],
              "findings": len(s.get("findings", [])),
+             "not_measured": s["domain"] in unmeasured,
              "placeholder": bool(s.get("stats", {}).get("placeholder"))}
             for s in sorted(sites, key=lambda x: x["score"])
         ],

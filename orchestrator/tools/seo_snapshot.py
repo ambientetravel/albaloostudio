@@ -60,12 +60,17 @@ def total(rows: list[dict[str, Any]]) -> dict[str, float]:
             "pos": round(pos, 1)}
 
 
+def fold(q: str) -> str:
+    """Lower case, and Arabic ي ك as Persian ی ک: «بوتيمار» is our name too."""
+    return q.lower().replace("ي", "ی").replace("ك", "ک")
+
+
 def near_misses(rows: list[dict[str, Any]], brand: re.Pattern, lo=3.5, hi=20.5, floor=5) -> list[dict]:
     """Non-brand queries one push from page one, each with the page Google shows most."""
     best: dict[str, dict] = {}
     for r in rows:                                  # keys: query, page
         q, page = r["keys"][0], r["keys"][1]
-        if brand.search(q.lower()):
+        if brand.search(fold(q)):
             continue
         b = best.setdefault(q, {"q": q, "rows": [], "page": page, "top": 0})
         b["rows"].append(r)
@@ -93,7 +98,7 @@ def competing(rows: list[dict[str, Any]], brand: re.Pattern, floor=15) -> list[d
     """Queries where a second page of ours takes at least a quarter of the impressions."""
     by: dict[str, list] = {}
     for r in rows:
-        if not brand.search(r["keys"][0].lower()):
+        if not brand.search(fold(r["keys"][0])):
             by.setdefault(r["keys"][0], []).append(r)
     out = []
     for q, rs in by.items():
@@ -115,7 +120,7 @@ def snapshot(site: config.Site, days: int = 90) -> dict[str, Any]:
 
     brand = re.compile(BRAND.get(site.domain, re.escape(site.domain.split(".")[0])), re.I)
     q, qp, pages = rows(["query"]), rows(["query", "page"]), rows(["page"])
-    isb = lambda r: bool(brand.search(r["keys"][0].lower()))
+    isb = lambda r: bool(brand.search(fold(r["keys"][0])))
     maps = svc.sitemaps().list(siteUrl=site.property_uri).execute().get("sitemap", [])
     weeks: dict[str, list] = {}
     for r in rows(["date"], n=182):
@@ -145,7 +150,7 @@ def snapshot(site: config.Site, days: int = 90) -> dict[str, Any]:
 
 def render(snaps: list[dict[str, Any]]) -> str:
     L = ["# Search snapshot — every property", "",
-         "| Site | Market | Impr. 90d | before | Clicks | before | Avg pos | Non-brand clicks | Queries | Pages shown |",
+         "| Site | Market | Impr. 90d | before | Clicks | before | Avg pos | Named non-brand clicks* | Queries | Pages shown |",
          "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for s in snaps:
         if "error" in s:
@@ -154,6 +159,7 @@ def render(snaps: list[dict[str, Any]]) -> str:
         n, b = s["now"], s["before"]
         L.append(f"| {s['domain']} | {s['market']} | {n['imp']:,} | {b['imp']:,} | {n['clk']} | {b['clk']} | "
                  f"{n['pos']} | {s['nonbrand']['clk']} | {s['queries']} | {s['pages_shown']} |")
+    L += ["", "\\* Only clicks on queries Google names. It hides rare ones, so the real figure is higher."]
     for s in snaps:
         if "error" in s:
             continue

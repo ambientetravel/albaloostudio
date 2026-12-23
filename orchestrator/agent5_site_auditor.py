@@ -269,6 +269,21 @@ def _is_placeholder(resp: requests.Response) -> bool:
     return words < 60 and resp.text.lower().count("<a ") < 3
 
 
+def _is_challenge(resp: requests.Response) -> bool:
+    """The host's "are you a browser?" page, served instead of the site.
+
+    GoDaddy gives it to some GitHub runners (HTTP 200, a few KB of script, no headings, no links).
+    Scored as if it were the site, it gave exploreorient.com, cruise24.me and albaloostudio.com the
+    same 13 findings and the same 36/100 on 21 Dec 2026, while all three served full pages to
+    everyone else. Nothing here tries to pass the check; the site is reported as not measured.
+    """
+    if resp.status_code != 200 or len(resp.content) > 20000:
+        return False
+    low = resp.text.lower()
+    return "<script" in low and "<h1" not in low and low.count("<a ") == 0 and \
+        "<meta name=\"description\"" not in low and "<div id=\"root\"" not in low
+
+
 def fetch(session: requests.Session, url: str, **kw: Any) -> requests.Response | None:
     try:
         return session.get(
@@ -913,6 +928,15 @@ def _audit_site(site: Site, session: requests.Session, sample: int) -> SiteAudit
         audit.stats["duration_ms"] = int((time.time() - started) * 1000)
         return audit
 
+    if _is_challenge(home):
+        audit.add(id="site.not_measured", scope="site", area="technical", severity=INFO, url=home.url,
+                  title="Not measured: the host's browser check answered this runner",
+                  evidence=f"{len(home.content)} bytes of script, no headings, no links",
+                  fix="Nothing on the site. The next run usually gets a different address.")
+        audit.stats["not_measured"] = True
+        audit.stats["duration_ms"] = int((time.time() - started) * 1000)
+        return audit
+
     if home.url.startswith("http://"):
         audit.add(id="http.no_https", scope="site", area="technical", severity=CRITICAL, url=home.url,
                   title="Site is served over plain HTTP", evidence=home.url,
@@ -974,12 +998,15 @@ def to_markdown(audits: list[SiteAudit]) -> str:
     for a in sorted(audits, key=lambda x: x.score()):
         c = a.as_dict()["counts"]
         lines.append(
-            f"| `{a.domain}` | **{a.score()}** | {c[CRITICAL]} | {c[HIGH]} | "
+            f"| `{a.domain}` | **{'not measured' if a.stats.get('not_measured') else a.score()}** | {c[CRITICAL]} | {c[HIGH]} | "
             f"{c[MEDIUM]} | {c[LOW]} |"
         )
 
     for a in sorted(audits, key=lambda x: x.score()):
         d = a.as_dict()
+        if a.stats.get("not_measured"):
+            lines += ["", f"## {a.domain} — not measured", "", "The host's browser check answered this runner instead of the site.", ""]
+            continue
         lines += ["", f"## {a.domain} — {a.score()}/100", ""]
         if not a.findings:
             lines.append("Nothing found. Either it is clean or it was unreachable.")
@@ -1032,7 +1059,8 @@ def build_payload(
             "critical": sum(
                 1 for a in audits for f in a.findings if f.severity == CRITICAL
             ),
-            "mean_score": round(sum(a.score() for a in audits) / max(len(audits), 1), 1),
+            "mean_score": round(sum(a.score() for a in audits if not a.stats.get("not_measured"))
+                                / max(sum(1 for a in audits if not a.stats.get("not_measured")), 1), 1),
         },
         "sites": [a.as_dict() for a in audits],
     }

@@ -5113,6 +5113,25 @@ try: _one = _sn.snapshot(_st); _smd = _sn.render([_one, {"domain": "x", "error":
 finally: _sn.a1.build_gsc_client, _sn.a1._search_analytics = _sn_saved
 ok("snapshot: one site runs end to end and renders beside a site that failed",
    _one["weeks"][-1]["imp"] == 100 and _one["sitemaps"][0]["submitted"] == 7 and "irn 100i" in _smd and "| x | — | 403" in _smd)
+ok("snapshot: our name typed with an Arabic yeh is still our name",
+   _sn.near_misses([_sr("بوتيمار", "/", 90, 0, 9.0)], _sb) == [])
+
+# ── a browser-check page is not a site (23 Dec 2026) ──
+class _ChR:
+    status_code, headers, url, reason = 200, {"content-type": "text/html"}, "https://x/", "OK"
+    def __init__(self, t): self.text, self.content = t, t.encode()
+_chal = _ChR("<html><head><script>" + "x" * 7000 + "</script></head><body></body></html>")
+_page = _ChR('<html><head><script>1</script></head><body><h1>Hi</h1><a href="/a">a</a></body></html>')
+_app = _ChR('<html><head><script src="/a.js"></script></head><body><div id="root"></div></body></html>')
+_sf = _a5.fetch; _a5.fetch = lambda s, u, **k: _chal
+try: _ca = _a5._audit_site(_st, None, 3)
+finally: _a5.fetch = _sf
+_good = _a5.SiteAudit(domain="good", brand="b", locale="en", checked_at="t"); _good.stats["pages_checked"] = 1
+_pl = _a5.build_payload([_ca, _good], "r1")
+ok("audit: a browser-check page is reported as not measured and leaves the mean alone; a real page and an app shell are measured",
+   _ca.stats.get("not_measured") and "not measured" in _a5.to_markdown([_ca]) and _pl["totals"]["mean_score"] == _good.score()
+   and not _a5._is_challenge(_page) and not _a5._is_challenge(_app))
+
 ok("snapshot: every site in the registry has a brand pattern", all(s.domain in _sn.BRAND for s in config.load_sites(include_hold=True)))
 
 print("\n" + ("ALL PASS" if not FAIL else f"{len(FAIL)} FAILURES: {FAIL}"))
