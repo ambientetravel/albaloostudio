@@ -12,9 +12,10 @@
   <meta property="og:title" content="alBaloo Studio — One cherry, six worlds, built from code">
   <meta property="og:description" content="alBaloo Studio builds travel websites and booking engines, runs nine-agent growth pipelines, makes AI-assisted music and film and games from real Persian history, and the JahanGo language app.">
   <meta property="og:url" content="https://albaloostudio.com/">
-  <meta property="og:image" content="https://albaloostudio.com/assets/img/og-albaloo.jpg">
+  <meta property="og:image" content="https://albaloostudio.com/assets/og/home.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="alBaloo Studio — One cherry, six worlds, built from code">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -60,8 +61,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261221f">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=Vazirmatn:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=Vazirmatn:wght@400;700&display=swap"></noscript>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/icon/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/assets/icon/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/styles.css?v=20261223a">
 </head>
 <body>
   <a class="skip" href="#worlds">Skip the flight</a>
@@ -158,37 +164,37 @@
 
       <div class="worlds">
         <a class="world" href="/travel/" data-reveal>
-          <img src="/assets/img/icon-travel.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-travel-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">01</span>
           <h3>Travel</h3>
           <p>Travel websites, search and booking flows and partner widgets for tourism businesses worldwide.</p>
         </a>
         <a class="world" href="/orchestration/" data-reveal>
-          <img src="/assets/img/icon-orchestration.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-orchestration-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">02</span>
           <h3>Orchestration</h3>
           <p>Nine agents that scout, write, audit and report, every week.</p>
         </a>
         <a class="world" href="/sound/" data-reveal>
-          <img src="/assets/img/icon-sound.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-sound-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">03</span>
           <h3>Sound</h3>
           <p>Five AI artists, from war drums to Persian stillness.</p>
         </a>
         <a class="world" href="/motion/" data-reveal>
-          <img src="/assets/img/icon-motion.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-motion-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">04</span>
           <h3>Motion</h3>
           <p>Music videos and motion portraits for every artist.</p>
         </a>
         <a class="world" href="/games/" data-reveal>
-          <img src="/assets/img/icon-games.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-games-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">05</span>
           <h3>Games</h3>
           <p>Persia at War and Karvansara, built from sources, not myths.</p>
         </a>
         <a class="world" href="/education/" data-reveal>
-          <img src="/assets/img/icon-education.webp" alt="" loading="lazy" width="560" height="560">
+          <img src="/assets/img/icon-education-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">06</span>
           <h3>Education</h3>
           <p>JahanGo: learn Persian, Turkish and Italian along painted maps.</p>
@@ -270,13 +276,9 @@
           <a href="https://www.facebook.com/albaloostudio" aria-label="Facebook" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.39H7.08v-3.46h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.96h-1.51c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.46h-2.8v8.39C19.61 23.02 24 18.06 24 12.07z"/></svg></a>
         </div>
       </div>
-      <form class="form order-form" id="orderForm" action="https://formsubmit.co/hello@albaloostudio.com" method="POST" data-reveal novalidate>
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_subject" value="New project request, alBaloo Studio">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://albaloostudio.com/?sent=1#order">
+      <form class="form order-form" id="orderForm" action="/order.php" method="POST" data-reveal novalidate>
         <input type="hidden" name="what_they_need" id="needField" value="">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset class="fs">
           <legend><span class="n">1</span> What do you need? <i>Pick one or more</i></legend>
           <div class="picks"><label class="pick"><input type="checkbox" value="Travel website or booking engine"><span><b>Travel website or booking engine</b><i>A site, search or enquiry flow for a tour or cruise brand</i></span></label><label class="pick"><input type="checkbox" value="Orchestration agents"><span><b>Orchestration agents</b><i>A pipeline of agents that runs your content or growth weekly</i></span></label><label class="pick"><input type="checkbox" value="App or custom software"><span><b>App or custom software</b><i>Web or mobile app, API, integration, anything coded</i></span></label><label class="pick"><input type="checkbox" value="Music or film"><span><b>Music or film</b><i>Songs, a music video or motion portraits</i></span></label><label class="pick"><input type="checkbox" value="A game"><span><b>A game</b><i>From a prototype to a full design</i></span></label><label class="pick"><input type="checkbox" value="Learning app"><span><b>Learning app</b><i>Courses and lessons along painted maps, like JahanGo</i></span></label><label class="pick"><input type="checkbox" value="Something else"><span><b>Something else</b><i>Tell us the idea</i></span></label></div>
@@ -324,11 +326,11 @@
         <label>Company or brand <span class="opt">optional</span><input type="text" name="company" autocomplete="organization"></label>
         <p class="err" id="orderErr" role="alert" hidden></p>
         <button class="btn btn-primary" type="submit">Send request <span aria-hidden="true">→</span></button>
-        <p class="note">We use these details only to answer your request.</p>
+        <p class="note">We use these details only to answer your request. <a class="inline" href="/privacy/">Privacy</a></p>
       </form>
-      <div class="form sent" id="orderSent" hidden>
+      <div class="form sent" id="orderSent" tabindex="-1" role="status" hidden>
         <h3>Request received.</h3>
-        <p>Thank you. A person will read it and reply to the email you gave us, or call you if you asked for a call.</p>
+        <p>Thank you. A person will read it and reply to the email you gave us, or call you if you asked for a call. <span id="orderRef"></span></p>
       </div>
     </div>
   </section>
@@ -337,7 +339,7 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="/" class="brand"><img src="/assets/img/albaloo-wordmark.webp" alt="ALBAloo Studio" width="194" height="42"></a>
+        <a href="/" class="brand"><img src="/assets/img/albaloo-wordmark-b.webp" alt="ALBAloo Studio" width="205" height="84" loading="lazy"></a>
         <p class="foot-line">The sweet sour cherry. Travel software, music, games and learning, built from code.</p>
         <div class="social">
           <a href="https://www.instagram.com/albaloostudio" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -366,9 +368,9 @@
         </ul>
       </nav>
     </div>
-    <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved.</p>
+    <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved. <a href="/privacy/">Privacy</a></p>
   </footer>
 
-  <script src="/script.js?v=20261221f" defer></script>
+  <script src="/script.js?v=20261223a" defer></script>
 </body>
 </html>

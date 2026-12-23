@@ -8,8 +8,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import importlib.util
 spec = importlib.util.spec_from_file_location("stage", ROOT / "scripts" / "stage-site.py"); stage = importlib.util.module_from_spec(spec); spec.loader.exec_module(stage)
 PUB = set(stage.PUBLISH)
-pages = [p for p in stage.SOURCES if p.endswith(".html")]
-BAN = [r"boutimar", r"cruise24\.ir", r"Kaveh|Roya|Bijan|Hooman|Darius|Nasrin|Oracle", r"Arabian Gulf", r"formsubmit\.co/(?!hello@albaloostudio\.com)"]
+pages = [p for p in stage.SOURCES if p.endswith(".html") and p != "404.html"]
+BAN = [r"boutimar", r"cruise24\.ir", r"Kaveh|Roya|Bijan|Hooman|Darius|Nasrin|Oracle", r"Arabian Gulf", r"formsubmit"]
 bad = []; seen = {"title": {}, "desc": {}, "canon": {}}
 for pg in pages:
     h = (ROOT / pg).read_text(encoding="utf-8")
@@ -21,6 +21,11 @@ for pg in pages:
         seen[k][v] = pg
     exp = "https://albaloostudio.com/" + ("" if pg == "index.html" else pg[:-len("index.html")])
     if c != exp: bad.append(f"{pg}: canonical {c} != {exp}")
+    lv = [int(x) for x in re.findall(r"<h([1-6])[ >]", h)]
+    for a, b in zip(lv, lv[1:]):
+        if b > a + 1: bad.append(f"{pg}: heading jumps h{a} to h{b}")
+    og = re.search(r'og:image" content="https://albaloostudio.com/(.*?)"', h).group(1)
+    if og not in PUB: bad.append(f"{pg}: share image {og} not in PUBLISH")
     n = len(re.findall(r"<h1[ >]", h))
     if n != 1: bad.append(f"{pg}: {n} h1")
     if not 25 <= len(t) <= 75: bad.append(f"{pg}: title length {len(t)}")
@@ -28,7 +33,7 @@ for pg in pages:
     for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
         try: json.loads(blk)
         except Exception as e: bad.append(f"{pg}: bad JSON-LD {e}")
-    for ref in re.findall(r'(?:href|src|poster|data-lazy)="(/[^"]*)"', h):
+    for ref in re.findall(r'(?:href|src|poster|data-lazy|data-src|action)="(/[^"]*)"', h):
         r = ref.split("?")[0].split("#")[0].lstrip("/")
         if r == "" or r.endswith("/"): r += "index.html"
         if r not in PUB: bad.append(f"{pg}: {ref} not in PUBLISH")

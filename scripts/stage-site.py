@@ -94,6 +94,50 @@ PUBLISH: list[str] = [
     "assets/img/site-ambientetravel.webp",
     "assets/img/site-cruise24-me.webp",
     "assets/img/site-exploreorient.webp",
+    # 2026-12-23: order handler, error page, music, film, share images, small versions
+    "order.php",
+    "404.html",
+    "privacy/index.html",
+    "favicon.ico",
+    "site.webmanifest",
+    "assets/film/davan-the-runner.mp4",
+    "assets/img/film-davan-poster.webp",
+    "assets/audio/aram-01-exile-of-barbat.mp3",
+    "assets/audio/aram-02-hundred-strings.mp3",
+    "assets/audio/aram-03-chang.mp3",
+    "assets/audio/aram-04-khorasan.mp3",
+    "assets/audio/aram-05-bow.mp3",
+    "assets/audio/aram-06-wedding.mp3",
+    "assets/audio/aram-07-caravan-returns.mp3",
+    "assets/audio/davan-the-desert.mp3",
+    "assets/audio/davan-war-drums.mp3",
+    "assets/icon/apple-touch-icon.png",
+    "assets/icon/favicon-96.png",
+    "assets/icon/icon-192.png",
+    "assets/icon/icon-512.png",
+    "assets/img/davan-portrait-s.webp",
+    "assets/img/face-aram-s.webp",
+    "assets/img/face-fravar-s.webp",
+    "assets/img/face-xirocco-s.webp",
+    "assets/img/icon-education-s.webp",
+    "assets/img/icon-games-s.webp",
+    "assets/img/icon-motion-s.webp",
+    "assets/img/icon-orchestration-s.webp",
+    "assets/img/icon-sound-s.webp",
+    "assets/img/icon-travel-s.webp",
+    "assets/img/kv-han-m.webp",
+    "assets/img/kv-office2026-m.webp",
+    "assets/img/roxana-portrait-s.webp",
+    "assets/og/about.jpg",
+    "assets/og/education.jpg",
+    "assets/og/games.jpg",
+    "assets/og/home.jpg",
+    "assets/og/motion.jpg",
+    "assets/og/orchestration.jpg",
+    "assets/og/products.jpg",
+    "assets/og/services.jpg",
+    "assets/og/sound.jpg",
+    "assets/og/travel.jpg",
 ]
 
 # Never publishable, whatever else happens. Belt and braces against someone
@@ -113,10 +157,10 @@ FORBIDDEN_NAMES = {
 SOURCES = ("index.html", "about/index.html", "products/index.html", "services/index.html",
            "travel/index.html", "orchestration/index.html", "sound/index.html",
            "motion/index.html", "games/index.html", "education/index.html",
-           "styles.css", "script.js")
+           "privacy/index.html", "404.html", "styles.css", "script.js")
 
 _REF = re.compile(
-    r"""src=["']([^"']+)["']|href=["']([^"']+)["']"""
+    r"""(?:data-)?src=["']([^"']+)["']|href=["']([^"']+)["']"""
     r"""|poster=["']([^"']+)["']|url\(\s*['"]?([^)'"]+)['"]?\s*\)"""
 )
 

@@ -18,6 +18,9 @@
     const open = links.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
   });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
+  });
   links.addEventListener('click', e => {
     if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
   });
@@ -60,6 +63,45 @@
   });
 
 
+  /* ---------- music: one player, the waveform is the seek bar ---------- */
+  (() => {
+    const plays = $$('.play[data-src]'); if (!plays.length) return;
+    const au = new Audio(); au.preload = 'none';
+    let cur = null;
+    const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const paint = () => {
+      plays.forEach(b => {
+        const on = b === cur, box = b.closest('.trackline'), f = on && au.duration ? au.currentTime / au.duration : 0;
+        b.classList.toggle('playing', on && !au.paused);
+        b.setAttribute('aria-label', (on && !au.paused ? 'Pause ' : 'Play ') + b.dataset.title);
+        $('.wave', box).style.setProperty('--p', (f * 100).toFixed(2) + '%');
+        const t = $('.wave-t', box); if (t) t.textContent = on && au.currentTime ? fmt(au.currentTime) : '0:50';
+      });
+    };
+    const start = b => {
+      if (b !== cur) { cur = b; au.src = b.dataset.src; }
+      au.play().catch(() => { const t = $('.wave-t', b.closest('.trackline')); if (t) t.textContent = 'Cannot play'; });
+    };
+    plays.forEach((b, i) => {
+      b.addEventListener('click', () => { b === cur && !au.paused ? au.pause() : start(b); });
+      const seek = $('.wave', b.closest('.trackline'));
+      seek.addEventListener('click', e => {
+        const r = seek.getBoundingClientRect(), f = clamp((e.clientX - r.left) / r.width);
+        const go = () => { au.currentTime = f * au.duration; };
+        if (b === cur && au.duration) { go(); if (au.paused) au.play(); }
+        else { start(b); au.addEventListener('loadedmetadata', go, { once: true }); }
+      });
+    });
+    ['play', 'pause', 'timeupdate', 'loadedmetadata'].forEach(ev => au.addEventListener(ev, paint));
+    au.addEventListener('ended', () => {           // the album plays on
+      const list = cur && cur.closest('[data-playlist]');
+      const next = list && $$('.play[data-src]', list)[$$('.play[data-src]', list).indexOf(cur) + 1];
+      next ? start(next) : paint();
+    });
+    $$('.film video[controls]').forEach(v => v.addEventListener('play', () => au.pause()));
+    au.addEventListener('play', () => $$('.film video[controls]').forEach(v => v.pause()));
+  })();
+
   /* ---------- order form ---------- */
   (() => {
     const form = $('#orderForm'); if (!form) return;
@@ -73,14 +115,29 @@
     const need = new URLSearchParams(location.search).get('need');
     if (need) boxes.forEach(b => { if (b.value === need) b.checked = true; });
     form.addEventListener('submit', e => {
+      e.preventDefault();
       const chosen = boxes.filter(b => b.checked).map(b => b.value);
       let msg = '';
       if (!chosen.length) msg = 'Please pick at least one thing you need.';
-      else if (!form.checkValidity()) { form.reportValidity(); e.preventDefault(); return; }
-      if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      else if (!form.checkValidity()) { form.reportValidity(); return; }
+      const fail = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+      if (msg) return fail(msg);
       err.hidden = true; $('#needField').value = chosen.join(', ');
+      const btn = $('button[type=submit]', form), label = btn.innerHTML;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(r => r.json())
+        .then(d => {
+          if (!d.ok) return fail(d.message);
+          const done = $('#orderSent'); form.hidden = true; done.hidden = false;
+          if (/^AB-/.test(d.message)) $('#orderRef').textContent = 'Your reference is ' + d.message + '.';
+          done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        })
+        .catch(() => fail('The request did not go through. Please try again, or write to hello@albaloostudio.com.'))
+        .finally(() => { btn.disabled = false; btn.innerHTML = label; });
     });
     if (/[?&]sent=1/.test(location.search)) { form.hidden = true; $('#orderSent').hidden = false; }
+    if (/[?&]sent=0/.test(location.search)) { err.textContent = 'The request did not go through. Please check your name, email and brief.'; err.hidden = false; }
   })();
 
   /* ---------- the agent ring: nine nodes orbit a ruby core ---------- */
@@ -141,12 +198,12 @@
   const ctx = canvas.getContext('2d');
 
   const ORBS = [
-    { label: 'Travel', src: 'assets/img/icon-travel.webp', col: '#2dd4bf' },
-    { label: 'Orchestration', src: 'assets/img/icon-orchestration.webp', col: '#d4a574' },
-    { label: 'Sound', src: 'assets/img/icon-sound.webp', col: '#c8872e' },
-    { label: 'Motion', src: 'assets/img/icon-motion.webp', col: '#2dd4bf' },
-    { label: 'Games', src: 'assets/img/icon-games.webp', col: '#e0a24a' },
-    { label: 'Education', src: 'assets/img/icon-education.webp', col: '#a855f7' }
+    { label: 'Travel', src: '/assets/img/icon-travel.webp', col: '#2dd4bf' },
+    { label: 'Orchestration', src: '/assets/img/icon-orchestration.webp', col: '#d4a574' },
+    { label: 'Sound', src: '/assets/img/icon-sound.webp', col: '#c8872e' },
+    { label: 'Motion', src: '/assets/img/icon-motion.webp', col: '#2dd4bf' },
+    { label: 'Games', src: '/assets/img/icon-games.webp', col: '#e0a24a' },
+    { label: 'Education', src: '/assets/img/icon-education.webp', col: '#a855f7' }
   ];
   const N = ORBS.length, ORBIT = 660, RO = 150, SUN = 170, STEP = 0.13;
   ORBS.forEach((o, i) => {
@@ -233,10 +290,76 @@
     ctx.stroke(); ctx.restore();
   };
 
-  /* the logo pair: two cherries on one stalk, twisted like rope as you scroll */
-  const PAIR = new Image(); PAIR.decoding = 'async'; PAIR.src = 'assets/img/cherries.webp?v=1';
+  /* the logo pair: the left cherry is painted and finished, the right one is still being built, from code to pixels to paint.
+     Scrolling finishes it. The pair then twists like rope. */
+  const PAIR = new Image(); PAIR.decoding = 'async'; PAIR.src = '/assets/img/cherries.webp?v=1';
   const PW = 900, PH = 949, PAX = 348, PAY = 560, PK = 0.76;
+  const BODY = [[358,640],[368,590],[400,562],[440,552],[478,545],[512,494],[575,478],[635,498],[674,550],[677,620],[672,690],[648,760],[600,800],[540,815],[480,800],[430,775],[385,725],[366,690]];
+  const SPLASH = [[330,0],[900,0],[900,330],[660,430],[520,470],[420,520],[385,500],[395,420],[345,360],[330,250]];
+  const CODE = '01{}<>/=;()[]+*';
+  let ART = PAIR, build = null;
+  const prepare = () => {
+    const mk = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; return c; };
+    const path = (g, P) => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
+    const base = mk(), gb = base.getContext('2d'); gb.drawImage(PAIR, 0, 0, PW, PH);
+    let px; try { px = gb.getImageData(0, 0, PW, PH).data; } catch (e) { return; }
+    const mask = (P) => { const c = mk(), g = c.getContext('2d'); path(g, P); g.fill(); if (P === BODY) { g.lineWidth = 22; g.lineJoin = 'round'; g.stroke(); } return g.getImageData(0, 0, PW, PH).data; };
+    const mB = mask(BODY), mS = mask(SPLASH), cells = [];
+    const scan = (m, C, x0, y0, x1, y1, fall) => {
+      for (let y = y0; y < y1; y += C) for (let x = x0; x < x1; x += C) {
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let j = y; j < Math.min(y + C, PH); j += 2) for (let i = x; i < Math.min(x + C, PW); i += 2) {
+          const k = (j * PW + i) * 4;
+          if (m[k + 3] < 128 || px[k + 3] < 120 || (fall && px[k] < px[k + 1] * 1.6)) continue;
+          r += px[k]; g += px[k + 1]; b += px[k + 2]; n++;
+        }
+        if (n < C * C / 4 * .2) continue;
+        const t = fall ? .42 + clamp((x - 380) / 520) * .75 : clamp(((x - 370) * .62 - (y - 800) * .55) / 330, 0, 1);
+        cells.push({ x, y, C, t: t + (rnd() - .5) * .1, c: 'rgb(' + [r / n, g / n, b / n].map(Math.round) + ')', q: rnd(), ch: rnd() * CODE.length | 0, fall });
+      }
+    };
+    const k = innerWidth > 900 ? 1 : 1.5;
+    scan(mB, Math.round(18 * k), 322, 460, 700, 840, false);
+    scan(mS, Math.round(13 * k), 330, 0, 900, 520, true);
+    // what never changes: the picture without the right fruit and its splash
+    const still = mk(), gs = still.getContext('2d'); gs.drawImage(base, 0, 0); gs.globalCompositeOperation = 'destination-out';
+    path(gs, BODY); gs.fill(); gs.lineWidth = 22; gs.lineJoin = 'round'; gs.stroke(); path(gs, SPLASH); gs.fill();
+    const paint = mk(), gp = paint.getContext('2d');  // the painted fruit and splash, revealed cell by cell
+    path(gp, BODY); gp.fill(); gp.lineWidth = 22; gp.lineJoin = 'round'; gp.stroke(); path(gp, SPLASH); gp.fill(); gp.globalCompositeOperation = 'source-in'; gp.drawImage(base, 0, 0);
+    const out = mk(), g = out.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
+    let at = -1, beat = -1;
+    build = (front, t) => {
+      const b = Math.floor(t * 7);
+      if (front >= 1.6) { ART = PAIR; return; }
+      ART = out;
+      if (Math.abs(front - at) < .004 && b === beat) return;
+      at = front; beat = b;
+      g.clearRect(0, 0, PW, PH); g.drawImage(still, 0, 0);
+      for (const o of cells) {
+        const d = front - o.t, C = o.C;
+        if (d > .2) { g.drawImage(paint, o.x, o.y, C, C, o.x, o.y, C, C); continue; }
+        if (d < -.34) continue;
+        const lift = o.fall ? 0 : Math.max(0, -d) * 46, x = o.x + lift * .8, y = o.y - lift;
+        g.fillStyle = o.c;
+        if (d > .06) g.fillRect(x + .5, y + .5, C - 1, C - 1);
+        else if (d > -.08 && o.q < .72) g.fillRect(x + 1.5, y + 1.5, C - 3, C - 3);
+        else if (o.q < .84) {
+          const flick = (o.ch + (((b + (o.q * 97 | 0)) % 9) ? 0 : b)) % CODE.length;
+          g.fillStyle = o.fall ? o.c : '#a8142e'; g.font = '700 ' + Math.round(C * 1.02) + 'px Menlo,Consolas,monospace';
+          g.fillText(CODE[flick], x + C / 2, y + C / 2);
+        }
+      }
+    };
+  };
+  PAIR.addEventListener('load', () => { size0 = 0; prepare(); });
+  let tries = 0; PAIR.addEventListener('error', () => { if (tries++ < 3) setTimeout(() => { PAIR.src = '/assets/img/cherries.webp?r=' + tries; }, 600 * tries); });
+  let size0 = 0;                                    // when the pair first appeared
   const cherry = (t, z, p) => {
+    if (build) {
+      if (!size0) size0 = t || .001;
+      const intro = reduce ? 1 : smooth(clamp((t - size0) / 2.6));
+      build(.12 + intro * (.52 + Math.sin(t * .7) * .035) + smooth(clamp((p - .01) / .09)) * 1.05, t);
+    }
     const base = p * 11 + Math.sin(t * .6) * .1;
     const k = 1.05 * Math.sin(p * 15) + Math.sin(t * .5) * .06;
     // soft neutral shadow on the paper
@@ -246,12 +369,12 @@
     ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill(); ctx.restore();
     if (!(PAIR.complete && PAIR.naturalWidth)) return;
     const flat = Math.abs(base) < .002 && Math.abs(k) < .002;
-    if (flat) { ctx.drawImage(PAIR, -PAX * PK, -PAY * PK, PW * PK, PH * PK); return; }
+    if (flat) { ctx.drawImage(ART, -PAX * PK, -PAY * PK, PW * PK, PH * PK); return; }
     const SH = 2;                                   // source rows per strip
     for (let y = 0; y < PH; y += SH) {
       const v = y / PH - .5, ang = base + k * v * 3.1416, c = Math.cos(ang);
       const w = PW * PK * c, x0 = -PAX * PK * c;    // negative width mirrors the back of the pair
-      ctx.drawImage(PAIR, 0, y, PW, SH + 1, x0, (y - PAY) * PK, w, SH * PK + 1);
+      ctx.drawImage(ART, 0, y, PW, SH + 1, x0, (y - PAY) * PK, w, SH * PK + 1);
     }
   };
 
