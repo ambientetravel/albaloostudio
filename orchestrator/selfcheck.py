@@ -5087,5 +5087,33 @@ _hr._json = _saved_hj
 ok("health: a green run that was turned away does not count as reading the leads",
    _cs["missed"] == 2 and round(_cs["hours"]) == 3)
 
+# ── SEO snapshot (23 Dec 2026) ──
+import seo_snapshot as _sn
+def _sr(q, p, i, c, pos): return {"keys": [q, p], "impressions": i, "clicks": c, "position": pos}
+_srows = [_sr("تور کشتی کروز", "/a", 30, 0, 8.0), _sr("تور کشتی کروز", "/b", 20, 1, 18.0),
+          _sr("بوتیمار", "/", 90, 40, 1.0), _sr("far", "/a", 50, 0, 60.0)]
+_sb = __import__("re").compile(_sn.BRAND["boutimar.ir"], 2)
+_nm = _sn.near_misses(_srows, _sb)
+ok("snapshot: near misses leave out brand and page-six queries, weight position by impressions, keep the main page",
+   [(x["q"], x["page"], x["pos"], x["imp"]) for x in _nm] == [("تور کشتی کروز", "/a", 12.0, 50)])
+ok("snapshot: two of our pages sharing one query are reported; an unclicked page-one page is, a clicked one is not",
+   [x["q"] for x in _sn.competing(_srows, _sb)] == ["تور کشتی کروز"]
+   and [x["page"] for x in _sn.unclicked([{"keys": ["/x"], "impressions": 200, "clicks": 1, "position": 5.2},
+                                          {"keys": ["/y"], "impressions": 200, "clicks": 12, "position": 5.2}])] == ["/x"])
+class _SnSvc:                                       # the whole path, with a fake Google
+    def sitemaps(self): return self
+    def list(self, siteUrl): return self
+    def execute(self): return {"sitemap": [{"path": "s.xml", "contents": [{"submitted": "7"}]}]}
+_sn_saved = (_sn.a1.build_gsc_client, _sn.a1._search_analytics)
+def _sn_rows(svc, prop, s, e, dims):
+    k = {"date": e, "country": "irn", "device": "MOBILE", "query": "تور کشتی کروز", "page": "/a"}
+    return [{"keys": [k[d] for d in dims], "impressions": 100, "clicks": 1, "position": 9.0}]
+_sn.a1.build_gsc_client, _sn.a1._search_analytics = (lambda: _SnSvc()), _sn_rows
+try: _one = _sn.snapshot(_st); _smd = _sn.render([_one, {"domain": "x", "error": "403"}])
+finally: _sn.a1.build_gsc_client, _sn.a1._search_analytics = _sn_saved
+ok("snapshot: one site runs end to end and renders beside a site that failed",
+   _one["weeks"][-1]["imp"] == 100 and _one["sitemaps"][0]["submitted"] == 7 and "irn 100i" in _smd and "| x | — | 403" in _smd)
+ok("snapshot: every site in the registry has a brand pattern", all(s.domain in _sn.BRAND for s in config.load_sites(include_hold=True)))
+
 print("\n" + ("ALL PASS" if not FAIL else f"{len(FAIL)} FAILURES: {FAIL}"))
 sys.exit(1 if FAIL else 0)
