@@ -20,3 +20,15 @@ ground report, 6th FAQ). The title stayed the same until 2026-11-14. So the 90-d
 pre-rewrite, and a 28-day "before" window (17 Oct-13 Nov) spans two page versions. Read row 1 three ways and report all:
 (a) 28 d before 14 Nov vs 28 d after (title + rewrite together), (b) 8-13 Nov only as a short clean "rewrite, old title"
 baseline vs after, (c) 90-day baseline vs after. Treat any result as the rewrite plus the title, not the title alone.
+
+## Title changes of 23 Dec 2026 (re-check 20 Jan 2027)
+Baseline = 90 days to 20 Dec 2026, whole site (seo snapshot run 51217738074). Compare per page in Search Console.
+
+| Site | Baseline imp / clk / pos | What changed | Commit | State |
+|---|---|---|---|---|
+| boutimar.ir | 4,575 / 100 / 19.1 | Home, tour-cruise and four MSC World ship titles | 2560ac0 | live 23 Dec |
+| cruise24.ir | 725 / 27 / 35.3 | Home title | 806f606 | live 23 Dec |
+| exploreorient.com | 240 / 1 / 27.5 | Home, 17 country pages, /venues/ | e883aa9 | live 23 Dec |
+| cruise24.me | 4,503 / 49 / 16.6 | Unique title on every sailing page, home title | 3fd07d6 | ships with the next nightly sync |
+
+Confound: the boutimar.ir baseline holds one spike week (2,543 of 4,575 impressions) on MSC World queries.
