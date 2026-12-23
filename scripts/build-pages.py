@@ -293,11 +293,11 @@ motion_body = f'''  <section class="sec" id="motion">
       </article>
       <div class="films">
         <figure class="film" data-reveal>
-          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/davan-card-motion.mp4" poster="/assets/img/davan-portrait.webp" aria-label="DAVAN, motion portrait"></video></div>
+          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/assets/film/davan-card-motion-m.mp4" poster="/assets/img/davan-portrait.webp" aria-label="DAVAN, motion portrait"></video></div>
           <figcaption><b>DAVAN</b><span>DA1 · The Runner. A motion portrait to match percussion-driven electronic music.</span></figcaption>
         </figure>
         <figure class="film" data-reveal>
-          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/roxana-motion.mp4" poster="/assets/img/roxana-portrait.webp" aria-label="ROXANA, motion portrait"></video></div>
+          <div class="film-frame"><video muted loop playsinline preload="none" data-lazy="/assets/film/roxana-motion-m.mp4" poster="/assets/img/roxana-portrait.webp" aria-label="ROXANA, motion portrait"></video></div>
           <figcaption><b>ROXANA</b><span>RX1 · The Poet. A motion portrait for Persian and Turkish poetry over dance rhythms.</span></figcaption>
         </figure>
       </div>

@@ -301,9 +301,9 @@
   const prepare = () => {
     const mk = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; return c; };
     const path = (g, P) => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
-    const base = mk(), gb = base.getContext('2d'); gb.drawImage(PAIR, 0, 0, PW, PH);
+    const base = mk(), gb = base.getContext('2d', { willReadFrequently: true }); gb.drawImage(PAIR, 0, 0, PW, PH);
     let px; try { px = gb.getImageData(0, 0, PW, PH).data; } catch (e) { return; }
-    const mask = (P) => { const c = mk(), g = c.getContext('2d'); path(g, P); g.fill(); if (P === BODY) { g.lineWidth = 22; g.lineJoin = 'round'; g.stroke(); } return g.getImageData(0, 0, PW, PH).data; };
+    const mask = (P) => { const c = mk(), g = c.getContext('2d', { willReadFrequently: true }); path(g, P); g.fill(); if (P === BODY) { g.lineWidth = 22; g.lineJoin = 'round'; g.stroke(); } return g.getImageData(0, 0, PW, PH).data; };
     const mB = mask(BODY), mS = mask(SPLASH), cells = [];
     const scan = (m, C, x0, y0, x1, y1, fall) => {
       for (let y = y0; y < y1; y += C) for (let x = x0; x < x1; x += C) {
@@ -329,10 +329,10 @@
     const out = mk(), g = out.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
     let at = -1, beat = -1;
     build = (front, t) => {
-      const b = Math.floor(t * 7);
+      const b = Math.floor(t * 4);
       if (front >= 1.6) { ART = PAIR; return; }
       ART = out;
-      if (Math.abs(front - at) < .004 && b === beat) return;
+      if (Math.abs(front - at) < .022 && b === beat) return;
       at = front; beat = b;
       g.clearRect(0, 0, PW, PH); g.drawImage(still, 0, 0);
       for (const o of cells) {
