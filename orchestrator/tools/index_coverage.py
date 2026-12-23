@@ -185,58 +185,101 @@ def inspectable(canon: list[str], raw: Iterable[str]) -> list[str]:
     return [back.get(c) or f"https://{c}" for c in canon]
 
 
-def inspect_urls(service, site: config.Site, urls: list[str]) -> dict[str, Any]:
+INSPECT_WORKERS = 6       # one call takes ~5 s; the quota is 600/minute/property
+
+
+def _inspect_one(service, site: config.Site, url: str) -> dict[str, Any]:
+    """One URL's index status. Raises whatever the client raises."""
+    resp = service.urlInspection().index().inspect(body={
+        "inspectionUrl": url,
+        "siteUrl": site.property_uri,
+    }).execute()
+    idx = (resp.get("inspectionResult") or {}).get("indexStatusResult") or {}
+    return {
+        "url": url,
+        "verdict": idx.get("verdict"),
+        "coverage_state": idx.get("coverageState"),
+        "indexing_state": idx.get("indexingState"),
+        "last_crawl": idx.get("lastCrawlTime"),
+        "robots_state": idx.get("robotsTxtState"),
+        # For a "Duplicate…" state, which page Google kept instead (16 Oct:
+        # boutimar.ir/persian-gulf-ports.html, with no way to see which).
+        "google_canonical": idx.get("googleCanonical"),
+        "user_canonical": idx.get("userCanonical"),
+    }
+
+
+def inspect_urls(service, site: config.Site, urls: list[str],
+                 service_factory=None) -> dict[str, Any]:
     """
     Real index status, for as many URLs as the caller asked for.
 
     Returns a `permitted: False` result rather than raising when the service
     account is Restricted — that is a fact about the grant, not a failure of
     the run, and every other column on this report is still valid without it.
+
+    The first URL is asked alone: a refused grant is then one call, not hundreds.
+    With `service_factory` the rest run INSPECT_WORKERS at a time, each worker
+    thread on its own client, because the Google client (httplib2) is not
+    thread-safe. One at a time, ten sites took over 40 minutes and every
+    scheduled run from 26 Oct to 21 Dec 2026 was killed. Order is kept.
     """
-    out: list[dict[str, Any]] = []
-    for url in urls:
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    def ask(svc, url: str) -> tuple[dict[str, Any] | None, str | None]:
+        """(result, refusal). (None, None) is one failed URL, logged and skipped."""
         try:
-            resp = service.urlInspection().index().inspect(body={
-                "inspectionUrl": url,
-                "siteUrl": site.property_uri,
-            }).execute()
+            return _inspect_one(svc, site, url), None
         except Exception as exc:  # googleapiclient raises HttpError, but not only
             status = getattr(getattr(exc, "resp", None), "status", None)
+            said = config.redact(str(exc))
             if status in (403, 401):
                 # Google uses ONE message for a Restricted grant and for a URL
                 # outside the property ("You do not own this site, or the
                 # inspected URL is not part of this property"), so quote it
                 # rather than assert which of the two it was.
-                said = config.redact(str(exc))[:200]
-                return {
-                    "permitted": False,
-                    "reason": (
-                        "URL Inspection needs an OWNER or FULL user; this service "
-                        "account may be Restricted on this property, or the URL "
-                        f"({url}) is outside it. Google said: {said}"),
-                    "results": out,
-                }
-            log.warning("%s — inspect failed for %s: %s", site.domain, url,
-                        config.redact(str(exc))[:160])
-            continue
-        idx = (resp.get("inspectionResult") or {}).get("indexStatusResult") or {}
-        out.append({
-            "url": url,
-            "verdict": idx.get("verdict"),
-            "coverage_state": idx.get("coverageState"),
-            "indexing_state": idx.get("indexingState"),
-            "last_crawl": idx.get("lastCrawlTime"),
-            "robots_state": idx.get("robotsTxtState"),
-            # For a "Duplicate…" state, which page Google kept instead (16 Oct:
-            # boutimar.ir/persian-gulf-ports.html, with no way to see which).
-            "google_canonical": idx.get("googleCanonical"),
-            "user_canonical": idx.get("userCanonical"),
-        })
-    return {"permitted": True, "reason": None, "results": out}
+                return None, (
+                    "URL Inspection needs an OWNER or FULL user; this service "
+                    "account may be Restricted on this property, or the URL "
+                    f"({url}) is outside it. Google said: {said[:200]}")
+            log.warning("%s — inspect failed for %s: %s", site.domain, url, said[:160])
+            return None, None
+
+    if not urls:
+        return {"permitted": True, "reason": None, "results": []}
+    answers = [ask(service, urls[0])]
+    rest = urls[1:]
+    if answers[0][1] is None and rest:
+        if service_factory is None:
+            for url in rest:
+                answers.append(ask(service, url))
+                if answers[-1][1]:
+                    break
+        else:
+            local = threading.local()
+            refused = threading.Event()
+
+            def work(url: str):
+                if refused.is_set():
+                    return None, None
+                if not hasattr(local, "service"):
+                    local.service = service_factory()
+                got = ask(local.service, url)
+                if got[1]:
+                    refused.set()
+                return got
+
+            with ThreadPoolExecutor(max_workers=INSPECT_WORKERS) as pool:
+                answers += list(pool.map(work, rest))
+    results = [r for r, _ in answers if r]
+    reason = next((why for _, why in answers if why), None)
+    return {"permitted": reason is None, "reason": reason, "results": results}
 
 
 def assess(service, site: config.Site, session: requests.Session,
-           *, inspect: int = 0, inspect_all: bool = False) -> dict[str, Any]:
+           *, inspect: int = 0, inspect_all: bool = False,
+           service_factory=None) -> dict[str, Any]:
     declared_raw, sitemap_error = fetch_declared(site, session)
     declared = {a1._canon_url(u) for u in declared_raw}
     try:
@@ -289,7 +332,7 @@ def assess(service, site: config.Site, session: requests.Session,
         # string variants (journey.html?id=…) are where "Google chose a different
         # canonical" lives, and they are in no sitemap.
         urls += [f"https://{u}" for u in undeclared][:max(0, QUOTA_PER_RUN - len(urls))]
-        res = inspect_urls(service, site, urls)
+        res = inspect_urls(service, site, urls, service_factory)
         for item in res.get("results", []):
             item.update(metrics.get(a1._canon_url(item["url"]), {"impressions": 0, "clicks": 0}))
         row["inspection"] = res
@@ -308,7 +351,8 @@ def assess(service, site: config.Site, session: requests.Session,
         # noindex decisions land (22 Oct), and they are in no sitemap.
         row["inspection"] = inspect_urls(service, site,
                                          inspectable(order[:inspect], declared_raw)
-                                         + [f"https://{u}" for u in undeclared[:inspect]])
+                                         + [f"https://{u}" for u in undeclared[:inspect]],
+                                         service_factory)
     return row
 
 
@@ -398,6 +442,18 @@ def render_markdown(rows: list[dict[str, Any]]) -> str:
     return "\n".join(L)
 
 
+def render(rows: list[dict[str, Any]], fmt: str) -> str:
+    return (render_markdown(rows) if fmt == "md"
+            else json.dumps(rows, ensure_ascii=False, indent=2))
+
+
+def write_reports(rows: list[dict[str, Any]], args) -> None:
+    for path, fmt in ((args.out, args.format), (args.json_out, "json")):
+        if path:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(render(rows, fmt), encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--domain", action="append")
@@ -429,7 +485,8 @@ def main(argv: list[str] | None = None) -> int:
     for site in sites:
         try:
             rows.append(assess(service, site, session, inspect=args.inspect,
-                               inspect_all=args.inspect_all))
+                               inspect_all=args.inspect_all,
+                               service_factory=a1.build_gsc_client))
         except PermissionError as exc:
             log.error("%s — skipped: %s", site.domain, config.redact(str(exc))[:160])
         else:
@@ -442,21 +499,16 @@ def main(argv: list[str] | None = None) -> int:
                     log.info("%s — declared %d, surfaced %d, never surfaced %d",
                              r["domain"], r["declared"], r["surfaced"],
                              r["declared_never_surfaced"])
+            write_reports(rows, args)     # after every site: a killed run keeps what it had
     if not rows:
         log.error("no readable properties")
         return 1
 
-    text = (render_markdown(rows) if args.format == "md"
-            else json.dumps(rows, ensure_ascii=False, indent=2))
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text, encoding="utf-8")
-        log.info("wrote %s (%d bytes)", args.out, len(text))
+        log.info("wrote %s (%d bytes)", args.out, args.out.stat().st_size)
     else:
-        print(text)
+        print(render(rows, args.format))
     if args.json_out:
-        args.json_out.parent.mkdir(parents=True, exist_ok=True)
-        args.json_out.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
         log.info("wrote %s", args.json_out)
     return 0
 

@@ -225,6 +225,26 @@ def _lead_secret() -> str:
     return "".join(secret.split())
 
 
+EXIT_CHALLENGED = 75          # the host's bot check answered instead of the site
+
+
+class ChallengePage(RuntimeError):
+    """The host answered with its "are you a browser?" page, not the endpoint.
+
+    Dec 2026: cruise24.me's host does this to some GitHub runners (20 of 100 runs,
+    HTTP 200, ~7 KB of HTML). It is a verdict on this runner's address, so waiting
+    and asking again from the same runner got the same page every time, and this
+    code does not try to pass the check. The leads stay on the site (the cursor
+    only moves on an ack) and the next run collects them.
+    """
+
+
+def _is_challenge(resp: Any) -> bool:
+    ctype = str(resp.headers.get("Content-Type") or "").lower()
+    head = str(resp.text or "")[:2000].lower()
+    return "text/html" in ctype and "<script" in head and "<html" in head
+
+
 def _fetch_leads(url: str) -> list[dict[str, Any]]:
     """
     Pull leads from an endpoint — the portal at res.boutimar.ir, a Make
@@ -282,6 +302,10 @@ def _fetch_leads(url: str) -> list[dict[str, Any]]:
                 try:
                     data = resp.json()
                 except ValueError:
+                    if _is_challenge(resp):
+                        raise ChallengePage(
+                            f"{url} answered with the host's browser-check page "
+                            f"({len(resp.content)} bytes of HTML), not leads") from None
                     log.warning("lead source %s sent HTTP %d with a non-JSON body (%s, %d bytes): %r",
                                 url, resp.status_code, resp.headers.get("Content-Type", "?"),
                                 len(resp.content), config.redact(resp.text[:120]))
@@ -392,6 +416,10 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         leads = _read_leads(leads_path) if args.leads else _fetch_leads(args.leads_url)
+    except ChallengePage as exc:
+        log.warning("%s. Nothing was read and nothing is lost: the leads stay on the "
+                    "site until a run acknowledges them.", exc)
+        return EXIT_CHALLENGED
     except Exception as exc:
         log.error("could not load leads: %s", config.redact(str(exc))[:300])
         return 2

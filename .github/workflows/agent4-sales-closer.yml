@@ -143,6 +143,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Qualify
+        id: qualify
         if: steps.leads.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -174,10 +175,21 @@ jobs:
           for U in $LEADS_URLS; do
             HOST=$(python3 -c "import sys,urllib.parse; print(urllib.parse.urlparse(sys.argv[1]).hostname)" "$U")
             echo "::group::$HOST"
-            python3 agent4_sales_closer_batch.py --leads-url "$U" --out "closed/$HOST" $COMMON || FAILED=1
+            python3 agent4_sales_closer_batch.py --leads-url "$U" --out "closed/$HOST" $COMMON && RC=0 || RC=$?
             echo "::endgroup::"
+            if [ "$RC" = "75" ]; then
+              echo "::warning title=Leads not read this run::$HOST answered with its host's browser check. The leads stay there for the next run."
+              echo "challenged=true" >> "$GITHUB_OUTPUT"
+            elif [ "$RC" != "0" ]; then FAILED=1; fi
           done
           exit $FAILED
+
+      # Read by tools/health_report.py: this step RUNS only when a source's host
+      # turned the run away. One such run is noise; none getting through for hours
+      # is a broken lead desk, and the health report says so in red.
+      - name: Lead source turned this run away
+        if: steps.qualify.outputs.challenged == 'true'
+        run: echo "No leads were read from at least one source in this run."
 
       - name: Push leads to the Albaloo Ops app (Leads tab)
         id: opspush

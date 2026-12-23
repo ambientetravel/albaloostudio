@@ -3207,7 +3207,8 @@ ok("a permitted inspection renders its verdicts instead",
 ok("inspection is off by default", ic.DEFAULT_INSPECT_SAMPLE > 0 and
    "default=0" in _ICSRC)
 ok("the 403 path returns rather than raising",
-   '"permitted": False' in _ICSRC and "status in (403, 401)" in _ICSRC)
+   # behaviour is tested at the end of this file ("a refused grant costs one call")
+   "status in (403, 401)" in _ICSRC and "return None, (" in _ICSRC)
 
 # Coverage counts pages by ONE spelling. www/non-www and trailing slashes are
 # the same page and comparing raw strings would report every page twice.
@@ -4983,6 +4984,108 @@ ok("robots: a scraper-only Disallow / is not a site block; a real one still is",
    and _a5._search_engines_blocked("User-agent: *\nDisallow: /\n")
    and _a5._search_engines_blocked("User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nDisallow: /\n"),
    "boutimar.com's 16 Nov robots.txt tripped a false CRITICAL and failed Agent 5+6 on 23 Nov")
+
+# ── 23 Dec 2026: two broken jobs hid under "0 broke" ──
+# Index coverage inspected one URL at a time (~5 s each) and was killed at 40 minutes for six weeks.
+import threading as _th
+class _SlowIns:
+    live = peak = 0
+    lock = _th.Lock()
+    def __init__(self, deny=()): self.deny, self.asked, self.owner = deny, [], None
+    def urlInspection(self): return self
+    def index(self): return self
+    def inspect(self, body): self.url = body["inspectionUrl"]; self.asked.append(self.url); return self
+    def execute(self):
+        me = _th.get_ident(); assert self.owner in (None, me), "client shared between threads"; self.owner = me
+        with _SlowIns.lock:
+            _SlowIns.live += 1; _SlowIns.peak = max(_SlowIns.peak, _SlowIns.live)
+        _th.Event().wait(0.02)      # time.sleep is stubbed out earlier in this file
+        with _SlowIns.lock: _SlowIns.live -= 1
+        if self.url in self.deny:
+            e = Exception("not part of this property"); e.resp = types.SimpleNamespace(status=403); raise e
+        return {"inspectionResult": {"indexStatusResult": {"verdict": "PASS"}}}
+import types
+_urls = [f"https://cruise24.me/{i}.html" for i in range(30)]
+_made = []
+def _mk(deny=()):
+    def f(): _made.append(_SlowIns(deny)); return _made[-1]
+    return f
+_par = ic.inspect_urls(_SlowIns(), _st, _urls, _mk())
+ok("inspection runs in parallel, one Google client per thread, and keeps the order asked",
+   [r["url"] for r in _par["results"]] == _urls and _par["permitted"] and 1 < _SlowIns.peak <= ic.INSPECT_WORKERS,
+   f"peak={_SlowIns.peak} n={len(_par['results'])} permitted={_par['permitted']} clients={len(_made)}")
+_made.clear(); _first = _SlowIns(deny=_urls[:1])
+_den = ic.inspect_urls(_first, _st, _urls, _mk(_urls))
+ok("a refused grant costs one call, not one per URL",
+   not _den["permitted"] and _den["results"] == [] and len(_first.asked) == 1 and not _made)
+import tempfile as _tf
+_ca = (ic.config.load_sites, ic.a1.build_gsc_client, ic.assess)
+_cd = pathlib.Path(_tf.mkdtemp()); _cn = []
+def _dying(service, site, session, **k):
+    _cn.append(site)
+    if len(_cn) == 2: raise KeyboardInterrupt       # what a killed run looks like
+    return _icrow(domain=site.domain)
+ic.config.load_sites, ic.a1.build_gsc_client, ic.assess = (lambda **k: [_st, _st]), (lambda: None), _dying
+try:
+    ic.main(["--out", str(_cd / "c.md"), "--json-out", str(_cd / "c.json")])
+except KeyboardInterrupt:
+    pass
+finally:
+    ic.config.load_sites, ic.a1.build_gsc_client, ic.assess = _ca
+ok("a coverage run killed half-way keeps the sites it had finished, in both files",
+   len(json.loads((_cd / "c.json").read_text())) == 1 and "cruise24.me" in (_cd / "c.md").read_text())
+
+# Agent 4: the host's browser-check page is not an outage of the site, and not worth waiting out.
+class _Html(_R):
+    def __init__(self, body):
+        super().__init__(200); self.text, self.content, self.headers = body, body.encode(), {"Content-Type": "text/html; charset=utf-8"}
+    def json(self): raise ValueError("not json")
+_chal = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<script nonce=\"x\">(function(){})()</script></head></html>"
+_slept.clear(); _seq[:] = [_Html(_chal)] * 3
+_rq.get, _a4b._sleep = _fake_get, (lambda s: _slept.append(s))
+_rc = _a4b.main(["--leads-url", "https://x/api/leads.php", "--no-llm", "--out", str(_cd / "closed")])
+_left = len(_seq)
+_seq[:] = [_Html("<html>Database error</html>"), _R(200, {"leads": [{"id": 2}]})]
+_blip = _a4b._fetch_leads("https://x/api/leads.php")
+_rq.get, _a4b._sleep = _saved_a4
+ok("Closer: a browser-check page ends the run at once with its own code and no ack; other non-JSON is still retried",
+   _rc == _a4b.EXIT_CHALLENGED == 75 and _left == 2 and not (_cd / "closed" / "manifest.json").exists()
+   and _blip == [{"id": 2}])
+ok("Closer workflow and health report agree on the marker step and the exit code",
+   f"- name: {_hr.TURNED_AWAY_STEP}\n" in _wf4 and 'if [ "$RC" = "75" ]' in _wf4 and "id: qualify" in _wf4)
+
+# Health: any job that stops finishing is "broke", and unread leads are loud only when it lasts.
+from datetime import datetime as _dtt, timedelta as _tdd, timezone as _tzz
+def _ago(h): return (_dtt.now(_tzz.utc) - _tdd(hours=h)).isoformat()
+def _hrun(h, concl="success"): return {"created_at": _ago(h), "conclusion": concl, "html_url": "u", "run_number": 1, "id": int(h * 10)}
+def _hbuild(over, closer):
+    saved = (_hr.latest_runs, _hr.latest_artifact, _hr.open_prs, _hr.closer_state)
+    runs = {k: _hrun(1) for k in _hr.AGENTS}; runs.update(over)
+    _hr.latest_runs, _hr.latest_artifact = (lambda tok: runs), (lambda *a, **k: None)
+    _hr.open_prs, _hr.closer_state = (lambda tok: ([], [])), (lambda tok: closer)
+    try: return _hr.build("t", "")
+    finally: _hr.latest_runs, _hr.latest_artifact, _hr.open_prs, _hr.closer_state = saved
+_IDX = "Index coverage — what Google actually shows"
+_good = {"hours": 1.0, "missed": 0, "seen": 1}
+ok("health: all on schedule is clean; an index report last finished 43 days ago is broke; a 20-day-old monthly Oracle is not",
+   not _hbuild({}, _good)["critical"]
+   and any("Index coverage" in c for c in _hbuild({_IDX: _hrun(43 * 24)}, _good)["critical"])
+   and not _hbuild({"Agent 9 — AI Visibility": _hrun(20 * 24)}, _good)["critical"])
+_w = _hbuild({}, {"hours": 3.0, "missed": 2, "seen": 3})
+ok("health: two missed lead reads are a note; none for 13 h, or none on record, is broke",
+   not _w["critical"] and any("could not read the leads" in x for x in _w["warn"])
+   and any("Leads have not been read" in c for c in _hbuild({}, {"hours": 13.0, "missed": 9, "seen": 10})["critical"])
+   and any("Leads have not been read" in c for c in _hbuild({}, {"hours": None, "missed": 15, "seen": 15})["critical"]))
+def _cs_fake(url, tok):
+    if "/jobs" in url:
+        away = "/runs/10/" in url
+        return {"jobs": [{"steps": [{"name": _hr.TURNED_AWAY_STEP, "conclusion": "success" if away else "skipped"}]}]}
+    return {"workflow_runs": [_hrun(1), _hrun(2, "failure"), _hrun(3)]}   # green but turned away; red; a real read
+_hr._json = _cs_fake
+_cs = _hr.closer_state("t")
+_hr._json = _saved_hj
+ok("health: a green run that was turned away does not count as reading the leads",
+   _cs["missed"] == 2 and round(_cs["hours"]) == 3)
 
 print("\n" + ("ALL PASS" if not FAIL else f"{len(FAIL)} FAILURES: {FAIL}"))
 sys.exit(1 if FAIL else 0)

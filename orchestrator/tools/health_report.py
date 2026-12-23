@@ -49,10 +49,18 @@ AGENTS = {
     "Merge watch — which drafts went live": "Merge-watch",
     "PR gate — compliance review across the bridge": "PR gate",
     "Portfolio dashboard": "Dashboard",
+    "Index coverage — what Google actually shows": "Index coverage",
 }
 # The ones whose failure means the week produced nothing.
 CORE = {"Agent 1 — SEO Scout", "Agent 2 — Writer", "Agent 3 — Broadcaster"}
 STALE_DAYS = 9          # a weekly agent older than this has missed a cycle
+# Days without a finished run before a job counts as broken; STALE_DAYS otherwise.
+STALE_BY_LABEL = {"Oracle": 35, "Closer": 1, "Merge-watch": 2, "PR gate": 2}
+CLOSER = "Agent 4 — Sales Closer"
+PR_GATE = "PR gate — compliance review across the bridge"   # judged in section 6
+TURNED_AWAY_STEP = "Lead source turned this run away"   # agent4-sales-closer.yml
+LEADS_SILENT_HOURS = 12  # leads unread for longer than this is a broken lead desk
+REVIEW_APP = "https://albaloo-ops-core.base44.app"
 PR_NUDGE_DAYS = 3       # an article PR older than this is waiting on him
 
 
@@ -119,6 +127,28 @@ def latest_runs(token: str, per_workflow: int = 10) -> dict[str, dict]:
     return out
 
 
+def closer_state(token: str, limit: int = 15) -> dict:
+    """How recently Agent 4 really READ the lead source, and how many of the newest
+    runs did not. A run the site's host turned away ends green, so the conclusion
+    alone cannot answer this; the workflow marks it with TURNED_AWAY_STEP."""
+    d = _json(f"{API}/repos/{REPO}/actions/workflows/agent4-sales-closer.yml/runs"
+              f"?status=completed&per_page={limit}", token)
+    missed = seen = 0
+    for r in d.get("workflow_runs", []):
+        if r.get("conclusion") in ("skipped", "cancelled"):
+            continue
+        seen += 1
+        ok = r.get("conclusion") == "success"
+        if ok:
+            jobs = _json(f"{API}/repos/{REPO}/actions/runs/{r['id']}/jobs", token).get("jobs", [])
+            ok = not any(s.get("name") == TURNED_AWAY_STEP and s.get("conclusion") == "success"
+                         for j in jobs for s in j.get("steps") or [])
+        if ok:
+            return {"hours": _age_days(r["created_at"]) * 24, "missed": missed, "seen": seen}
+        missed += 1
+    return {"hours": None, "missed": missed, "seen": seen}
+
+
 def _counts(r: dict) -> bool:
     """Is this run a real cycle result? Not a test dry run (titled "(dry run)"),
     not the writer/broadcaster correctly skipping one, not the Sunday fallback
@@ -183,6 +213,9 @@ def build(token: str, bridge_token: str) -> dict:
                 # A core agent with no counting run is the loudest thing on the page.
                 critical.append(f"**{label} has no successful run on record** — the weekly cycle "
                                 f"is not proven to have happened. Check the workflow's run list.")
+            else:
+                critical.append(f"**{label}** has not finished any of its newest runs — they were "
+                                f"all cancelled or skipped, or it never started")
             continue
         age = _age_days(r["created_at"])
         row = {"agent": label, "result": r["conclusion"] or r["status"],
@@ -197,6 +230,31 @@ def build(token: str, bridge_token: str) -> dict:
                                 f"— its upstream failed, so nothing downstream ran")
             elif age > STALE_DAYS:
                 warn.append(f"{label} has not run for {age:.0f} days (weekly cadence expected)")
+        else:
+            # Until 23 Dec 2026 only the three CORE agents could be "broke": the index
+            # report was killed at its time limit for six weeks under "0 broke".
+            limit = STALE_BY_LABEL.get(label, STALE_DAYS)
+            if age > limit:
+                critical.append(f"**{label}** has not finished a run for {age:.0f} days "
+                                f"(limit {limit}) — newer runs were cancelled or never started")
+            elif r["conclusion"] == "failure" and wf not in (CLOSER, PR_GATE):
+                warn.append(f"{label}: last run failed — {r['html_url']}")
+
+    # ── 1b. is anyone reading the leads? ──────────────────────────────
+    if CLOSER in runs:
+        try:
+            c = closer_state(token)
+        except RuntimeError as exc:
+            warn.append(f"Could not check when leads were last read ({str(exc)[:80]})")
+        else:
+            if c["seen"] and (c["hours"] is None or c["hours"] > LEADS_SILENT_HOURS):
+                when = "in any recent run" if c["hours"] is None else f"for {c['hours']:.0f} hours"
+                critical.append(f"**Leads have not been read {when}** — {c['missed']} run(s) in a row "
+                                f"failed or were turned away by the site's host. The leads are still "
+                                f"stored on the site.")
+            elif c["missed"]:
+                warn.append(f"Closer: the newest {c['missed']} run(s) could not read the leads; the last "
+                            f"good read was {c['hours']:.0f} h ago. Unread leads wait on the site.")
 
     # ── 2. scout: briefs, dead letters, degraded ──────────────────────
     scout = None
@@ -301,10 +359,15 @@ def build(token: str, bridge_token: str) -> dict:
     stale = [p for p in prs if p["age"] >= PR_NUDGE_DAYS]
     numbers.update(open_prs=len(prs))
     if stale:
-        needs_you.append(f"**{len(stale)} article PR(s) waiting on your merge** "
-                         f"(oldest {max(p['age'] for p in stale):.0f} days): " +
-                         "; ".join(f"[{p['repo'].split('/')[1]}#{p['number']}]({p['url']}) "
-                                   f"{p['title'][:48]}" for p in sorted(stale, key=lambda p: -p["age"])))
+        by_repo: dict[str, int] = {}
+        for p in stale:
+            name = p["repo"].split("/")[1]
+            by_repo[name] = by_repo.get(name, 0) + 1
+        # One tap, not 58 GitHub links: the review app shows each draft in full.
+        needs_you.append(f"**{len(stale)} article PR(s) waiting on your review** "
+                         f"(oldest {max(p['age'] for p in stale):.0f} days) — "
+                         + ", ".join(f"{k} {v}" for k, v in sorted(by_repo.items(), key=lambda x: -x[1]))
+                         + f". [Read and decide in the review app]({REVIEW_APP})")
     if unreadable:
         warn.append("Open PRs unreadable on: " + ", ".join(unreadable) +
                     " — BRIDGE_GH_TOKEN lacks these repos")
@@ -353,7 +416,7 @@ def render(rep: dict) -> str:
     if rep["critical"]:
         L += ["## 🔴 Broke", ""] + [f"- {x}" for x in rep["critical"]] + [""]
     else:
-        L += ["## 🔴 Broke", "", "- Nothing. Every core agent's last run succeeded.", ""]
+        L += ["## 🔴 Broke", "", "- Nothing. Every agent finished on schedule and leads are being read.", ""]
     if rep["needs_you"]:
         L += ["## 🟡 Needs you — only you can do these", ""] + [f"- {x}" for x in rep["needs_you"]] + [""]
     if rep["warn"]:
