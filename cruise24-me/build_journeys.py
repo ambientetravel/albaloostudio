@@ -257,6 +257,35 @@ def title_for(route: list[str]) -> str:
     return f"Round trip from {a}" if a == b else f"{a} to {b}"
 
 
+def seo_title(s, taken: set[str] | None = None) -> str:
+    """The <title> of a sailing page: route, "river cruise"/"cruise", nights, ship, and the months it sails.
+
+    Until 23 Dec 2026 it was route + nights + line, which 1,081 of 1,926 pages shared with another
+    page ("Budapest to Amsterdam, 14 nights · Scenic" eighteen times), so Google had no way to tell
+    them apart, and it never said "cruise". Two pages that would still collide are told apart by
+    first departure date, then by a port they call at, then by id.
+    """
+    what = "river cruise" if s.get("kind") == "RIVER" else "cruise"
+    t = s["title"]
+    rt = re.match(r"Round trip from (.+)", t)
+    lead = f"{rt.group(1)} round-trip {what}" if rt else (t if re.search(r"(?i)\bcruise\b", t) else f"{t} {what}")
+    ship = s["ships"][0] if len(s["ships"]) == 1 else s["line"]
+    base = f"{lead}, {s['nights']} nights · {ship}"
+    dates = dates_of(s)
+    fmt = lambda d, f: date.fromisoformat(d).strftime(f)
+    tries = [base]
+    if dates:
+        a, b = fmt(dates[0], "%b %Y"), fmt(dates[-1], "%b %Y")
+        tries = [f"{base}, {a}" if a == b else f"{base}, {a} to {b}",
+                 f"{base}, {date.fromisoformat(dates[0]).day} {a}"]
+    tries += [f"{tries[-1]} via {p}" for p in s["route"][1:-1]] + [f"{tries[-1]} ({s['id']})"]
+    if taken is None:
+        return tries[0]
+    pick = next((x for x in tries if x not in taken), tries[-1])
+    taken.add(pick)
+    return pick
+
+
 def euro(n) -> str:
     return "€{:,}".format(int(n))
 
@@ -587,7 +616,7 @@ def detail(s, head, nav, foot) -> str:
 </div></section>
 '''
     return page(head, nav, foot, slug=f"journeys/{s['id']}.html", base="../",
-                title=f"{s['title']}, {s['nights']} nights · {s['line']} · Cruise24",
+                title=s.get("_seo") or seo_title(s),
                 desc=f"{s['line']} {ship}: {s['nights']} nights, {pretty_port(s['route'][0])} to {pretty_port(s['route'][-1])}." + (f" From {euro(s['priceFrom'])} per person." if s["priceFrom"] else ""),
                 body=body)
 
@@ -717,8 +746,9 @@ def main() -> int:
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                           + "".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>\n" for u, m in entries)
                           + "</urlset>\n")
+    taken: set[str] = set()
     for s in sailings:
-        out[s["url"]] = detail(s, head, nav, foot)
+        out[s["url"]] = detail({**s, "_seo": seo_title(s, taken)}, head, nav, foot)
     for k, text in out.items():
         if re.search(r"arabian\s+gulf", text, re.I):
             raise SystemExit("«Arabian Gulf» in generated output — refused")
