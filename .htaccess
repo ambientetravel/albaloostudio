@@ -32,7 +32,14 @@ RewriteCond %{HTTP_HOST} ^www\.albaloostudio\.com$ [NC]
 RewriteRule ^(.*)$ https://albaloostudio.com/$1 [R=301,L]
 
 # ---- A real error page ----
+# GoDaddy's server ignores ErrorDocument and answers "404 Not Found" in 13 bytes
+# (measured 24 Dec 2026, exploreorient.com on the same host does the same).
+# So a missing address goes to 404.php, which sends 404.html with status 404.
 ErrorDocument 404 /404.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ /404.php [L]
 
 # ---- Long-lived caching for the media, which is most of this site's weight ----
 # The hero videos and portraits are several MB each and their filenames change

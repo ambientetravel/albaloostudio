@@ -97,6 +97,7 @@ PUBLISH: list[str] = [
     # 2026-12-23: order handler, error page, music, film, share images, small versions
     "order.php",
     "404.html",
+    "404.php",
     "privacy/index.html",
     "favicon.ico",
     "site.webmanifest",
