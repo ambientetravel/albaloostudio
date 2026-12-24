@@ -6,6 +6,7 @@ Rule (Alireza, 10 Dec 2026): no mscbook / CruiseMaster check per enquiry.
   When mscbook and CruiseMaster were both checked: offer = the HIGHER of the two + EUR 84
   (pass it as --pp-override); the buying price is settled at booking.
 Site price = CruiseHost "from" price: per person, cheapest available cabin, two sharing.
+An MSC fare not confirmed for 14 days is replaced by the live price its page shows (24 Dec 2026).
 Offer is valid until the end of today's office hours. Booking needs passport copies
 of all travellers and the visas the route requires.
 
@@ -15,9 +16,11 @@ Usage:
 Options: --feed FILE (default: download boutimar.ir/api/cruises.php), --today YYYY-MM-DD,
          --pp-override EUR (use a price checked elsewhere, e.g. a solo cabin).
 """
-import argparse, datetime as dt, json, math, os, subprocess, sys, tempfile
+import argparse, datetime as dt, json, math, os, subprocess, sys, tempfile, urllib.parse
 
 FEED_URL = 'https://boutimar.ir/api/cruises.php'
+LIVE_URL = 'https://boutimar.ir/api/cabins.php'
+STALE_DAYS = 14   # past this an MSC page shows the live price instead of the stored one (Alireza, 24 Dec 2026)
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT_COUNTRIES = os.path.join(HERE, '..', '..', '..', 'boutimar-ir', 'data', 'port-countries.json')
 PORT_COUNTRIES_ALT = '/Users/alimozzy/claude websitebuilder/boutimar-ir/data/port-countries.json'
@@ -128,6 +131,27 @@ def site_ports(c, feed, n):
     return raw, list(range(1, n + 2)) if len(raw) == n + 1 else [None] * len(raw)
 
 
+def fare_age(c, today):
+    try:
+        return (today - dt.date.fromisoformat(str(c.get('syncedAt'))[:10])).days
+    except ValueError:
+        return None
+
+
+def live_price(c, date):
+    """Cheapest live cabin as the sailing's own page shows it (markup and EUR 84 already inside), or (None, why)."""
+    q = urllib.parse.urlencode({'mid': c['id'], 'org': c.get('org') or c['id'], 'line': 'MSC'})
+    try:
+        out = subprocess.run(['curl', '-sf', '--max-time', '45', f'{LIVE_URL}?{q}'], capture_output=True, check=True).stdout
+        got = json.loads(out)
+        if got.get('date') != date:
+            return None, f"answer is for {got.get('date') or 'no date'}"
+        prices = [float(k['price']) for k in got.get('cabins') or [] if float(k.get('price') or 0) > 0]
+        return (min(prices), '') if prices else (None, 'no cabins in the answer')
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError) as e:
+        return None, str(e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--id'); ap.add_argument('--ship'); ap.add_argument('--date', required=True)
@@ -151,6 +175,11 @@ def main():
     site = c['priceByDate'][a.date]
     uplift = 1.0 if c.get('siteMarkup') else 1.10   # if the site already carries the +10%, don't add it twice
     add = 0 if c.get('siteMargin') else margin(n)   # site already carries our EUR 84 -> add nothing
+    age = fare_age(c, today); stale = age is None or age > STALE_DAYS
+    stored = site; live = None; why = 'only MSC pages use live prices'
+    if stale and c.get('line') == 'MSC' and not a.pp_override:
+        live, why = live_price(c, a.date)
+        if live: site, uplift, add = live, 1.0, 0
     pp = a.pp_override if a.pp_override else math.ceil(site * uplift) + add
     pp = int(math.ceil(pp)); total = pp * a.adults
     en_ports = [p.strip() for p in c['summary'].split(' - ')]
@@ -223,14 +252,11 @@ def main():
           '📄 برای قطعی کردن رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
           'قیمت‌ها تا زمان رزرو بسته به ظرفیت است.']
     print('\n'.join(L)); print('\n---\n'); print('\n'.join(F))
-    try:
-        import datetime as _dt
-        _age = (_dt.date.fromisoformat(a.today or _dt.date.today().isoformat()) - _dt.date.fromisoformat(str(c.get('syncedAt'))[:10])).days
-    except Exception:
-        _age = None
-    if _age is None or _age > 14:
-        print(f"\n[internal] WARNING fare age {_age if _age is not None else 'unknown'} days (synced {c.get('syncedAt')}): check mscbook before sending", file=sys.stderr)
-    print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{add}"
+    if stale and live:
+        print(f"\n[internal] LIVE price €{live:g} used, as on the page; the stored fare €{stored} is from {c.get('syncedAt') or 'an unknown date'}", file=sys.stderr)
+    elif stale and not a.pp_override:   # an override was checked by hand already
+        print(f"\n[internal] WARNING fare age {age if age is not None else 'unknown'} days (synced {c.get('syncedAt')}), no live price ({why}): check mscbook before sending", file=sys.stderr)
+    print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site:g} pp · ×{uplift:.2f} + €{add}"
           f"{' · OVERRIDE' if a.pp_override else ''} = €{pp} pp · {'dated' if dated else 'SOME PORTS WITHOUT A DAY'}"
           f"{' · ENDS IN ANOTHER PORT: ' + en_ports[-1] if en_ports[0] != en_ports[-1] else ''}"
           f"{' · unknown ports: ' + ', '.join(unknown) if unknown else ''}", file=sys.stderr)
