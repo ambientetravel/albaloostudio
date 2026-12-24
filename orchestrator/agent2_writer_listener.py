@@ -374,6 +374,12 @@ def _system_instruction(brief: ContentBrief) -> str:
             "a guide earns its keep. You may NEVER state or imply the house lacks a product; "
             "if none fits, simply don't mention products. Never invent an offering not listed.",
             "",
+            "LENGTHS, SEASONS, PORTS: state how many nights a sailing lasts, which months or "
+            "years it runs, where it boards and where it calls ONLY as site_offerings or "
+            "available_data gives them. General knowledge of a region is not a schedule: a "
+            "short break or a winter season that other lines sell may not exist here. If the "
+            "data does not give it, leave it out and say current sailings are on the linked page.",
+            "",
             "ENTRY & VISAS: if site_access is present and the topic touches visas or entry, "
             "ground every entry claim in its records — never hedge generically when the fact is "
             "right there. Quote a `regime` whole (its nationality qualifier is part of the fact) "
@@ -410,7 +416,8 @@ def _system_instruction(brief: ContentBrief) -> str:
             "HEDGE ONCE, IN VOICE: when you must flag uncertainty (a shifting "
             "visa rule, a rate you weren't given), say it a single time in the "
             "brand's own voice, then move on. Never describe your own sourcing "
-            "or process — no 'we have no sourced consensus figure', no 'what we "
+            "or process, nor mention a feed, a catalogue or 'our data' (in Farsi: no «فید», "
+            "no «در دادهٔ موجود») — no 'we have no sourced consensus figure', no 'what we "
             "have in front of us', no 'we'd rather send you to an official "
             "board'. The reader wants the guidance, not a window into how it was "
             "assembled. 'Confirm current visa rules with the consulate before you "
@@ -486,6 +493,11 @@ _PROCESS_TALK = re.compile(
     r"|we(?:'re| are) not going to (?:publish|hand|quote|invent)|haven't (?:sourced|been given)"
     r"|we won't (?:pad|pretend)|named public source|figure we haven't|in (?:this|the) brief\b"
     r"|رقم اجماعی|واقعیت اختصاصی|در اختیار ما (?:قرار )?(?:نگرفته|نیست)"
+    # 24 Dec, five boutimar.ir drafts: «در فید زندهٔ بوتیمار … وجود ندارد», «در دادهٔ موجود».
+    # «فید» is anchored on both sides because it sits inside «سفید» (white).
+    r"|(?<![\u0600-\u06ff])فید(?![\u0600-\u06ff])"
+    r"|داده(?:\u0654|\u200cهای|ی)? ?(?:موجود|فعلی|در دسترس|اختصاصی)"
+    r"|\b(?:our|the) live feed\b"
 )
 _SENT_SPLIT = re.compile(r"(?<=[.!?؟])\s+")
 

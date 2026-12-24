@@ -108,6 +108,15 @@ _VISA_EXEMPT_DEST = re.compile(
 # asks for. Must appear BEFORE the claim, so "visa-free, unlike AROYA" is not it.
 _VISA_RULE_SUBJECT = re.compile(r"(?i)aroya|seychelles|آرویا|آروایا|سیشل|سیشیل")
 
+# AROYA also sails the Red Sea from Jeddah, and that needs a Saudi visa. Because the
+# line is a "rule subject", a draft calling the Red Sea route visa-free passed clean
+# (boutimarfarsi PR 26, 24 Dec). WARN, not BLOCK: the correct sentence often names both
+# («ترکیه و مصر بدون ویزا، دریای سرخ با ویزای عربستان»). «جده» is anchored: it sits in «هجده».
+_SAUDI_ROUTE = re.compile(
+    r"(?i)\bred\s+sea\b|\bjeddah\b|\bsaudi\b|دریای\s*سرخ|عربستان|(?<![؀-ۿ])جده(?![؀-ۿ])"
+)
+_SAUDI_VISA_STATED = re.compile(r"(?i)\bsaudi\s+(e-?)?visa\b|(?<!بدون )ویزای\s*عربستان")
+
 # "unlike the Persian Gulf route", «برخلاف مسیر خلیج فارس»: the forbidden place is
 # named to be EXCLUDED from the claim. 11 Oct: «کروز سیشل، برخلاف مسیر خلیج فارس،
 # به‌صورت واقعاً بدون ویزا … است» was blocked as if it called the Gulf visa-free.
@@ -607,6 +616,12 @@ def check(
                     "Only AROYA's Türkiye+Egypt routes and Seychelles are visa-free. "
                     "Persian Gulf and Dubai are EASY VISA, not visa-free.",
                 ))
+            elif _SAUDI_ROUTE.search(clause) and not _SAUDI_VISA_STATED.search(clause):
+                out.append(Violation(
+                    "visa_accuracy", WARN, _excerpt(text, m),
+                    "A visa-free claim beside the Red Sea / Saudi Arabia. That route needs "
+                    "a Saudi visa; only AROYA's Türkiye+Egypt sailings are visa-free.",
+                ))
             elif states_rule and not _schengen_place_unclassified(clause[:m.end() - lo], claim_at):
                 continue  # AROYA/Seychelles named as the visa-free subject: the rule, stated
             elif schengen or _schengen_place_unclassified(clause, claim_at):
@@ -737,7 +752,8 @@ def prompt_constraints(profile: str = "boutimar_v1") -> str:
         lines.append(
             '1. IF you refer to the gulf between Iran and the Arabian peninsula, '
             'call it «خلیج فارس» / "Persian Gulf" — never "Arabian Gulf" / «خلیج عربی», '
-            "anywhere (body, headings, alt text, meta, schema, relabelled data). But do "
+            "anywhere (body, headings, alt text, meta, schema, relabelled data). In Farsi "
+            "never shorten it to the adjective «خلیجی» («سفر خلیجی»): write «خلیج فارس». But do "
             "NOT introduce it when the subject does not already call for it: a Central "
             "Asia or Caucasus piece has no reason to mention it. "
             '("Arabian Sea" is a different body of water; leave it alone.)'
@@ -758,7 +774,9 @@ def prompt_constraints(profile: str = "boutimar_v1") -> str:
             "2. Visa accuracy. Only AROYA's Türkiye+Egypt routes and Seychelles are "
             "truly visa-free. Persian Gulf itineraries and Dubai are EASY VISA, not "
             "visa-free. Any Greek, Italian, Spanish or French port makes the "
-            "itinerary Schengen — even when it sails from Istanbul."
+            "itinerary Schengen — even when it sails from Istanbul. AROYA's Red Sea "
+            "route from Jeddah needs a Saudi visa: never call it visa-free. Never call "
+            "entry to Qatar, Bahrain or any other port simple, quick or automatic."
         )
     if rules["no_invented_facts"]:
         lines.append(

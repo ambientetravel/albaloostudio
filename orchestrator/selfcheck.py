@@ -3664,6 +3664,20 @@ ok("process-talk sentences are removed, the prose around them is kept",
    and "## Rooms" in _ps)
 ok("the one allowed in-voice hedge survives", "Confirm current visa rules with the consulate" in _ps)
 ok("the scrub is idempotent", a2._strip_process_talk(_ps) == _ps)
+_fa = ("خانه‌های سفید روی صخره می‌درخشند. در فید زندهٔ بوتیمار تاریخی ثبت نشده است. "
+       "برای نمونه، در دادهٔ موجود، توقف در اسپلیت دیده می‌شود. غروب آرام است.")
+ok("Farsi feed-talk goes, and «سفید» (which contains «فید») stays",
+   a2._strip_process_talk(_fa) == "خانه‌های سفید روی صخره می‌درخشند. غروب آرام است.")
+_vw = lambda x: [v.severity for v in compliance.check(x) if v.rule == "visa_accuracy"]
+ok("AROYA's Red Sea route called visa-free is flagged, in both languages",
+   _vw("کروز آرویا در دریای سرخ بدون ویزا است.") == ["warn"]
+   and _vw("AROYA's Red Sea cruise from Jeddah is visa-free.") == ["warn"])
+ok("the correct Saudi-visa sentence, and «هجده» (which contains «جده»), are not flagged",
+   _vw("آرویا در ترکیه و مصر بدون ویزا است، دریای سرخ با ویزای عربستان.") == []
+   and _vw("آرویا هجده سفر در ترکیه و مصر بدون ویزا دارد.") == [])
+ok("boutimar.ir hands the writer no price feed, so a fare in its draft is blocked",
+   not config.load_sites(only=["boutimar.ir"], include_hold=True)[0].data_dependencies
+   and any(v.severity == "block" for v in compliance.check("از ۱۸۳ دلار آغاز می‌شود", context={"priced_facts": False})))
 ok("an FAQ answer that is only process talk goes, with its question",
    a2._scrub_faq([{"q": "Rates?", "a": "We do not have a sourced figure."},
                   {"q": "Where?", "a": "North Tehran."}]) == [{"q": "Where?", "a": "North Tehran."}])
