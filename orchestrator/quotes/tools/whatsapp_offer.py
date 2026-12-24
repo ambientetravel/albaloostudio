@@ -15,12 +15,14 @@ Usage:
 Options: --feed FILE (default: download boutimar.ir/api/cruises.php), --today YYYY-MM-DD,
          --pp-override EUR (use a price checked elsewhere, e.g. a solo cabin).
 """
-import argparse, datetime as dt, json, math, os, subprocess, sys
+import argparse, datetime as dt, json, math, os, subprocess, sys, tempfile
 
 FEED_URL = 'https://boutimar.ir/api/cruises.php'
 HERE = os.path.dirname(os.path.abspath(__file__))
 PORT_COUNTRIES = os.path.join(HERE, '..', '..', '..', 'boutimar-ir', 'data', 'port-countries.json')
 PORT_COUNTRIES_ALT = '/Users/alimozzy/claude websitebuilder/boutimar-ir/data/port-countries.json'
+
+DAYS_CHECK = '/Users/alimozzy/claude websitebuilder/boutimar-ir/tools/days_check.mjs'
 
 SCHENGEN = {'ایتالیا', 'اسپانیا', 'فرانسه', 'یونان', 'کرواسی', 'مالت', 'آلمان', 'هلند', 'بلژیک', 'دانمارک',
             'نروژ', 'سوئد', 'فنلاند', 'استونی', 'لتونی', 'لیتوانی', 'لهستان', 'پرتغال', 'ایسلند', 'سوئیس',
@@ -38,6 +40,20 @@ EN = {'ایتالیا': 'Italy', 'اسپانیا': 'Spain', 'فرانسه': 'Fra
       'بحرین': 'Bahrain', 'عربستان': 'Saudi Arabia', 'اردن': 'Jordan', 'آمریکا': 'USA', 'باهاما': 'Bahamas',
       'مکزیک': 'Mexico', 'برزیل': 'Brazil', 'آرژانتین': 'Argentina', 'اروگوئه': 'Uruguay',
       'آفریقای جنوبی': 'South Africa', 'سیشل': 'Seychelles', 'گرجستان': 'Georgia', 'سوئیس': 'Switzerland'}
+EN.update({
+    'جمهوری دومینیکن': 'Dominican Republic', 'باربادوس': 'Barbados', 'مارتینیک': 'Martinique', 'آنتیگوا': 'Antigua',
+    'جزایر ویرجین بریتانیا': 'British Virgin Islands', 'موزامبیک': 'Mozambique', 'جزایر تورکس و کایکوس': 'Turks and Caicos',
+    'هندوراس': 'Honduras', 'سنت مارتن': 'St. Maarten', 'سنت کیتس': 'St. Kitts', 'گوادلوپ': 'Guadeloupe', 'کانادا': 'Canada',
+    'پورتوریکو': 'Puerto Rico', 'نامیبیا': 'Namibia', 'جزایر ویرجین آمریکا': 'US Virgin Islands', 'سنت لوسیا': 'St. Lucia',
+    'سنت وینسنت و گرنادین\u200cها': 'St. Vincent and the Grenadines', 'گرنادا': 'Grenada', 'آروبا': 'Aruba',
+    'کوراسائو': 'Curaçao', 'بونیر': 'Bonaire', 'دومینیکا': 'Dominica', 'جامائیکا': 'Jamaica', 'کلمبیا': 'Colombia',
+    'پاناما': 'Panama', 'کاستاریکا': 'Costa Rica', 'بلیز': 'Belize', 'جزایر کیمن': 'Cayman Islands',
+    'کیپ\u200cورد': 'Cape Verde', 'رئونیون': 'Réunion', 'موریس': 'Mauritius', 'ماداگاسکار': 'Madagascar',
+    'استرالیا': 'Australia', 'کالدونیای جدید': 'New Caledonia', 'وانواتو': 'Vanuatu', 'ساموآ': 'Samoa',
+    'ساموآی آمریکا': 'American Samoa', 'جبل\u200cالطارق': 'Gibraltar', 'الجزایر': 'Algeria', 'اسلوونی': 'Slovenia',
+    'سنت بارتلمی': 'St. Barthélemy', 'ترینیداد و توباگو': 'Trinidad and Tobago', 'موناکو': 'Monaco',
+    'گویان فرانسه': 'French Guiana', 'آنگویلا': 'Anguilla', 'السالوادور': 'El Salvador', 'گواتمالا': 'Guatemala',
+    'جزایر فارو': 'Faroe Islands', 'جزایر فالکلند': 'Falkland Islands', 'شیلی': 'Chile'})
 FA_DAYS = ['دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه', 'یکشنبه']
 FA_MONTHS = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر']
 J_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
@@ -82,6 +98,36 @@ def load_feed(path):
     return json.loads(raw)
 
 
+SEA = 'روز دریا'
+
+
+def accept(raw, got):
+    """The site renames ports one for one, so its list must match the feed's in length and sea days."""
+    return (len(got['ports']) == len(got['days']) == len(raw)
+            and [p == SEA for p in got['ports']] == [p == SEA for p in raw])
+
+
+def site_ports(c, feed, n):
+    """(Persian port names, day of the trip for each) as boutimar.ir shows them; a day of None cannot be told.
+    The feed is not one port per day: a ship may call at two ports on one day (BMR.days knows which).
+    The site also corrects names: Cartagena on a Caribbean sailing is Colombia, not Spain (visa line!)."""
+    raw = c['ports']; path = None
+    try:
+        with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+            path = f.name; json.dump(feed, f, ensure_ascii=False)
+        out = subprocess.run(['node', DAYS_CHECK, path, '--id', c['id']], capture_output=True, text=True, check=True, timeout=60).stdout
+        got = json.loads(out)
+        if accept(raw, got):
+            return got['ports'], got['days']
+        why = 'port list differs from the feed row'
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as e:
+        why = (getattr(e, 'stderr', '') or str(e)).strip()
+    finally:
+        if path: os.unlink(path)
+    print(f'[internal] WARNING site port check failed, check days and visa line by hand: {why}', file=sys.stderr)
+    return raw, list(range(1, n + 2)) if len(raw) == n + 1 else [None] * len(raw)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--id'); ap.add_argument('--ship'); ap.add_argument('--date', required=True)
@@ -108,24 +154,27 @@ def main():
     pp = a.pp_override if a.pp_override else math.ceil(site * uplift) + add
     pp = int(math.ceil(pp)); total = pp * a.adults
     en_ports = [p.strip() for p in c['summary'].split(' - ')]
-    fa_ports = c.get('ports') or en_ports
-    dated = len(en_ports) == n + 1
+    c['ports'] = c.get('ports') or en_ports
+    fa_ports, days = site_ports(c, feed, n)
+    dated = all(days)
+    # the two name lists share the days only when they pair up one to one
+    en_days = days if len(en_ports) == len(fa_ports) else [None] * len(en_ports)
     pcpath = PORT_COUNTRIES if os.path.exists(PORT_COUNTRIES) else PORT_COUNTRIES_ALT
     pc = json.load(open(pcpath, encoding='utf-8'))
     countries = []
     for p in fa_ports:
         k = pc.get(p)
         if isinstance(k, str) and k.strip() and k not in countries: countries.append(k)
-    unknown = [p for p in fa_ports if p not in pc and p != 'روز دریا']
+    unknown = [p for p in fa_ports if p not in pc and p != SEA]
     sch = [k for k in countries if k in SCHENGEN]
     other = [k for k in countries if k not in SCHENGEN and k not in NO_VISA_IRAN]
 
     # ---------- English ----------
     L = [f"Hello {a.name}," if a.name else 'Hello,', 'This is an OFFER, not yet a booking:', '',
          f"🚢 {c['ship']} – {n} nights", f"📅 {dep:%a %d %b %Y} – {ret:%a %d %b %Y}", '', '🗺 Day by day:']
-    for i, p in enumerate(en_ports):
+    for k, p in zip(en_days, en_ports):
         p = 'At sea' if p == 'Cruising Day' else p
-        L.append(f"Day {i+1} · {(dep + dt.timedelta(days=i)):%a %d %b} · {p}" if dated else f"Day {i+1} · {p}")
+        L.append(f"Day {k} · {(dep + dt.timedelta(days=k-1)):%a %d %b} · {p}" if k else f"• {p}")
     if a.adults == 1:
         if not a.pp_override:
             sys.exit('1 adult = solo cabin: the site has no solo price. Check it (CruiseMaster/mscbook) and pass --pp-override.')
@@ -154,9 +203,9 @@ def main():
     F = [f"سلام {a.name_fa}،" if a.name_fa else 'سلام،', 'این یک «پیشنهاد» است و هنوز رزرو قطعی نیست:', '',
          f"🚢 {c['ship']} – {fa_num(n)} شب",
          f"📅 {fa_date(dep)} تا {fa_date(ret)} ({j_date(dep)} تا {j_date(ret)})", '', '🗺 برنامهٔ روزبه‌روز:']
-    for i, p in enumerate(fa_ports):
-        d = dep + dt.timedelta(days=i)
-        F.append(f"روز {fa_num(i+1)} · {FA_DAYS[d.weekday()]} {fa_num(d.day)} {FA_MONTHS[d.month-1]} · {p}" if dated else f"روز {fa_num(i+1)} · {p}")
+    for k, p in zip(days, fa_ports):
+        d = dep + dt.timedelta(days=(k or 1) - 1)
+        F.append(f"روز {fa_num(k)} · {FA_DAYS[d.weekday()]} {fa_num(d.day)} {FA_MONTHS[d.month-1]} · {p}" if k else f"• {p}")
     if a.adults == 1:
         F += ['', f"💶 از {fa_num(f'{pp:,}')} یورو برای ۱ نفر (کابین اختصاصی، ارزان‌ترین کابینِ موجود)"]
     else:
@@ -182,7 +231,8 @@ def main():
     if _age is None or _age > 14:
         print(f"\n[internal] WARNING fare age {_age if _age is not None else 'unknown'} days (synced {c.get('syncedAt')}): check mscbook before sending", file=sys.stderr)
     print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{add}"
-          f"{' · OVERRIDE' if a.pp_override else ''} = €{pp} pp · {'dated' if dated else 'UNDATED: port count != nights+1'}"
+          f"{' · OVERRIDE' if a.pp_override else ''} = €{pp} pp · {'dated' if dated else 'SOME PORTS WITHOUT A DAY'}"
+          f"{' · ENDS IN ANOTHER PORT: ' + en_ports[-1] if en_ports[0] != en_ports[-1] else ''}"
           f"{' · unknown ports: ' + ', '.join(unknown) if unknown else ''}", file=sys.stderr)
 
 
