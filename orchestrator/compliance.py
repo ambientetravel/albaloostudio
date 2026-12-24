@@ -776,7 +776,9 @@ def prompt_constraints(profile: str = "boutimar_v1") -> str:
             "visa-free. Any Greek, Italian, Spanish or French port makes the "
             "itinerary Schengen — even when it sails from Istanbul. AROYA's Red Sea "
             "route from Jeddah needs a Saudi visa: never call it visa-free. Never call "
-            "entry to Qatar, Bahrain or any other port simple, quick or automatic."
+            "entry to Qatar, Bahrain or any other port simple, quick or automatic. A sailing "
+            "that calls at a US port, Hawaii included, needs a US visa. Never say how many "
+            "entries a visa must allow: write that it has to be asked before booking."
         )
     if rules["no_invented_facts"]:
         lines.append(
