@@ -90,7 +90,9 @@ def main():
     ap.add_argument('--today'); ap.add_argument('--pp-override', type=float)
     a = ap.parse_args()
     feed = load_feed(a.feed)
-    c = [x for x in feed if not x.get('hidden') and a.date in (x.get('priceByDate') or {})
+    # MXPC ids are retired CruiseHost numbers with stale fares; the site shows «استعلام» for them
+    c = [x for x in feed if not x.get('hidden') and not str(x.get('id','')).startswith('MXPC')
+         and a.date in (x.get('priceByDate') or {})
          and ((a.id and x['id'] == a.id) or (a.ship and x['ship'].lower() == a.ship.lower()))]
     if not c:
         sys.exit(f'no visible sailing for {a.id or a.ship} on {a.date}')
@@ -172,6 +174,13 @@ def main():
           '📄 برای قطعی کردن رزرو، کپی پاسپورت همهٔ مسافران و ویزاهای لازم برای این مسیر را نیاز داریم.',
           'قیمت‌ها تا زمان رزرو بسته به ظرفیت است.']
     print('\n'.join(L)); print('\n---\n'); print('\n'.join(F))
+    try:
+        import datetime as _dt
+        _age = (_dt.date.fromisoformat(a.today or _dt.date.today().isoformat()) - _dt.date.fromisoformat(str(c.get('syncedAt'))[:10])).days
+    except Exception:
+        _age = None
+    if _age is None or _age > 14:
+        print(f"\n[internal] WARNING fare age {_age if _age is not None else 'unknown'} days (synced {c.get('syncedAt')}): check mscbook before sending", file=sys.stderr)
     print(f"\n[internal] id {c['id']} · synced {c.get('syncedAt')} · site €{site} pp · ×{uplift:.2f} + €{add}"
           f"{' · OVERRIDE' if a.pp_override else ''} = €{pp} pp · {'dated' if dated else 'UNDATED: port count != nights+1'}"
           f"{' · unknown ports: ' + ', '.join(unknown) if unknown else ''}", file=sys.stderr)
