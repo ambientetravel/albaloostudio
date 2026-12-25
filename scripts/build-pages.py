@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261223a"
+V = "20261225a"
 SITE = "https://albaloostudio.com"
-LASTMOD = "2026-12-23"
+LASTMOD = "2026-12-25"
 
 WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
     ("travel", "Travel", "01", "icon-travel.webp", "Travel websites, search and booking flows and partner widgets for tourism businesses worldwide."),
@@ -30,7 +30,7 @@ WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
     ("sound", "Sound", "03", "icon-sound.webp", "Five AI artists, from war drums to Persian stillness."),
     ("motion", "Motion", "04", "icon-motion.webp", "Music videos and motion portraits for every artist."),
     ("games", "Games", "05", "icon-games.webp", "Persia at War and Karvansara, built from sources, not myths."),
-    ("education", "Education", "06", "icon-education.webp", "JahanGo: Persian, Turkish and Italian along painted city maps."),
+    ("education", "Education", "06", "icon-education.webp", "FAlingua: Persian, Turkish and Italian along painted city maps."),
 ]
 NEED = {  # service value -> world page
     "Travel website or booking engine": "/travel/", "Orchestration agents": "/orchestration/",
@@ -38,7 +38,7 @@ NEED = {  # service value -> world page
     "Learning app": "/education/", "Something else": "/about/",
 }
 PAGEURL = {"#travel": "/travel/", "#pipeline": "/orchestration/", "#sound": "/sound/", "#motion": "/motion/",
-           "#games": "/games/", "#jahango": "/education/", "#studio": "/about/", "#worlds": "/#worlds"}
+           "#games": "/games/", "#languages": "/education/", "#studio": "/about/", "#worlds": "/#worlds"}
 
 # ---------------------------------------------------------------- extraction
 def section(sid: str) -> str:
@@ -265,11 +265,11 @@ p, h = world_page("games", "Games", "games",
               {"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Trading game", "name": "Karvansara", "description": "A trading game where your family's house survives 700 years, starting from Pera in 1275. In closed testing, built for phones.", "author": ORG}]})
 add("games", p, h)
 
-p, h = world_page("education", "Education", "jahango",
-    "JahanGo language app: Persian, Turkish, Italian — alBaloo Studio",
-    "JahanGo teaches a language by travelling its map: painted city maps, spoken lessons, pictures and stories, in Persian, Turkish and Italian. In closed testing with learners.",
+p, h = world_page("education", "Education", "languages",
+    "FAlingua app: learn Persian, Turkish, Italian — alBaloo Studio",
+    "FAlingua teaches a language by travelling its map: painted city maps, spoken lessons, pictures and stories, in Persian, Turkish and Italian. In closed testing with learners.",
     "Learning app", "Want a learning app of your own?", "Order a learning app",
-    {"more": [{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Language-learning app", "name": "JahanGo",
+    {"more": [{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Language-learning app", "name": "FAlingua",
                "description": "A language-learning app that teaches Persian, Turkish and Italian along painted city maps. In closed testing with learners.", "author": ORG}]})
 add("education", p, h)
 
@@ -367,8 +367,8 @@ def pcard(img, alt, meta, status, h3, text, href, cta_label, ar=None):
           </div>
         </article>'''
 cards = "\n\n".join([
-    pcard("icon-education.webp", "JahanGo, a painted-map language app", "JahanGo", "In closed testing", "Learn a language by travelling its map",
-          "Persian, Turkish and Italian, taught from the learner’s own language in graded levels, along painted city maps with pictures, sound, dialogues and stories.", "/education/", "About JahanGo"),
+    pcard("lingua-pair.svg", "FAlingua and LinguaFA logos", "FAlingua", "In closed testing", "Learn a language by travelling its map",
+          "Persian, Turkish and Italian, taught from the learner’s own language in graded levels, along painted city maps with pictures, sound, dialogues and stories.", "/education/", "About FAlingua"),
     pcard("paw-unit-immortal.webp", "A Persian Immortal from Persia at War", "Persia at War", "In closed testing", "A draft-and-fight battler on real battles",
           "37 real battles, 40 units, 14 arenas and 18 commanders across Achaemenid, Parthian and Safavid Iran. Cards never sell power, only looks and story.", "/games/", "About Persia at War"),
     pcard("kv-pera.webp", "Pera harbour in 1275, Karvansara", "Karvansara", "In closed testing · built for phones", "A trading game where your family’s house survives 700 years",
@@ -393,9 +393,9 @@ products_body = crumbs("Products") + f'''  <section class="sec">
     </div>
   </section>
 ''' + cta("App or custom software", "Need an app or custom software?", "Start a project") + more("products")
-p = {"path": "/products/", "title": "Products: JahanGo, Persia at War, Karvansara — alBaloo Studio",
-     "desc": "The JahanGo language app, the games Persia at War and Karvansara, the Karvan-e Seda album, travel software and a nine-agent growth pipeline, each with its honest status."}
-items = [("JahanGo", "/education/"), ("Persia at War", "/games/"), ("Karvansara", "/games/"), ("Karvan-e Seda", "/sound/"), ("Travel software", "/travel/"), ("Agent pipeline", "/orchestration/")]
+p = {"path": "/products/", "title": "Products: FAlingua, Persia at War, Karvansara — alBaloo Studio",
+     "desc": "The FAlingua language app, the games Persia at War and Karvansara, the Karvan-e Seda album, travel software and a nine-agent growth pipeline, each with its honest status."}
+items = [("FAlingua", "/education/"), ("Persia at War", "/games/"), ("Karvansara", "/games/"), ("Karvan-e Seda", "/sound/"), ("Travel software", "/travel/"), ("Agent pipeline", "/orchestration/")]
 p["ld"] = [webpage(p, "CollectionPage", {"mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "url": SITE + u} for i, (n, u) in enumerate(items)]}}), bc("Products", p["path"])]
 add("products", p, page(p, products_body, "products"))
 
@@ -450,7 +450,7 @@ tease = f'''  <section class="sec" id="products">
       <div class="sites">
 {pcard("site-cruise24-me.webp", "Cruise24.me, a cruise site built by alBaloo Studio", "Travel software", "Live", "Travel sites and engines", "Websites, cruise search, enquiry flows and partner widgets for tourism businesses around the world.", "/travel/", "See the samples")}
 
-{pcard("icon-education.webp", "JahanGo, a painted-map language app", "JahanGo", "In closed testing", "Learn a language by travelling its map", "Persian, Turkish and Italian along painted city maps.", "/education/", "About JahanGo")}
+{pcard("lingua-pair.svg", "FAlingua and LinguaFA logos", "FAlingua", "In closed testing", "Learn a language by travelling its map", "Persian, Turkish and Italian along painted city maps.", "/education/", "About FAlingua")}
 
 {pcard("paw-unit-immortal.webp", "A Persian Immortal from Persia at War", "Persia at War", "In closed testing", "History you can play, with sources", "A draft-and-fight battler on 37 real battles, and Karvansara, a trading game across 700 years.", "/games/", "Enter the games")}
       </div>
@@ -459,7 +459,7 @@ tease = f'''  <section class="sec" id="products">
 '''
 home_meta = re.search(r'<meta name="description" content="(.*?)">', SRC).group(1)
 p = {"path": "/", "title": "alBaloo Studio — Travel software, music, games and learning",
-     "og": "alBaloo Studio — One cherry, six worlds, built from code", "desc": "alBaloo Studio builds travel websites and booking engines, runs nine-agent growth pipelines, makes AI-assisted music and film and games from real Persian history, and the JahanGo language app."}
+     "og": "alBaloo Studio — One cherry, six worlds, built from code", "desc": "alBaloo Studio builds travel websites and booking engines, runs nine-agent growth pipelines, makes AI-assisted music and film and games from real Persian history, and the FAlingua language app."}
 org_ld = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', SRC, re.S).group(1))
 org_ld["@id"] = SITE + "/#org"
 p["ld"] = [org_ld, {"@context": "https://schema.org", "@type": "WebSite", "name": "alBaloo Studio", "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}]

@@ -211,7 +211,7 @@ ul,ol{list-style:none}
 .game-art-wide .a{grid-column:1/-1;aspect-ratio:16/8}
 .game-art-wide .b,.game-art-wide .c{aspect-ratio:16/10}
 
-/* ---------- jahango ---------- */
+/* ---------- languages ---------- */
 .jg{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
 .jg .title{margin-bottom:24px}
 .jg-art{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -415,3 +415,7 @@ ul,ol{list-style:none}
 .album,.album-s,.feature,.mini{scroll-margin-top:104px}
 @media (max-width:400px){.foot-grid{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:32px 16px}.foot-grid nav{font-size:14px}.foot-grid nav a{overflow-wrap:anywhere}}
 .foot-grid>*{min-width:0}
+/* ---- FAlingua + LinguaFA logos ---- */
+.lingua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 0;list-style:none}
+.lingua img{display:block;width:100%;height:auto;aspect-ratio:2.94;object-fit:cover;border-radius:12px}
+.lingua span{display:block;margin-top:8px;font:500 14px/1.4 var(--sans);color:var(--ink2)}
