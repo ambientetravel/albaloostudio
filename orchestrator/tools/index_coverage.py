@@ -52,6 +52,7 @@ import json
 import re
 import logging
 import sys
+import time
 from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import urlparse
@@ -90,16 +91,25 @@ def fetch_declared(site: config.Site, session: requests.Session
     arrived. `mismatched tag: line 93, column 2` is what ElementTree says when
     it is handed a web page; it is not a diagnosis anyone can act on.
     """
-    try:
-        resp = session.get(site.sitemap, timeout=20,
-                           headers={"User-Agent": config.USER_AGENT})
-    except requests.RequestException as exc:
-        return set(), f"request failed: {str(exc)[:120]}"
-    if resp.status_code >= 400:
-        return set(), f"HTTP {resp.status_code}"
-
-    ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip()
-    head = resp.content[:200].lstrip()[:80].decode("utf-8", "replace")
+    # Two tries: on 26 Dec 2026 cruise24.me's host answered one request with a web page
+    # (its own, not the site's) and the next with the real sitemap.
+    for attempt in (1, 2):
+        try:
+            resp = session.get(site.sitemap, timeout=20,
+                               headers={"User-Agent": config.USER_AGENT})
+        except requests.RequestException as exc:
+            return set(), f"request failed: {str(exc)[:120]}"
+        if resp.status_code >= 400:
+            return set(), f"HTTP {resp.status_code}"
+        ctype = (resp.headers.get("Content-Type") or "").split(";")[0].strip()
+        head = resp.content[:200].lstrip()[:80].decode("utf-8", "replace")
+        if attempt == 1 and head.lower().startswith(("<!doctype html", "<html")):
+            title = re.search(r"<title[^>]*>(.*?)</title>", resp.text, re.S | re.I)
+            log.warning("%s — sitemap came back as a web page (HTTP %s, title %r); asking once more",
+                        site.domain, resp.status_code, (title.group(1).strip()[:80] if title else None))
+            time.sleep(20)
+            continue
+        break
     if not head.startswith("<?xml") and "<urlset" not in head and "<sitemapindex" not in head:
         return set(), (f"served {ctype or 'unknown type'}, not XML — begins "
                        f"{head[:60]!r}")

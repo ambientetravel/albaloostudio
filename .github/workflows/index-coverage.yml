@@ -92,7 +92,7 @@ jobs:
           for r in json.load(open(sys.argv[1], encoding="utf-8")):
               ins = r.get("inspection") or {}
               res = ins.get("results") or []
-              print(f"INDEX {r['domain']}: declared {r.get('declared')}, surfaced {r.get('declared_surfaced')}, "
+              print(f"INDEX {r['domain']}: declared {r.get('declared')}, surfaced {r.get('declared_and_surfaced')}, "
                     f"never {r.get('declared_never_surfaced')}, inspected {len(res)}, permitted {ins.get('permitted')} {ins.get('reason') or ''}")
               by = collections.defaultdict(collections.Counter)
               for x in res:
