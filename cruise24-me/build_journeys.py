@@ -491,8 +491,28 @@ def load() -> list[dict]:
 
 
 # ───────────────────────────── page chrome ─────────────────────────────
+# Browsers keep CSS and JS for a day (.htaccess) and always fetch the page itself. On 26 Dec a new
+# home page met yesterday's site.css in a returning visitor's browser: full-width stacked photos
+# under the hero. So each address carries a code made from the file's content: a changed file is a
+# new address, and an old copy can never dress a new page.
+ASSET = re.compile(r'((?:href|src)=")(assets/[\w./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
+
+
+def unstamped(text):
+    return ASSET.sub(r"\1\2\3", text)
+
+
+def stamped(text, _codes={}):
+    def one(m):
+        f = m.group(2)
+        if f not in _codes:
+            _codes[f] = hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:10]
+        return f"{m.group(1)}{f}?v={_codes[f]}{m.group(3)}"
+    return ASSET.sub(one, text)
+
+
 def chrome():
-    idx = (HERE / "index.html").read_text(encoding="utf-8")
+    idx = unstamped((HERE / "index.html").read_text(encoding="utf-8"))
     head = re.search(r"<!doctype html>.*?<link rel=\"stylesheet\" href=\"assets/site.css\">\n", idx, re.S | re.I).group(0)
     nav = re.search(r'<nav class="nav".*?</nav>\n', idx, re.S).group(0)
     foot = re.search(r"<footer>.*?</footer>\n", idx, re.S).group(0)
@@ -960,6 +980,10 @@ def main() -> int:
     taken: set[str] = set()
     for s in sailings:
         out[s["url"]] = detail({**s, "_seo": seo_title(s, taken)}, head, nav, foot)
+    for p in HERE.glob("*.html"):   # the hand-written pages too; their text is left alone
+        if p.name not in out and not p.name.startswith("_"):
+            out[p.name] = p.read_text(encoding="utf-8")
+    out = {k: stamped(v) if k.endswith(".html") else v for k, v in out.items()}
     for k, text in out.items():
         if re.search(r"arabian\s+gulf", text, re.I):
             raise SystemExit("«Arabian Gulf» in generated output — refused")
