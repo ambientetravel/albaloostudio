@@ -134,6 +134,13 @@ PUBLISH: list[str] = [
     "assets/img/icon-sound-s.webp",
     "assets/img/icon-travel-s.webp",
     "assets/img/kv-han-m.webp",
+    # 2026-12-26: the moving wall of works and the signature
+    "assets/img/screen-cruise24-me.webp",
+    "assets/img/screen-exploreorient.webp",
+    "assets/img/screen-ambientetravel.webp",
+    "assets/img/map-kusadasi-long.webp",
+    "assets/img/kv-han-l.webp",
+    "assets/img/albaloo-signature.webp",
     "assets/img/kv-office2026-m.webp",
     "assets/img/roxana-portrait-s.webp",
     "assets/og/about.jpg",

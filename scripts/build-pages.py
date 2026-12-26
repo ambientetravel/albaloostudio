@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261225a"
+V = "20261226a"
 SITE = "https://albaloostudio.com"
-LASTMOD = "2026-12-25"
+LASTMOD = "2026-12-26"
 
 WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
     ("travel", "Travel", "01", "icon-travel.webp", "Travel websites, search and booking flows and partner widgets for tourism businesses worldwide."),
@@ -131,7 +131,6 @@ def footer() -> str:
     return f'''  <footer class="foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="/" class="brand"><img src="/assets/img/albaloo-wordmark-b.webp" alt="ALBAloo Studio" width="205" height="84" loading="lazy"></a>
         <p class="foot-line">The sweet sour cherry. Travel software, music, games and learning, built from code.</p>
         <div class="social">
           <a href="https://www.instagram.com/albaloostudio" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -156,6 +155,7 @@ def footer() -> str:
       </nav>
     </div>
     <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved. <a href="/privacy/">Privacy</a></p>
+    <a class="wrap foot-sign" href="/" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-signature.webp" alt="" width="1632" height="667" loading="lazy" data-sign></a>
   </footer>
 
   <script src="/script.js?v={V}" defer></script>
@@ -439,31 +439,82 @@ worlds = re.sub(r'(<a class="world" href=")[^"]+(")', lambda m: m.group(0), worl
 studio_home = fix_links(section("studio")).replace('</header>', '</header>', 1)
 studio_home = studio_home.replace('<div class="pillars">', '<p class="fine-c" data-reveal><a class="chap-link" href="/about/">About the studio <span aria-hidden="true">→</span></a></p>\n      <div class="pillars">', 1)
 order = section("order").replace('<a class="chap-link order-link" href="#order"', '<a class="chap-link order-link" href="#order"')
-tease = f'''  <section class="sec" id="products">
+def poster(kind, href, name, line, status, pill, inner, shape="tall"):
+    return f"""          <article class="work" data-reveal>
+            <a class="poster poster-{shape} p-{kind}" href="{href}" data-pill="{pill}" aria-label="{name}: {pill.lower()}">
+              <span class="p-art" aria-hidden="true">{inner}</span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>{name}</h3><span>{status}</span><p>{line}</p></div>
+          </article>"""
+
+def screen(img, h, word):
+    return f'<b class="p-word wm">{word}</b><span class="p-win"><img data-move="screen" src="/assets/img/{img}" alt="" loading="lazy" width="1000" height="{h}"></span>'
+
+UNITS = "".join(f'<img src="/assets/img/paw-unit-{u}.webp" alt="" loading="lazy" width="480" height="650">' for u in ("immortal", "parthian", "sasanian", "safavid"))
+STRINGS = '<svg class="p-strings" data-strings viewBox="0 0 700 700" preserveAspectRatio="none">' + "".join('<path/>' for _ in range(7)) + '</svg>'
+col1 = "\n".join([
+    poster("paw", "/games/", "Persia at War", "A draft-and-fight battler on 37 real battles, with sources.", "In closed testing", "See the game",
+           f'<b class="p-word">Persia<br>at War</b><span class="p-frieze" data-move="frieze">{UNITS}</span>'),
+    poster("c24", "/travel/", "Cruise24.me", "A cruise site whose sailings refresh from a daily inventory run.", "Live", "See the samples",
+           screen("screen-cruise24-me.webp", 1688, "cruise24.me"), "square"),
+    poster("fal", "/education/", "FAlingua", "Learn Persian, Turkish or Italian by travelling a painted city.", "In closed testing", "See the map",
+           '<img class="p-map" data-move="map" src="/assets/img/map-kusadasi-long.webp" alt="" loading="lazy" width="840" height="3360"><img class="p-logo" src="/assets/img/logo-falingua.svg" alt="" loading="lazy" width="440" height="150">'),
+    poster("seda", "/sound/", "Karvan-e Seda", "ARAM’s album follows seven Persian instruments along the Silk Road.", "Album in production", "Hear the tracks",
+           f'<span class="p-arch"><img data-move="drift" src="/assets/img/face-aram.webp" alt="" loading="lazy" width="420" height="420"></span>{STRINGS}<b class="p-word" lang="fa" dir="rtl">کاروان صدا</b>', "square"),
+])
+col2 = "\n".join([
+    poster("eo", "/travel/", "ExploreOrient.com", "Request-based journeys through the Orient, on a quiet editorial site.", "Live", "See the samples",
+           screen("screen-exploreorient.webp", 2000, "exploreorient.com"), "square"),
+    poster("davan", "/motion/", "DAVAN", "War drums at running pace, with a short film, The Runner.", "Short film to watch", "Watch the films",
+           '<video muted loop playsinline preload="none" data-lazy="/assets/film/davan-card-motion-m.mp4" poster="/assets/img/davan-portrait.webp"></video><b class="p-word" data-move="word">DAVAN</b>'),
+    poster("kv", "/games/", "Karvansara", "A trading game where your family’s house survives 700 years.", "In closed testing", "See the game",
+           '<img class="p-pan" data-move="pan" src="/assets/img/kv-han-l.webp" alt="" loading="lazy" width="1600" height="893"><b class="p-word">Karvansara</b>', "square"),
+    poster("at", "/travel/", "AmbienteTravel.com", "Four travel houses under one roof, for groups and the trade.", "Live", "See the samples",
+           screen("screen-ambientetravel.webp", 1984, "ambientetravel.com"), "square"),
+])
+tease = f"""  <section class="sec works" id="products">
     <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="tag">Selected work</p>
-        <h2 class="title">Things we <em>have built.</em></h2>
-        <p class="sub">Live travel software, a language app and two games, each with its honest status.</p>
-        <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
+      <header class="works-head">
+        <h2 class="title title-xl">Selected <em>works</em></h2>
+        <div class="works-side" data-reveal>
+          <p class="sub">Live travel sites, a language app, two games, an album and a film, each with its honest status.</p>
+          <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
+        </div>
       </header>
-      <div class="sites">
-{pcard("site-cruise24-me.webp", "Cruise24.me, a cruise site built by alBaloo Studio", "Travel software", "Live", "Travel sites and engines", "Websites, cruise search, enquiry flows and partner widgets for tourism businesses around the world.", "/travel/", "See the samples")}
-
-{pcard("lingua-pair.svg", "FAlingua and LinguaFA logos", "FAlingua", "In closed testing", "Learn a language by travelling its map", "Persian, Turkish and Italian along painted city maps.", "/education/", "About FAlingua")}
-
-{pcard("paw-unit-immortal.webp", "A Persian Immortal from Persia at War", "Persia at War", "In closed testing", "History you can play, with sources", "A draft-and-fight battler on 37 real battles, and Karvansara, a trading game across 700 years.", "/games/", "Enter the games")}
+      <div class="wall">
+        <div class="wall-col">
+{col1}
+        </div>
+        <div class="wall-col wall-col-b">
+{col2}
+        </div>
       </div>
     </div>
   </section>
-'''
+"""
+MAKES = [("travel", "booking engines"), ("orchestration", "agent teams"), ("sound", "songs"), ("motion", "films"), ("games", "games"), ("education", "language apps")]
+makes = "".join(f'<span class="mk"><img src="/assets/img/icon-{i}-s.webp" alt="" loading="lazy" width="240" height="240"><b>{w}</b></span>' for i, w in MAKES)
+statement = f"""  <section class="make" id="make" aria-label="What we build">
+    <div class="make-pin">
+      <div class="make-red" aria-hidden="true"></div>
+      <div class="make-copy">
+        <h2 class="sr">We build {", ".join(w for _, w in MAKES[:-1])} and {MAKES[-1][1]} from code.</h2>
+        <p class="make-line" aria-hidden="true"><span>We build</span><span class="mks">{makes}</span><span>from code.</span></p>
+        <p class="make-end"><span>What shall we build for you?</span><a class="btn btn-paper" href="/#order">Start a project</a></p>
+      </div>
+    </div>
+  </section>
+"""
+studio_home = retag(studio_home, 'class="sub sub-c"', 'class="sub sub-c ink" data-ink')
+worlds = retag(worlds, '<div class="worlds">', '<div class="worlds" data-fly>')
 home_meta = re.search(r'<meta name="description" content="(.*?)">', SRC).group(1)
 p = {"path": "/", "title": "alBaloo Studio — Travel software, music, games and learning",
      "og": "alBaloo Studio — One cherry, six worlds, built from code", "desc": "alBaloo Studio builds travel websites and booking engines, runs nine-agent growth pipelines, makes AI-assisted music and film and games from real Persian history, and the FAlingua language app."}
 org_ld = json.loads(re.search(r'<script type="application/ld\+json">\s*(\{.*?\})\s*</script>', SRC, re.S).group(1))
 org_ld["@id"] = SITE + "/#org"
 p["ld"] = [org_ld, {"@context": "https://schema.org", "@type": "WebSite", "name": "alBaloo Studio", "url": SITE + "/", "inLanguage": "en", "publisher": {"@id": SITE + "/#org"}}]
-home = head(p) + header("", True) + "  <main>\n" + flight + "\n" + worlds + "\n" + tease + "\n" + studio_home + "\n" + order + "\n  </main>\n\n" + footer()
+home = head(p) + header("", True) + "  <main>\n" + flight + "\n" + worlds + "\n" + tease + "\n" + statement + "\n" + studio_home + "\n" + order + "\n  </main>\n\n" + footer()
 home = home.replace('class="foot-c wrap"', 'class="foot-c wrap"')
 (ROOT / "index.html").write_text(home, encoding="utf-8")
 META[""] = p

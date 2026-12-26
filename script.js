@@ -192,6 +192,165 @@
     }
   })();
 
+  /* ---------- movement: one loop, runs only while something on screen is still settling ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    // titles, letter by letter. Screen readers get the plain heading.
+    const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); tio.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .2 });
+    $$('.title').forEach(h => {
+      let n = 0;
+      h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
+      const box = document.createElement('span'); box.setAttribute('aria-hidden', 'true');
+      while (h.firstChild) box.append(h.firstChild);
+      const walk = node => [...node.childNodes].forEach(c => {
+        if (c.nodeType === 1) { if (c.lang !== 'fa') walk(c); return; }
+        if (c.nodeType !== 3 || !c.textContent.trim()) return;
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { f.append(' '); return; }
+          const ws = document.createElement('span'); ws.className = 'wd';
+          [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'lt'; s.style.setProperty('--i', n++); s.textContent = ch; ws.append(s); });
+          f.append(ws);
+        });
+        c.replaceWith(f);
+      });
+      walk(box); h.append(box);
+      h.style.setProperty('--st', Math.min(28, 700 / n).toFixed(1) + 'ms');
+      tio.observe(h);
+    });
+    // neighbours in a grid follow one another
+    $$('.worlds,.sites,.svcs,.engines,.pillars,.films').forEach(g => [...g.children].forEach((c, i) => { if (c.hasAttribute('data-reveal')) c.style.setProperty('--rd', (i % 3) * 90 + 'ms'); }));
+
+    const scenes = [];
+    let raf = 0, lastT = 0;
+    const scene = (el, read, write, speed = 9) => {
+      const s = { el, read, write, speed, on: false, v: null, to: 0 };
+      scenes.push(s);
+      new IntersectionObserver(es => { s.on = es[0].isIntersecting; if (s.on) wake(); }, { rootMargin: '20% 0px' }).observe(el);
+    };
+    const wake = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(run); } };
+    const run = now => {
+      const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+      const act = scenes.filter(s => s.on), vh = innerHeight;
+      act.forEach(s => { s.to = s.read(s.el.getBoundingClientRect(), vh); });   // read everything, then write
+      let busy = false;
+      act.forEach(s => {
+        const d = s.v === null ? 0 : s.to - s.v;
+        s.v = s.v === null || Math.abs(d) < .0004 ? s.to : s.v + d * (1 - Math.exp(-dt * s.speed));
+        if (s.v !== s.to) busy = true;
+        if (s.write(s.v, d)) busy = true;
+      });
+      raf = busy ? requestAnimationFrame(run) : 0;
+    };
+    addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
+    addEventListener('load', wake);
+
+    const through = (r, vh) => clamp((vh - r.top) / (vh + r.height));     // 0 enters below, 1 leaves above
+    const move = {
+      screen: (el, v, box) => `translate3d(0,${(-smooth(clamp((v - .22) / .66)) * Math.max(0, el.offsetHeight - box.h * .76)).toFixed(1)}px,0)`,
+      map: (el, v, box) => `translate3d(0,${(-(.04 + v * .92) * (el.offsetHeight - box.h)).toFixed(1)}px,0)`,
+      frieze: (el, v, box) => `translate3d(${(box.w * .3 - v * (el.offsetWidth - box.w * .5)).toFixed(1)}px,0,0)`,
+      pan: (el, v, box) => `translate3d(${(-clamp((v - .1) / .8) * (el.offsetWidth - box.w)).toFixed(1)}px,0,0)`,
+      drift: (el, v) => `translate3d(0,${(-v * 13).toFixed(2)}%,0)`,
+      word: (el, v) => `translate3d(0,${((.5 - v) * 70).toFixed(1)}px,0)`
+    };
+    $$('.poster').forEach(p => {
+      const parts = $$('[data-move]', p), box = { w: 0, h: 0 };
+      if (parts.length) scene(p, (r, vh) => { box.w = p.clientWidth; box.h = p.clientHeight; return through(r, vh); },
+        v => { parts.map(el => move[el.dataset.move](el, v, box)).forEach((t, i) => { parts[i].style.transform = t; }); });
+    });
+
+    // seven strings: scrolling plucks them, and so does the pointer
+    $$('[data-strings]').forEach(svg => {
+      const ps = $$('path', svg), host = svg.closest('.poster'); let amp = 0, ph = 0;
+      const draw = () => ps.forEach((p, i) => {
+        const x = 110 + i * 80, a = amp * Math.sin(ph * (1 + i * .13) + i);
+        p.setAttribute('d', `M${x} -10Q${(x + a).toFixed(1)} ${300 + i * 20} ${x} 710`);
+      });
+      draw();
+      host.addEventListener('pointermove', e => { amp = Math.min(34, amp + Math.abs(e.movementX || 0) * .5); wake(); });
+      scene(host, through, (v, d) => {
+        amp = Math.min(34, amp + Math.abs(d) * 40) * .95; ph += .55;
+        if (amp < .15) amp = 0;
+        draw(); return amp > 0;
+      });
+    });
+
+    // the pill that follows the pointer over a poster
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches && $('.poster')) {
+      const pill = document.createElement('div'); pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true');
+      const lab = document.createElement('b'); pill.append(lab); document.body.append(pill);
+      let x = 0, y = 0, tx = 0, ty = 0, pr = 0, over = null;
+      const go = () => { x += (tx - x) * .22; y += (ty - y) * .22; pill.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; pr = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(go) : 0; };
+      const hit = t => {
+        const p = t && t.closest ? t.closest('.poster') : null;
+        if (p !== over) { over = p; pill.classList.toggle('on', !!p); if (p) lab.textContent = p.dataset.pill; }
+      };
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        const was = over; hit(e.target);
+        tx = Math.min(e.clientX + 16, innerWidth - lab.offsetWidth - 12); ty = e.clientY + 16;
+        if (!was) { x = tx; y = ty; }
+        if ((over || was) && !pr) pr = requestAnimationFrame(go);
+      }, { passive: true });
+      addEventListener('scroll', () => { if (over) hit(document.elementFromPoint(tx - 16, ty - 16)); }, { passive: true });
+      document.addEventListener('pointerleave', () => hit(null));
+    }
+
+    // the ruby scene
+    const mk = $('#make');
+    if (mk) {
+      mk.classList.add('go');
+      const red = $('.make-red', mk), line = $('.make-line', mk), words = $$('.mk', mk), end = $('.make-end', mk), W = words.length;
+      scene(mk, (r, vh) => clamp((vh * .62 - r.top) / (r.height - vh * .38)), p => {
+        const grow = Math.pow(clamp(p / .17), 1.5);
+        red.style.clipPath = `circle(${(grow * 150).toFixed(2)}% at 50% ${(118 - 40 * grow).toFixed(1)}%)`;
+        const inn = smooth(clamp((p - .15) / .05)), out = smooth(clamp((p - .8) / .05));
+        line.style.opacity = (inn * (1 - out)).toFixed(3);
+        line.style.transform = `translate3d(0,${((1 - inn) * 60 - out * 60).toFixed(1)}px,0)`;
+        const f = clamp((p - .19) / .6) * (W - .001), k = Math.min(W - 1, Math.floor(f)), u = f - k;
+        const turn = k < W - 1 ? smooth(clamp((u - .66) / .34)) : 0;           // hold, then roll to the next word
+        words.forEach((w, i) => {
+          const q = i === k ? turn : i === k + 1 ? turn - 1 : null;
+          w.style.opacity = q === null ? 0 : Math.pow(1 - Math.abs(q), 2).toFixed(3);
+          if (q !== null) w.style.transform = `translate3d(0,${(-q * 90).toFixed(1)}%,0) rotateX(${(q * 80).toFixed(1)}deg)`;
+        });
+        const e = smooth(clamp((p - .85) / .06));
+        end.style.opacity = e.toFixed(3); end.style.visibility = e > .02 ? 'visible' : 'hidden';
+        end.style.transform = `translate3d(0,calc(-50% + ${((1 - e) * 60).toFixed(1)}px),0)`;
+      });
+    }
+
+    // medallions
+    const fly = $('[data-fly]');
+    if (fly) {
+      fly.classList.add('fly');
+      const cards = $$('.world', fly), ims = cards.map(c => $('img', c)); let pos = [];
+      scene(fly, (r, vh) => {
+        pos = cards.map((c, i) => [fly.offsetWidth / 2 - (c.offsetLeft - fly.offsetLeft + ims[i].offsetWidth / 2 + 24), Math.min(r.height, vh) * .4 - (c.offsetTop - fly.offsetTop + c.offsetHeight / 2)]);
+        return clamp((vh * .98 - r.top) / (vh * .62));
+      }, v => ims.forEach((im, i) => {
+        const e = 1 - Math.pow(1 - clamp((v - i * .045) / .74), 3), a = (1 - e) * (i % 2 ? 1 : -1);
+        const [dx, dy] = pos[i], sw = Math.sin(e * Math.PI) * 60 * (i % 2 ? 1 : -1);
+        im.style.transform = e >= 1 ? '' : `translate3d(${(dx * (1 - e) + sw).toFixed(1)}px,${(dy * (1 - e) - Math.abs(sw)).toFixed(1)}px,0) rotate(${(a * 200).toFixed(1)}deg) scale(${(.5 + e * .5).toFixed(3)})`;
+        cards[i].style.setProperty('--v', smooth(clamp((v - .42 - i * .045) / .34)).toFixed(3));
+      }));
+    }
+
+    // the paragraph that inks in
+    $$('[data-ink]').forEach(p => {
+      const t = p.textContent.trim().split(/\s+/); p.textContent = '';
+      const ws = t.map((w, i) => { const s = document.createElement('span'); s.className = 'iw'; s.textContent = w; p.append(s, i < t.length - 1 ? ' ' : ''); return s; });
+      scene(p, (r, vh) => clamp((vh * .86 - r.top) / (r.height + vh * .3)), v => ws.forEach((s, i) => s.style.setProperty('--o', (.16 + .84 * clamp(v * (ws.length + 6) - i, 0, 6) / 6).toFixed(2))));
+    });
+
+    // the signature rises out of the page's last line
+    const sg = $('[data-sign]');
+    if (sg) scene(sg.parentElement, (r, vh) => clamp((vh - r.top) / (r.height || 1)), v => {
+      const e = smooth(v); sg.style.transform = `translate3d(0,${((1 - e) * 62).toFixed(2)}%,0)`; sg.style.filter = e > .995 ? 'none' : `blur(${((1 - e) * 16).toFixed(1)}px)`;
+    });
+  }
+
   /* ---------- the flight ---------- */
   const flight = $('#top'), canvas = $('#sky');
   if (!flight || !canvas || !canvas.getContext) return;

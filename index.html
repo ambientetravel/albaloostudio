@@ -67,7 +67,7 @@
   <link rel="icon" href="/assets/icon/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/icon/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=20261225a">
+  <link rel="stylesheet" href="/styles.css?v=20261226a">
 </head>
 <body>
   <a class="skip" href="#worlds">Skip the flight</a>
@@ -162,7 +162,7 @@
         <p class="sub">Everything here is made by the same small team with the same habit: start from a source, build it in code, check it twice. Pick a world.</p>
       </header>
 
-      <div class="worlds">
+      <div class="worlds" data-fly>
         <a class="world" href="/travel/" data-reveal>
           <img src="/assets/img/icon-travel-s.webp" alt="" loading="lazy" width="240" height="240">
           <span class="world-n">01</span>
@@ -202,44 +202,87 @@
       </div>
     </div>
   </section>
-  <section class="sec" id="products">
+  <section class="sec works" id="products">
     <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="tag">Selected work</p>
-        <h2 class="title">Things we <em>have built.</em></h2>
-        <p class="sub">Live travel software, a language app and two games, each with its honest status.</p>
-        <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
+      <header class="works-head">
+        <h2 class="title title-xl">Selected <em>works</em></h2>
+        <div class="works-side" data-reveal>
+          <p class="sub">Live travel sites, a language app, two games, an album and a film, each with its honest status.</p>
+          <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
+        </div>
       </header>
-      <div class="sites">
-        <article class="site" data-reveal>
-          <a class="shot" href="/travel/"><img src="/assets/img/site-cruise24-me.webp" alt="Cruise24.me, a cruise site built by alBaloo Studio" loading="lazy" width="1200" height="750"></a>
-          <div class="site-body">
-            <p class="site-meta"><b>Travel software</b><span>Live</span></p>
-            <h3>Travel sites and engines</h3>
-            <p>Websites, cruise search, enquiry flows and partner widgets for tourism businesses around the world.</p>
-            <a class="site-link" href="/travel/">See the samples <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+      <div class="wall">
+        <div class="wall-col">
+          <article class="work" data-reveal>
+            <a class="poster poster-tall p-paw" href="/games/" data-pill="See the game" aria-label="Persia at War: see the game">
+              <span class="p-art" aria-hidden="true"><b class="p-word">Persia<br>at War</b><span class="p-frieze" data-move="frieze"><img src="/assets/img/paw-unit-immortal.webp" alt="" loading="lazy" width="480" height="650"><img src="/assets/img/paw-unit-parthian.webp" alt="" loading="lazy" width="480" height="650"><img src="/assets/img/paw-unit-sasanian.webp" alt="" loading="lazy" width="480" height="650"><img src="/assets/img/paw-unit-safavid.webp" alt="" loading="lazy" width="480" height="650"></span></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>Persia at War</h3><span>In closed testing</span><p>A draft-and-fight battler on 37 real battles, with sources.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-square p-c24" href="/travel/" data-pill="See the samples" aria-label="Cruise24.me: see the samples">
+              <span class="p-art" aria-hidden="true"><b class="p-word wm">cruise24.me</b><span class="p-win"><img data-move="screen" src="/assets/img/screen-cruise24-me.webp" alt="" loading="lazy" width="1000" height="1688"></span></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>Cruise24.me</h3><span>Live</span><p>A cruise site whose sailings refresh from a daily inventory run.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-tall p-fal" href="/education/" data-pill="See the map" aria-label="FAlingua: see the map">
+              <span class="p-art" aria-hidden="true"><img class="p-map" data-move="map" src="/assets/img/map-kusadasi-long.webp" alt="" loading="lazy" width="840" height="3360"><img class="p-logo" src="/assets/img/logo-falingua.svg" alt="" loading="lazy" width="440" height="150"></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>FAlingua</h3><span>In closed testing</span><p>Learn Persian, Turkish or Italian by travelling a painted city.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-square p-seda" href="/sound/" data-pill="Hear the tracks" aria-label="Karvan-e Seda: hear the tracks">
+              <span class="p-art" aria-hidden="true"><span class="p-arch"><img data-move="drift" src="/assets/img/face-aram.webp" alt="" loading="lazy" width="420" height="420"></span><svg class="p-strings" data-strings viewBox="0 0 700 700" preserveAspectRatio="none"><path/><path/><path/><path/><path/><path/><path/></svg><b class="p-word" lang="fa" dir="rtl">کاروان صدا</b></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>Karvan-e Seda</h3><span>Album in production</span><p>ARAM’s album follows seven Persian instruments along the Silk Road.</p></div>
+          </article>
+        </div>
+        <div class="wall-col wall-col-b">
+          <article class="work" data-reveal>
+            <a class="poster poster-square p-eo" href="/travel/" data-pill="See the samples" aria-label="ExploreOrient.com: see the samples">
+              <span class="p-art" aria-hidden="true"><b class="p-word wm">exploreorient.com</b><span class="p-win"><img data-move="screen" src="/assets/img/screen-exploreorient.webp" alt="" loading="lazy" width="1000" height="2000"></span></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>ExploreOrient.com</h3><span>Live</span><p>Request-based journeys through the Orient, on a quiet editorial site.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-tall p-davan" href="/motion/" data-pill="Watch the films" aria-label="DAVAN: watch the films">
+              <span class="p-art" aria-hidden="true"><video muted loop playsinline preload="none" data-lazy="/assets/film/davan-card-motion-m.mp4" poster="/assets/img/davan-portrait.webp"></video><b class="p-word" data-move="word">DAVAN</b></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>DAVAN</h3><span>Short film to watch</span><p>War drums at running pace, with a short film, The Runner.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-square p-kv" href="/games/" data-pill="See the game" aria-label="Karvansara: see the game">
+              <span class="p-art" aria-hidden="true"><img class="p-pan" data-move="pan" src="/assets/img/kv-han-l.webp" alt="" loading="lazy" width="1600" height="893"><b class="p-word">Karvansara</b></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>Karvansara</h3><span>In closed testing</span><p>A trading game where your family’s house survives 700 years.</p></div>
+          </article>
+          <article class="work" data-reveal>
+            <a class="poster poster-square p-at" href="/travel/" data-pill="See the samples" aria-label="AmbienteTravel.com: see the samples">
+              <span class="p-art" aria-hidden="true"><b class="p-word wm">ambientetravel.com</b><span class="p-win"><img data-move="screen" src="/assets/img/screen-ambientetravel.webp" alt="" loading="lazy" width="1000" height="1984"></span></span>
+              <span class="p-go" aria-hidden="true">→</span>
+            </a>
+            <div class="work-cap"><h3>AmbienteTravel.com</h3><span>Live</span><p>Four travel houses under one roof, for groups and the trade.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <article class="site" data-reveal>
-          <a class="shot" href="/education/"><img src="/assets/img/lingua-pair.svg" alt="FAlingua and LinguaFA logos" loading="lazy" width="1200" height="750"></a>
-          <div class="site-body">
-            <p class="site-meta"><b>FAlingua</b><span>In closed testing</span></p>
-            <h3>Learn a language by travelling its map</h3>
-            <p>Persian, Turkish and Italian along painted city maps.</p>
-            <a class="site-link" href="/education/">About FAlingua <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="site" data-reveal>
-          <a class="shot" href="/games/"><img src="/assets/img/paw-unit-immortal.webp" alt="A Persian Immortal from Persia at War" loading="lazy" width="1200" height="750"></a>
-          <div class="site-body">
-            <p class="site-meta"><b>Persia at War</b><span>In closed testing</span></p>
-            <h3>History you can play, with sources</h3>
-            <p>A draft-and-fight battler on 37 real battles, and Karvansara, a trading game across 700 years.</p>
-            <a class="site-link" href="/games/">Enter the games <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
+  <section class="make" id="make" aria-label="What we build">
+    <div class="make-pin">
+      <div class="make-red" aria-hidden="true"></div>
+      <div class="make-copy">
+        <h2 class="sr">We build booking engines, agent teams, songs, films, games and language apps from code.</h2>
+        <p class="make-line" aria-hidden="true"><span>We build</span><span class="mks"><span class="mk"><img src="/assets/img/icon-travel-s.webp" alt="" loading="lazy" width="240" height="240"><b>booking engines</b></span><span class="mk"><img src="/assets/img/icon-orchestration-s.webp" alt="" loading="lazy" width="240" height="240"><b>agent teams</b></span><span class="mk"><img src="/assets/img/icon-sound-s.webp" alt="" loading="lazy" width="240" height="240"><b>songs</b></span><span class="mk"><img src="/assets/img/icon-motion-s.webp" alt="" loading="lazy" width="240" height="240"><b>films</b></span><span class="mk"><img src="/assets/img/icon-games-s.webp" alt="" loading="lazy" width="240" height="240"><b>games</b></span><span class="mk"><img src="/assets/img/icon-education-s.webp" alt="" loading="lazy" width="240" height="240"><b>language apps</b></span></span><span>from code.</span></p>
+        <p class="make-end"><span>What shall we build for you?</span><a class="btn btn-paper" href="/#order">Start a project</a></p>
       </div>
     </div>
   </section>
@@ -249,7 +292,7 @@
       <header class="sec-head sec-head-c" data-reveal>
         <p class="tag">The alchemy</p>
         <h2 class="title">Why <em>albaloo?</em></h2>
-        <p class="sub sub-c">In Farsi, albaloo is the sour cherry: a ruby fruit that holds the sweet nectar of life and a sharp, awakening bite. It is the taste of duality, the old and the new, the ancient and the modern. That is the studio: ancestral stories and advanced code, harmonised.</p>
+        <p class="sub sub-c ink" data-ink>In Farsi, albaloo is the sour cherry: a ruby fruit that holds the sweet nectar of life and a sharp, awakening bite. It is the taste of duality, the old and the new, the ancient and the modern. That is the studio: ancestral stories and advanced code, harmonised.</p>
       </header>
       <p class="fine-c" data-reveal><a class="chap-link" href="/about/">About the studio <span aria-hidden="true">→</span></a></p>
       <div class="pillars">
@@ -339,7 +382,6 @@
   <footer class="foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a href="/" class="brand"><img src="/assets/img/albaloo-wordmark-b.webp" alt="ALBAloo Studio" width="205" height="84" loading="lazy"></a>
         <p class="foot-line">The sweet sour cherry. Travel software, music, games and learning, built from code.</p>
         <div class="social">
           <a href="https://www.instagram.com/albaloostudio" aria-label="Instagram" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -369,8 +411,9 @@
       </nav>
     </div>
     <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved. <a href="/privacy/">Privacy</a></p>
+    <a class="wrap foot-sign" href="/" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-signature.webp" alt="" width="1632" height="667" loading="lazy" data-sign></a>
   </footer>
 
-  <script src="/script.js?v=20261225a" defer></script>
+  <script src="/script.js?v=20261226a" defer></script>
 </body>
 </html>
