@@ -70,6 +70,11 @@ DOCROOT = "public_html"
 EXIT_TURNED_AWAY = 75      # same code Agent 4 uses: the host answered, or nothing did, not the site
 UNREAD = "unread"          # in place of a hash: this file could not be read over the web
 _turned_away = threading.Event()   # set once, so the other few hundred requests are not made
+# Why files could not be read over the web. They mean different things:
+#   "check"  the host refused this runner (its browser check, 403, 429); visitors are not affected
+#   "silent" no answer at all; this runner blocked or the site down, one runner cannot tell
+#   "error"  the server answered with an error (5xx and the like); visitors see it too
+_why: set[str] = set()
 
 
 class Unread(RuntimeError):
@@ -132,7 +137,7 @@ def live_bytes(rel: str) -> bytes | None:
     the host's browser check answers, or nothing usable does."""
     if _turned_away.is_set():
         raise Unread("this runner was already turned away")
-    why = ""
+    why = kind = ""
     url = SITE + urllib.parse.quote(rel)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
     for _ in range(2):
@@ -144,14 +149,18 @@ def live_bytes(rel: str) -> bytes | None:
             if e.code == 404:
                 return None
             why = f"HTTP {e.code}"
+            kind = "check" if e.code in (403, 429) else "error"
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             why = f"no answer ({e})"
+            kind = "silent"
         else:
             if is_challenge(ctype, b):
+                _why.add("check")
                 _turned_away.set()
                 raise Unread(f"the host's browser check answered for /{rel}")
             return b
-    if why.startswith("no answer"):
+    _why.add(kind)
+    if kind == "silent":
         _turned_away.set()
     raise Unread(f"/{rel}: {why}")
 
@@ -263,6 +272,20 @@ def read_live(rels: list[str], target: str = "", key: str = "") -> tuple[dict[st
     return seen, len(unread)
 
 
+def web_verdict(over_ssh: int) -> list[str]:
+    """What a run says when the files are on the server but were not seen on the site."""
+    if not over_ssh:
+        return []
+    if "error" in _why:
+        return ["::error title=cruise24.me is answering with errors::The files are on the server, but the site "
+                "returned server errors. Visitors probably see them too. Open cruise24.me and check."]
+    if "silent" in _why:
+        return ["::warning title=cruise24.me did not answer::The files are on the server, but the site did not "
+                "answer this runner. Open cruise24.me to make sure it is up. Bing was not notified."]
+    return ["::warning title=Checked on the server, not on the site::GoDaddy turned this runner away. The files "
+            "are on the server. If this happens every night, open cruise24.me and check it."]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ssh", action="store_true", help="upload the changed files and confirm them live")
@@ -352,7 +375,10 @@ def main() -> int:
               f"{len(retire) - sum(1 for r in retire if after[r] is not None)}/{len(retire)} pages retired"
               + (f" ({over_ssh} confirmed on the server's disk over SSH, not over the web)" if over_ssh else ""))
         save_manifest(known)
-        if args.live_urls:
+        for line in web_verdict(over_ssh):
+            print(line)
+        # Never point Bing at a site that may be down.
+        if args.live_urls and not (over_ssh and _why & {"error", "silent"}):
             # Only what was read back: a changed page now live, or a retired page now gone.
             gone = [r for r in retire if after[r] is None]
             urls = [SITE + ("" if r == "index.html" else r) for r in ok + gone if r.endswith(".html")]
@@ -361,7 +387,7 @@ def main() -> int:
         if bad:
             print("NOT live after upload: " + ", ".join(bad[:10]))
             return 1
-        return 0
+        return 1 if over_ssh and "error" in _why else 0
 
     save_manifest(known)
     return 0
@@ -390,6 +416,7 @@ def selftest() -> int:
     def web(answer):
         calls.clear()
         _turned_away.clear()
+        _why.clear()
 
         def opened(req, timeout=0):
             calls.append(req.full_url)
@@ -429,6 +456,10 @@ def selftest() -> int:
                 ok("no answer: read from the server too", read_live(names, "t", "k") == (want, 3))
             with web(lambda u: urllib.error.HTTPError(u, 503, "busy", {}, None)):
                 ok("HTTP 503 is not 'not there'", live_hash("a.html") == UNREAD)
+                ok("HTTP 503 is reported as the site failing", web_verdict(1)[0].startswith("::error"))
+            with web(lambda u: urllib.error.HTTPError(u, 403, "no", {}, None)):
+                live_hash("a.html")
+                ok("HTTP 403 is this runner refused: a warning", _why == {"check"} and web_verdict(1)[0].startswith("::warning"))
             for what, answer in (("browser check", Resp(challenge)), ("no answer", urllib.error.URLError("x"))):
                 with web(lambda u: answer):
                     try:
@@ -439,6 +470,7 @@ def selftest() -> int:
             with web(lambda u: Resp(challenge)):
                 ok("nothing on the server yet: an empty answer, not an error", server_hashes(["nope.html"], "t", "k") == {"nope.html": None})
     _turned_away.clear()
+    _why.clear()
     # None of our own finished pages may look like the check (redirect stubs and the embed may; see is_challenge).
     odd = [p.relative_to(HERE).as_posix() for p in build_bundle.deployable()
            if p.suffix == ".html" and p.parent.name in ("journeys", "guides") and is_challenge("text/html", p.read_bytes())]
