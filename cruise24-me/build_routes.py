@@ -108,7 +108,7 @@ def fares_note(ss) -> str:
     basis = sorted({s["priceBasis"] for s in ss if s.get("priceBasis")})
     asof = sorted({s["asOf"] for s in ss if s.get("asOf")})
     when = "" if not asof else (f" Read between {g.fmt_date(asof[0])} and {g.fmt_date(asof[-1])}." if asof[0] != asof[-1] else f" Read on {g.fmt_date(asof[0])}.")
-    return f'<p class="fine">{g.esc("; ".join(basis))}.{when} Each date opens its own page with the ports, the ship and the visa rule. We confirm the live fare and cabin with the line before you commit.</p>'
+    return f'<p class="fine">{g.esc("; ".join(basis))}.{when} Each date opens its own page with the ports and the ship. We confirm the live fare and cabin with the line before you commit.</p>'
 
 
 def route_page(r, routes, guide_links, page_fn, euro) -> str:
@@ -145,7 +145,7 @@ def route_page(r, routes, guide_links, page_fn, euro) -> str:
     span = years(ss)
     title = f"{name}{' ' + span if span else ''}" + (f", from {euro(price)}" if price else "") + " · Cruise24"
     desc = (f"{name}: {count}, {nights_txt(ss)}, with {lines}." + (f" From {euro(price)} per person." if price else "")
-            + " Every date and fare, the ports on the way and the visa rule.")
+            + " Every date and fare, and the ports on the way.")
     return page_fn(slug=r["path"], base="../", title=title, desc=desc, body=body,
                    name=name, crumbs=[("Cruise routes", "routes.html")], items=[s["url"] for s in ss])
 
@@ -161,7 +161,7 @@ def index_page(routes, guide_entries, page_fn, euro) -> str:
     guides = "".join(f'<li><a href="{g.esc(u)}">{g.esc(t)}</a></li>' for u, t in guide_entries)
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
   <div class="wrap"><span class="kicker">Cruise routes</span><h1>Cruises by route</h1>
-  <p>{len(routes)} routes in our inventory, from first port to last. Each page lists every departure with its fare, the ports on the way and the visa rule.</p></div>
+  <p>{len(routes)} routes in our inventory, from first port to last. Each page lists every departure with its fare and the ports on the way.</p></div>
 </section>
 <section class="section light" style="padding-top:40px"><div class="wrap routes-index">
   <h2 class="h-sub" style="margin-top:0">Route guides</h2><ul class="ticks routes-list">{guides}</ul>
@@ -171,7 +171,7 @@ def index_page(routes, guide_entries, page_fn, euro) -> str:
 </div></section>
 '''
     return page_fn(slug="routes.html", title="Cruises by route: every departure and fare · Cruise24",
-                   desc=f"{len(routes)} cruise routes, from Barcelona to Rome to round trips from Athens. Every departure with its fare, ports and visa rule.",
+                   desc=f"{len(routes)} cruise routes, from Barcelona to Rome to round trips from Athens. Every departure with its fare and ports.",
                    body=body)
 
 

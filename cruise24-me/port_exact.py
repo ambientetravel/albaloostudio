@@ -127,6 +127,8 @@ BY_ROUTE = {
 
 # Source spellings a reader would trip over.
 SPELLING = {
+    "Konstanza, Cernavoda": "Constanta, Cernavoda",
+    "Cruise in the Antarctica": "Cruising in Antarctica",
     "Pirau": "Piran", "Sendal": "Sendai", "Parakas": "Paracas", "Dun Lagohaire": "Dún Laoghaire", "FALMOUTH": "Falmouth", "robe": "Robe",
     "Hongkong": "Hong Kong", "Capetown": "Cape Town", "Inchon, Seoul": "Incheon (Seoul)", "Cos": "Kos", "Salmon Islands": "Solomon Islands",
     "Örö Iceland": "Örö", "Garibaldi Clacier": "Garibaldi Glacier", "Saguennay": "Saguenay", "Machu Pichu": "Machu Picchu",

@@ -1,7 +1,7 @@
 /* Cruise24 journeys: search, filter, sort and page through every sailing on journeys.html.
    The first cards are plain HTML (crawlers, no-JS). With JS, the full list comes from
    data/journeys-index.json and is shown 24 at a time. The choices travel in the hash,
-   "<area>.<month>[.<line>][.v-<visa>][.t-<river|sea>][.b-<max fare>][.n-<nights>][.s-<sort>][.q-<text>]"
+   "<area>.<month>[.<line>][.v-<visa>][.t-<style>][.b-<low>-<high fare>][.n-<nights>][.s-<sort>][.q-<text>]"
    (e.g. #greece.2027-05, #all.any.silversea, #all.any.any.v-n), so a filtered list can be sent on. */
 (function () {
   var grid = document.getElementById('jgrid');
@@ -25,7 +25,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function euro(n) { return '€' + Number(n).toLocaleString('en-GB'); }
   function day(iso) { var p = iso.split('-'); return (+p[2]) + ' ' + MON[+p[1] - 1] + ' ' + p[0]; }
-  var CHIP = { o: 'Schengen ports only', s: 'Schengen rules', u: 'US visa or ESTA', su: 'Schengen and US rules', n: 'No Schengen port', v: 'Visa-free on arrival' };
+  var STYLE = {}; [].forEach.call(f.kind.options, function (o) { STYLE[o.value] = o.textContent; });
   var HEART = (document.querySelector('.save svg') || {}).outerHTML || '';
   function card(r) {
     var when = r.d ? 'Next departure ' + day(r.d) : 'Departure dates on request';
@@ -36,7 +36,7 @@
       (r.i ? '<img src="' + esc(r.i) + '" alt="" loading="lazy">' : '<div class="noimg"></div>') +
       '<div class="jc-body"><small>' + esc(r.l) + ' · ' + esc(r.s.join(' or ')) + '</small><h3>' + esc(r.t) + '</h3>' +
       '<p class="jc-route">' + esc(r.r.join(' · ')) + '</p><div class="jc-chips">' +
-      (CHIP[r.v] ? '<span class="chip v-' + r.v + '">' + CHIP[r.v] + '</span>' : '') + '</div>' +
+      (STYLE[r.o] ? '<span class="chip">' + STYLE[r.o] + '</span>' : '') + '</div>' +
       '<div class="jc-foot"><span>' + r.n + ' nights<br><em>' + esc(when) + moreDates + '</em></span>' + price + '</div></div></a>' +
       '<button class="save" type="button" data-save="' + esc(r.id) + '" aria-pressed="false" aria-label="Save ' + esc(r.t) + ' to your shortlist">' + HEART + '</button></article>';
   }
@@ -51,7 +51,7 @@
     set('area', plain[0]); set('month', plain[1]); set('line', plain[2]);
     Object.keys(TOK).forEach(function (k) { set(TOK[k], got[k]); });
     try { f.q.value = got.q ? decodeURIComponent(got.q) : ''; } catch (e) { f.q.value = ''; }
-    if (f.kind.value || f.budget.value || f.nights.value || f.line.value) openAdv(true);
+    if (f.visa.value || f.budget.value || f.nights.value || f.line.value) openAdv(true);
   }
   function writeHash() {
     var tail = Object.keys(TOK).filter(function (k) { var v = f[TOK[k]].value; return v && v !== 'focus'; })
@@ -63,7 +63,7 @@
   }
   function filter() {
     var a = f.area.value, mo = f.month.value, ln = f.line.value, nr = f.nights.value, lo = 0, hi = 999;
-    var vi = f.visa.value, kd = f.kind.value, max = +f.budget.value || 0;
+    var vi = f.visa.value, kd = f.kind.value, fare = f.budget.value.split('-'), min = +fare[0] || 0, max = +fare[1] || 0;
     var words = fold(f.q.value).split(/[\s,]+/).filter(Boolean);
     if (nr) { lo = +nr.split('-')[0]; hi = +nr.split('-')[1]; }
     list = all.filter(function (r) {
@@ -71,13 +71,13 @@
              (!mo || (mo === 'request' ? !r.m.length : r.m.indexOf(mo) > -1)) &&
              (!ln || r.k === ln) && r.n >= lo && r.n <= hi &&
              (!vi || (vi === 'o' ? r.v === 'o' : vi === 'n' ? /^[nuv]$/.test(r.v) : vi === 'x' ? /^[nv]$/.test(r.v) : r.v.indexOf('u') > -1)) &&
-             (!kd || (kd === 'river') === (r.o === 'r')) && (!max || (r.p && r.p <= max)) &&
+             (!kd || r.o === kd) && (!max || (r.p && r.p >= min && r.p <= max)) &&
              words.every(function (w) { return r.x.indexOf(w) > -1; });
     });
     var key = f.sort.value, D = function (r) { return r.d || '9999'; }, P = function (r) { return r.p || 1e9; };
     list.sort(function (x, y) {
       if (key === 'price') return P(x) - P(y);
-      if (key === 'night') return P(x) / x.n - P(y) / y.n;
+      if (key === 'top') return (y.p || 0) - (x.p || 0);
       if (key === 'date') return D(x) < D(y) ? -1 : D(x) > D(y) ? 1 : P(x) - P(y);
       return ((y.f || 0) - (x.f || 0)) || (D(x) < D(y) ? -1 : D(x) > D(y) ? 1 : P(x) - P(y));
     });

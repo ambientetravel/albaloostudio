@@ -26,13 +26,12 @@
         return '<th scope="col">' + (r.i ? '<img src="' + esc(r.i) + '" alt="">' : '') + '<a href="' + esc(r.u) + '">' + esc(r.t) + '</a>' +
           '<button class="save wide" type="button" data-save="' + esc(r.id) + '"><span></span></button></th>'; }).join('') + '</tr></thead><tbody>' +
       row('Fare from', list, function (r) { return r.p ? '<b class="eur" data-eur="' + r.p + '">' + euro(r.p) + '</b>' : 'On request'; }) +
-      row('Per night', list, function (r) { var n = Math.round(r.p / r.n); return r.p ? '<span class="eur" data-eur="' + n + '">' + euro(n) + '</span>' : ''; }) +
       row('Nights', list, function (r) { return r.n; }) +
       row('Departures', list, function (r) { var a = r.ds.filter(function (d) { return d >= C24Today; }); return !r.ds.length ? 'On request' : !a.length ? 'All have sailed' : a.slice(0, 4).map(day).join('<br>') + (a.length > 4 ? '<br>+' + (a.length - 4) + ' more' : ''); }) +
       row('Line and ship', list, function (r) { return esc(r.l) + '<br>' + esc(r.s.join(' or ')); }) +
-      row('Visa', list, function (r) { return '<a href="' + esc(r.u) + '#visa">' + VISA[r.v] + '</a>'; }) +
       row('Countries', list, function (r) { return esc(r.c.map(function (c) { return names[c]; }).join(', ')); }) +
-      row('Ports in order', list, function (r) { return esc(r.r.join(' · ')); }) + '</tbody>';
+      row('Ports in order', list, function (r) { return esc(r.r.join(' · ')); }) +
+      row('Entry rules', list, function (r) { return '<a href="' + esc(r.u) + '#visa">' + VISA[r.v] + '</a>'; }) + '</tbody>';
     C24.paintMoney(table); C24.paintSaved(table);
     var link = location.origin + location.pathname + '#' + list.map(function (r) { return r.id; }).join(',');
     $('sl-wa').href = 'https://wa.me/?text=' + encodeURIComponent('Cruises to look at:\n' + list.map(function (r) { return '• ' + r.t + ', ' + r.n + ' nights, ' + r.l + (r.p ? ', from ' + euro(r.p) : ''); }).join('\n') + '\n' + link);

@@ -312,6 +312,22 @@ and what does it cost.*
 **Not done:** no WhatsApp number exists for cruise24.me, so the WhatsApp button only shares a list.
 No sailing in the inventory calls at a Persian Gulf port; AROYA, MSC and Celestyal are on request.
 
+## Repositioned as high-end (26 Dec 2026, same day)
+
+Alireza: *visa is not an issue in this brand, it is more high end.* So the ship leads and visa is a
+footnote. This overrides the visa-first and lowest-fare parts of the section above.
+
+- **Home**: styles of travel, six selected voyages, what the Explora fare holds, destinations,
+  lines, private voyages, the planner. No "lowest fare", no visa section.
+- **Styles** (`build_styles.py`): all-suite, yacht, sail, expedition, river. `style_of()` places every
+  sailing in one. Each has a search page (`all-suite-cruises.html`, `luxury-yacht-cruises.html`,
+  `sailing-ship-cruises.html`, `luxury-expedition-cruises.html`, `luxury-river-cruises.html`).
+- **Selected voyages** leave out any fare above twice what the same ship usually costs per night.
+- **Visa**: last filter on journeys.html ("Entry rules"), "Entry formalities" at the end of a sailing
+  page, the two guides, one footer link. The rules themselves did not change and must stay right.
+- **Form**: the passport field is gone everywhere. Phone stays, optional.
+- **Footer**: the mark without the "excellent cruise deals" line, which argues against the brand.
+
 ## Session routing
 
 `.claude/session-routing.json` now routes **cruise24.me** to this session

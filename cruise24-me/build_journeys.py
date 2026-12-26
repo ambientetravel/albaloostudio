@@ -36,6 +36,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_styles  # noqa: E402  (one page per style of travel)
 import build_home  # noqa: E402  (the live parts of the home page and the shortlist page)
 import port_exact  # noqa: E402  (ports checked by hand; they win)
 import port_countries  # noqa: E402  (the wider port -> country rules)
@@ -575,11 +576,9 @@ def index_record(s) -> dict:
     ports = list(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea"))
     rec = {"id": s["id"], "u": s["url"], "t": s["title"], "l": s["line"], "k": s["lineKey"], "s": s["ships"], "n": s["nights"],
            "d": dep, "dc": len(s["departures"]), "ds": dates_of(s), "p": s["priceFrom"], "a": s["areas"], "m": s["months"],
-           "c": s["countries"], "g": s["region"], "v": visa_group(s), "i": s.get("image"), "r": ports}
+           "c": s["countries"], "g": s["region"], "o": build_styles.style_of(s), "v": visa_group(s), "i": s.get("image"), "r": ports}
     if s["focus"]:
         rec["f"] = 1
-    if s.get("kind") == "RIVER":
-        rec["o"] = "r"
     return rec
 
 
@@ -608,14 +607,13 @@ def card(s) -> str:
     dep = open_deps[0]["date"] if open_deps else (s["departures"][0]["date"] if s["departures"] else None)
     when = (f"Next departure {date.fromisoformat(dep).strftime('%-d %b %Y')}" if dep else "Departure dates on request")
     more = f" · {len(s['departures'])} dates" if len(s["departures"]) > 1 else ""
-    vg = visa_group(s)
     ship = " or ".join(s["ships"])
     return (f'<article class="jcard2" data-dates="{" ".join(dates_of(s))}"><a class="jc-link" href="{esc(s["url"])}">'
             + (f'<img src="{esc(s["image"])}" alt="" loading="lazy">' if s.get("image") else '<div class="noimg"></div>') +
             f'<div class="jc-body"><small>{esc(s["line"])} · {esc(ship)}</small>'
             f'<h3>{esc(s["title"])}</h3>'
             f'<p class="jc-route">{esc(" · ".join(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea")))}</p>'
-            f'<div class="jc-chips">' + (f'<span class="chip v-{vg}">{VISA_CHIP[vg]}</span>' if vg in VISA_CHIP else "") + '</div>'
+            f'<div class="jc-chips">' + f'<span class="chip">{build_styles.STYLES[build_styles.style_of(s)]["name"]}</span></div>'
             f'<div class="jc-foot"><span>{s["nights"]} nights<br><em class="jc-when">{esc(when)}{more}</em></span>'
             + (f'<span class="jc-price">from <b class="eur" data-eur="{s["priceFrom"]}">{euro(s["priceFrom"])}</b><em>per person</em></span>' if s["priceFrom"] else '<span class="jc-price"><b style="font-size:1rem">Fare on request</b></span>')
             + f'</div></div></a>{save_button(s)}</article>')
@@ -647,8 +645,8 @@ def listing(sailings, head, nav, foot) -> str:
     lines = Counter(s["line"] for s in sailings)
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
   <img src="{esc(m("Thumbnail-Vertical.jpg"))}" alt="" loading="eager">
-  <div class="wrap"><span class="kicker">Journeys</span><h1>Sailings you can book</h1>
-  <p>{len(sailings):,} sailings on {len({s["line"] for s in sailings})} small-ship and luxury lines. {n_focus} call in Türkiye, Greece or Italy, and those come first. Or browse <a href="routes.html" style="border-bottom:1px solid var(--brass)">cruises by route</a>.</p></div>
+  <div class="wrap"><span class="kicker">Journeys</span><h1>Find your voyage</h1>
+  <p>{len(sailings):,} sailings on {len({s["line"] for s in sailings})} luxury and small-ship lines. {n_focus} call in Türkiye, Greece or Italy, and those come first. Or browse <a href="routes.html" style="border-bottom:1px solid var(--brass)">cruises by route</a>.</p></div>
 </section>
 <section class="section light" style="padding-top:28px">
   <div class="wrap">
@@ -656,16 +654,16 @@ def listing(sailings, head, nav, foot) -> str:
       <label class="wide">Port, country or ship <input id="f-q" type="search" placeholder="Santorini, Japan, Scenic Opal…" autocomplete="off"></label>
       <label>Where <select id="f-area"><option value="">Anywhere</option>{area_opts}</select></label>
       <label>When <select id="f-month"><option value="">Any time</option>{month_opts}<option value="request">Dates on request</option></select></label>
-      <label>Visa <select id="f-visa"><option value="">Any route</option><option value="o">Schengen ports only</option><option value="n">No Schengen port</option><option value="x">No Schengen or US port</option><option value="u">With a US port</option></select></label>
+      <label>Style <select id="f-kind"><option value="">Any style</option>{"".join(f'<option value="{k}">{v["name"]}</option>' for k, v in build_styles.STYLES.items())}</select></label>
       <button class="btn adv-toggle" id="f-adv" type="button" aria-expanded="false" aria-controls="filters">More filters</button>
-      <label class="adv">Ocean or river <select id="f-kind"><option value="">Both</option><option value="sea">Ocean</option><option value="river">River</option></select></label>
-      <label class="adv">Fare per person <select id="f-budget"><option value="">Any fare</option><option value="3000">Up to €3,000</option><option value="5000">Up to €5,000</option><option value="8000">Up to €8,000</option><option value="12000">Up to €12,000</option></select></label>
+      <label class="adv">Fare per person <select id="f-budget"><option value="">Any fare</option><option value="0-5000">Up to €5,000</option><option value="5000-10000">€5,000 to €10,000</option><option value="10000-20000">€10,000 to €20,000</option><option value="20000-9999999">€20,000 and more</option></select></label>
       <label class="adv">Length <select id="f-nights"><option value="">Any length</option><option value="0-5">Up to 5 nights</option><option value="6-8">6 to 8 nights</option><option value="9-14">9 to 14 nights</option><option value="15-999">15 nights or more</option></select></label>
       <label class="adv">Line <select id="f-line"><option value="">All lines</option>{"".join(f'<option value="{k}">{esc(v)}</option>' for k, v in sorted(dict((s["lineKey"], s["line"]) for s in sailings).items(), key=lambda kv: kv[1]))}</select></label>
+      <label class="adv">Entry rules <select id="f-visa"><option value="">Any route</option><option value="o">Schengen ports only</option><option value="n">No Schengen port</option><option value="x">No Schengen or US port</option><option value="u">With a US port</option></select></label>
     </form>
     <div class="fbar"><p class="fcount" id="fcount" aria-live="polite">{len(sailings)} sailings</p>
       <button class="linkbtn" id="fclear" type="button" hidden>Clear filters</button>
-      <label class="fsort">Sort <select id="f-sort"><option value="focus">Türkiye, Greece, Italy first</option><option value="date">Soonest departure</option><option value="price">Lowest fare</option><option value="night">Lowest fare per night</option></select></label></div>
+      <label class="fsort">Sort <select id="f-sort"><option value="focus">Türkiye, Greece, Italy first</option><option value="date">Soonest departure</option><option value="price">Fare, low to high</option><option value="top">Fare, high to low</option></select></label></div>
     <p class="fine fvisa" id="fvisa" hidden></p>
     <div class="jgrid2" id="jgrid" data-index="data/journeys-index.json">
 {chr(10).join(card(s) for s in sailings[:STATIC_CARDS])}
@@ -718,16 +716,14 @@ def detail(s, head, nav, foot) -> str:
                    '</ul></div><div><h3 style="font-size:1.1rem">Not included</h3><ul class="ticks">' + "".join(f"<li>{esc(x)}</li>" for x in s.get("notIncluded", [])) + "</ul></div></div>")
         shipnote = f'<div class="yachts">{imgs}</div><p>Variety Cruises: small ships of 50 to 72 guests. {esc(which)}</p>{inc}' + ("" if inc else "<p>Inclusions are confirmed with your quote.</p>")
     # data-quality flags go to data/data-checks.json, never into public HTML
-    vg = visa_group(s)
+    st = build_styles.STYLES[build_styles.style_of(s)]
     ports = list(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea"))
     names = [re.sub(r"^the ", "", COUNTRY[c]) for c in s["countries"]]
-    facts = [("Nights", str(s["nights"])), ("Ports", str(len(ports))),
+    facts = [("Style", st["name"]), ("Nights", str(s["nights"])), ("Ports", str(len(ports))),
              ("Countries", str(len(names)) if len(names) > 3 else ", ".join(names))]
     if s["priceFrom"]:
-        facts.append(("Per night, from", fare_tag(round(s["priceFrom"] / s["nights"]))))
-    if vg in VISA_CHIP:
-        facts.append(("Visa", f'<a href="{esc(s["url"])}#visa">{VISA_CHIP[vg]}</a>'))
-    factbar = "".join(f"<div><dt>{k}</dt><dd>{v if k in ('Visa', 'Per night, from') else esc(v)}</dd></div>" for k, v in facts if v)
+        facts.append(("From, per person", fare_tag(s["priceFrom"])))
+    factbar = "".join(f"<div><dt>{k}</dt><dd>{v if k == 'From, per person' else esc(v)}</dd></div>" for k, v in facts if v)
     open_deps = [d for d in s["departures"] if not d.get("soldOut")]
     dep_opts = "".join(f'<option data-date="{d["date"]}">{date.fromisoformat(d["date"]).strftime("%-d %B %Y")}</option>' for d in open_deps)
     when_field = (f'<label class="full">Departure <select name="when">{dep_opts}{"<option>Not sure yet</option>" if len(open_deps) > 1 else ""}<option>Another date</option></select></label>'
@@ -744,10 +740,10 @@ def detail(s, head, nav, foot) -> str:
   <div>
     <span class="kicker">The route</span>
     {itin}
-    <h2 class="h-sub" id="visa">Visa</h2>
-    <ul class="ticks">{"".join(f"<li>{esc(v)}</li>" for v in s["visa"])}</ul>
     <h2 class="h-sub">The ship</h2>
     {shipnote}
+    <h2 class="h-sub" id="visa">Entry formalities</h2>
+    <ul class="ticks small">{"".join(f"<li>{esc(v)}</li>" for v in s["visa"])}</ul>
   </div>
   <aside class="farebox">
     <span class="kicker">Fares</span>
@@ -759,8 +755,8 @@ def detail(s, head, nav, foot) -> str:
   </aside>
 </div></section>
 <section class="section ask" id="ask"><div class="wrap request">
-  <div><span class="kicker">Ask about this sailing</span><h2>Is it still free, and does your visa cover it?</h2>
-  <p class="lede">Send your dates and your passport. We check the cabin and the final fare with the line, and the entry rules for every port, and write back within one working day. Nothing to pay until you say yes.</p>
+  <div><span class="kicker">Ask about this sailing</span><h2>Which suite would you like?</h2>
+  <p class="lede">Tell us how you like to travel. A named planner checks which suites and cabins are still free, what the fare includes and the final price, and writes back within one working day. Nothing to pay until you say yes.</p>
   <p class="contact-note">Rather write or call? <a href="mailto:res@cruise24.me?subject={esc(quote(f"{s['title']}, {ship}, ref {s['id']}"))}">res@cruise24.me</a> · <a href="tel:+4926649931821">+49 (0) 2664 9931 821</a></p></div>
   <form class="form" action="api/enquiry.php" method="post" data-enquiry>
     <input type="hidden" name="sailing" value="{esc(s["id"])}">
@@ -770,8 +766,7 @@ def detail(s, head, nav, foot) -> str:
     {when_field}
     <label>Travellers <select name="pax"><option>2</option><option>1</option><option>3</option><option>4</option><option>5+</option></select></label>
     <label>Phone or WhatsApp (optional) <input type="tel" name="phone" autocomplete="tel"></label>
-    <label class="full">Passports, and any visa or residence permit you hold (optional) <input type="text" name="passport" placeholder="e.g. Indian passport, UAE resident, no Schengen visa yet"></label>
-    <label class="full">Anything we should know (optional) <textarea name="notes" placeholder="Cabin type, children's ages, a birthday, a wheelchair"></textarea></label>
+    <label class="full">Anything we should know (optional) <textarea name="notes" placeholder="The suite you have in mind, an anniversary, a favourite wine"></textarea></label>
     {HONEYPOT}
     <button class="btn solid full" type="submit">Send request</button>
     <p class="note" role="status" aria-live="polite">No payment now. We check capacity and the final fare with the line before you commit.</p>
@@ -795,7 +790,7 @@ def sailing_desc(s) -> str:
     when = "" if not ds else (f", {date.fromisoformat(ds[0]).strftime('%-d %b %Y')}" if len(ds) == 1
                               else f", {len(ds)} departures from {date.fromisoformat(ds[0]).strftime('%-d %b %Y')}")
     fare = f" From {euro(s['priceFrom'])} per person." if s["priceFrom"] else ""
-    return f"{who}: {way}, {s['nights']} nights{when}.{fare} The ports in order, every fare and the visa rule."
+    return f"{who}: {way}, {s['nights']} nights{when}.{fare} The ports in order and every fare."
 
 
 def sailing_ld(s) -> dict:
@@ -944,6 +939,8 @@ def main() -> int:
     out.update(route_files)
     SIMILAR.clear()
     SIMILAR.update(similar(sailings))
+    style_files = build_styles.build(sys.modules[__name__], sailings, lambda **kw: page(head, nav, foot, **kw), build_home.voyage_card)
+    out.update(style_files)
     out["index.html"] = build_home.home(sys.modules[__name__], (HERE / "index.html").read_text(encoding="utf-8"), sailings)
     out["shortlist.html"] = build_home.shortlist(sys.modules[__name__], sailings, lambda **kw: page(head, nav, foot, **kw))
     # ships.html and itineraries.html are redirects now (to lines.html#ships, destinations.html#itineraries)
@@ -954,7 +951,7 @@ def main() -> int:
     # daily rebuild, stamping every URL with today would tell search engines all 1,700 changed.
     built = {"", "journeys.html", "destinations.html", "ports.html"}
     entries = [(f"https://cruise24.me/{p}", TODAY if p in built else None) for p in static] + \
-              [(f"https://cruise24.me/{g}", TODAY) for g in sorted(guide_files)] + \
+              [(f"https://cruise24.me/{g}", TODAY) for g in [*style_files, *sorted(guide_files)]] + \
               [("https://cruise24.me/routes.html", TODAY)] + sorted((f"https://cruise24.me/{r}", m) for r, m in route_mod.items()) + \
               [(f"https://cruise24.me/{s['url']}", s.get("asOf")) for s in sailings]
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

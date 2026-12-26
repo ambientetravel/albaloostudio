@@ -39,6 +39,7 @@ on:
       - "cruise24-me/build_guides.py"
       - "cruise24-me/build_routes.py"
       - "cruise24-me/build_home.py"
+      - "cruise24-me/build_styles.py"
       - "cruise24-me/port_exact.py"
       - "cruise24-me/port_countries.py"
       - "cruise24-me/sync/fx_sync.py"
@@ -151,7 +152,7 @@ jobs:
           # What the sync produced (kept across a retry) and what the build regenerates
           # from it (rebuilt on a retry, so a hand edit pushed meanwhile is never undone).
           kept="data/fx.json data/sources sync/state.json sync/last-report.json media/cruisehost deploy"
-          built="index.html shortlist.html journeys.html destinations.html ports.html sitemap.xml data/data-checks.json offer.json guides guides.html routes routes.html"
+          built="index.html shortlist.html all-suite-cruises.html luxury-yacht-cruises.html sailing-ship-cruises.html luxury-expedition-cruises.html luxury-river-cruises.html journeys.html destinations.html ports.html sitemap.xml data/data-checks.json offer.json guides guides.html routes routes.html"
           msg="cruise24.me inventory: $(python3 -c "import json;r=json.load(open('sync/last-report.json'));print(r['ran'], r['mode'], '-', r['updated'], 'updated,', r['new'], 'new,', r['expired'], 'expired,', r.get('stale', 0), 'stale')")"
           save="$RUNNER_TEMP/kept"
           present() { for f in "$@"; do [ -e "$f" ] && echo "$f"; done; }

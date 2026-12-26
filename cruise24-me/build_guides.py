@@ -270,7 +270,7 @@ def form(where: str, topic: str) -> str:
     <label class="full">Anything we should know <textarea name="notes" placeholder="Passports on board, a birthday, a wheelchair">{esc(topic)}: </textarea></label>
     <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="c24_nb" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>
       <button class="btn solid full" type="submit">Send request</button>
-    <p class="note" role="status" aria-live="polite">No payment now. We check capacity, the final fare and the visa position for your passport with the line before you commit.</p>
+    <p class="note" role="status" aria-live="polite">No payment now. We check the suite and the final fare with the line before you commit.</p>
   </form>'''
 
 
@@ -318,7 +318,7 @@ def visa_block(ss) -> str:
         texts[t] += 1
         label[t] = visa_short(s)
     items = "".join(f"<li><b>{esc(label[t])}</b>: {esc(t)} <span class=\"fine\">({n} of {len(ss)} itineraries)</span></li>" for t, n in texts.most_common())
-    return (f'<h2 class="h-sub">Visa on this route</h2><p>The rule follows the ports, not where you board: one call in a Schengen '
+    return (f'<h2 class="h-sub">Entry formalities</h2><p>The rule follows the ports, not where you board: one call in a Schengen '
             f'country puts the whole cruise under Schengen rules. Your residence visa does not change this; your passport does.</p>'
             f'<ul class="ticks">{items}</ul>')
 
@@ -435,12 +435,12 @@ def residence_page(sailings, page_fn) -> str:
 def hub_page(entries, page_fn) -> str:
     items = "".join(f'<li><a href="guides/{esc(slug)}.html">{esc(title)}</a> <span class="fine">· {n} itineraries</span></li>' for slug, title, n in entries)
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
-  <div class="wrap"><span class="kicker">Guides</span><h1>Route and visa guides</h1>
-  <p>What a route is, who sails it, every departure in our inventory and the visa rule that applies. Rebuilt every night from the same inventory as the sailing pages.</p></div>
+  <div class="wrap"><span class="kicker">Guides</span><h1>Route guides</h1>
+  <p>What a route is, who sails it, every departure in our inventory. Rebuilt every night from the same inventory as the sailing pages.</p></div>
 </section>
 <section class="section light" style="padding-top:40px"><div class="wrap"><ul class="ticks">{items}</ul></div></section>
 '''
-    return page_fn(slug="guides.html", title="Route and visa guides · Cruise24",
+    return page_fn(slug="guides.html", title="Route guides · Cruise24",
                    desc="Route guides for the Rhine, Danube, Adriatic, Aegean, Cape Verde and Cape Horn, and visa guides for GCC residents.", body=body)
 
 
