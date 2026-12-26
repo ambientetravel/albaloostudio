@@ -4,6 +4,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav = $('#nav'), burger = $('#burger');
   burger && burger.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', o); });
+  const shut = back => { if (!nav || !nav.classList.contains('is-open')) return; nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', false); if (back) burger.focus(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
+  nav && nav.addEventListener('click', e => { if (e.target.closest('a')) shut(); });
 
   /* ---------- hero ----------
      The homepage camera move and every scroll-told section live in story.js. If the
@@ -33,8 +36,8 @@
 
   /* ---------- Persian text, folded for matching ----------
      Arabic ي/ك, hamza forms, diacritics, half-space or none, Persian or Latin digits:
-     a reader types any of them and means the same word. */
-  const fold = t => String(t || '').toLowerCase().normalize('NFKC').replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/ي|ى|ئ/g, 'ی').replace(/ك/g, 'ک').replace(/ۀ|ة/g, 'ه').replace(/أ|إ|آ|ٱ/g, 'ا').replace(/ؤ/g, 'و')
+     a reader types any of them and means the same word. Kuşadası is also kusadasi. */
+  const fold = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g, '').replace(/ı/g, 'i').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ەة]/g, 'ه').replace(/ٱ/g, 'ا')
     .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u200c\u200e\u200f\-–·،؛:()«»]/g, ' ').replace(/\s+/g, ' ').trim();
   const words = q => fold(q).split(' ').filter(Boolean);
   const has = (text, ws) => { const t = fold(text), j = t.replace(/ /g, ''); return ws.every(w => t.includes(w) || j.includes(w)); };

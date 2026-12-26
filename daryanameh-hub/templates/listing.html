@@ -9,7 +9,7 @@
   <p class="lede">{{ coll.lede }}</p>
   <input class="filter" type="search" placeholder="فیلتر…" data-filter="#list" aria-label="فیلتر">
 </div></header>
-<section class="sec sec--tight"><div class="wrap"><div class="sgrid" id="list">
+<section class="sec sec--tight"><div class="wrap"><h2 class="vh">همهٔ مدخل‌ها</h2><div class="sgrid" id="list">
 {% for x in stories %}<div class="sgrid__cell" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">{{ S.card(x, 'std', loop.index0 % 3) }}{% if x.visa %}<span class="pill pill--{{ 'free' if 'بدون ویزا' in x.visa else ('schengen' if 'شینگن' in x.visa else 'easy') }}">{{ x.visa }}</span>{% endif %}</div>{% endfor %}
 </div></div></section>
 {% if oceans %}{% include "_oceans.html" %}{% endif %}

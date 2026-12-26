@@ -30,6 +30,7 @@ import argparse, datetime, html, json, re, shutil, subprocess, sys
 from email.utils import format_datetime
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 HERE = Path(__file__).resolve().parent
 CONTENT, TEMPLATES, STATIC, PUBLIC = HERE/"content", HERE/"templates", HERE/"static", HERE/"public"
@@ -154,7 +155,7 @@ def ld_json(d: dict) -> str:
 # All five are our own 3D renders (sources in tools/render/), never a photograph of a place.
 SECTION_IMAGE = {
     "oceans": ("img/w-sea.webp", "موج‌های اقیانوس در غروب"), "polar": ("img/w-ice.webp", "کوه یخ در آب آرام"),
-    "rivers-stories": ("img/w-river.webp", "پیچ رودی میان تپه‌های خشک"), "voyages": ("img/w-ship.webp", "کشتی کروز با چراغ‌های روشن، پس از غروب"),
+    "rivers-stories": ("img/w-river.webp", "رودی که میان کوه‌ها پیچ می‌خورد"), "voyages": ("img/w-ship.webp", "کشتی کروز با چراغ‌های روشن، پس از غروب"),
     "notes": ("img/w-porthole.webp", "پنجرهٔ گردِ کابین رو به دریا، با یک استکان چای"), "school": ("img/w-porthole.webp", "پنجرهٔ گردِ کابین رو به دریا، با یک استکان چای"),
 }
 RENDER_CREDIT = "تصویرسازی سه‌بعدی: دریانامه"
@@ -176,6 +177,13 @@ def build_descent(atlas: list[dict]) -> list[dict]:
 def load_issue() -> dict:
     f = CONTENT/"issue.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+def two_scripts(t: str) -> Markup:
+    """«بندر مبدأ (Home port)» on a narrow screen breaks inside the brackets and the two
+    directions tangle. The Latin half gets a line and a direction of its own."""
+    m = re.fullmatch(r"(.+?)\s*\(([A-Za-z][^()]*)\)", t)
+    return Markup('{} <span class="term__la" dir="ltr">{}</span>').format(m[1], m[2]) if m else escape(t)
+
 
 def resolve_issue(issue: dict, stories: list[dict], glossary: list[dict]) -> dict | None:
     """Turn issue.json's page addresses into stories. Returns None when there is no
@@ -384,6 +392,7 @@ def build(check_only=False):
     env.filters["fa"] = fa
     env.filters["eur"] = eur
     env.filters["jdate"] = jdate
+    env.filters["term"] = two_scripts
     env.filters["gdate"] = gdate
     built = datetime.date.today().isoformat()
     base = dict(site=site, nav=site["nav"], collections=collections, labels=FACT_LABELS, built=built, v=asset_version(),

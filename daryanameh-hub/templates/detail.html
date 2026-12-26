@@ -21,7 +21,7 @@
   <div class="wrap detail__grid">
     <div class="detail__body">
       {% for p in item.body %}<p>{{ p }}</p>{% endfor %}
-      {% if item.cta %}<a class="btn btn--ink" href="{{ item.cta.href }}">{{ item.cta.label }}</a>{% endif %}
+      {% if item.cta %}<a class="btn btn--ink" href="{{ '/' if item.cta.href.startswith('#') }}{{ item.cta.href }}">{{ item.cta.label }}</a>{% endif %}
       {% if item.source %}<p class="srcline">منبع رقم‌ها: {{ item.source }}</p>{% endif %}
       {% include "_share.html" %}
       {% if item.didyouknow %}<aside class="dyk-inline"><p class="kicker">می‌دانستید؟</p><p>{{ item.didyouknow }}</p></aside>{% endif %}

@@ -176,7 +176,7 @@
    {% if issue.word %}
    <div class="col rv">
     <h3 class="col__k">واژهٔ این شماره</h3>
-    <p class="col__term">{{ issue.word.term }}</p>
+    <p class="col__term">{{ issue.word.term|term }}</p>
     <p class="col__def">{{ issue.word.def }}</p>
     <a class="more" href="/glossary/">واژه‌نامهٔ کروز</a>
    </div>

@@ -9,7 +9,7 @@ A static Farsi cruise media site plus PWA, generated from JSON content.
 
 **Scope, decided 8 Oct 2026: a magazine of the waters, not of the cruise industry.** Sections are topics — اقیانوس‌ها و دریاها · قطب‌ها · رودها · سفر دریایی · گفت‌وگو · یادداشت · مدرسهٔ کروز — and cruising is one of them. The atlas (`content/atlas.json`, 16 entries: 5 oceans, 5 seas, Antarctica, 5 rivers) carries numbers with a `source:` line each; keep that discipline. Facts were taken from English Wikipedia on 8 Oct 2026; where sources disagree (Nile and Amazon length, Pacific area) the entry gives a range, not a pick.
 
-**Name, decided 8 Oct 2026: «دریانامه» / Daryanameh — final.** Descriptor keeps the search word: «رسانهٔ فارسی‌زبان کروز و سفر دریایی». The English Substack trade wire is **Daryalog** (a ship's log; "from the publishers of Daryanameh"). Domain: daryanameh.com (not yet registered). Telegram: t.me/daryanameh (placeholder — whether the handle is free is unverified: t.me was unreachable from the build container; check and claim it before launch). The git branch is still called `cruisenameh-hub`; the directory is `daryanameh-hub/`.
+**Name, decided 8 Oct 2026: «دریانامه» / Daryanameh — final.** Descriptor: «مجلهٔ فارسیِ دریاها، اقیانوس‌ها و رودها» (`site.json`). The English Substack trade wire is **Daryalog** (a ship's log; "from the publishers of Daryanameh"). Domain: daryanameh.com (not yet registered). Telegram: t.me/daryanameh (placeholder — whether the handle is free is unverified: t.me was unreachable from the build container; check and claim it before launch). The git branch is still called `cruisenameh-hub`; the directory is `daryanameh-hub/`.
 
 **Editorial position, decided 23 Sep 2026.** Daryanameh is Farsi-first and stays that way. Most
 Iranian magazines that reach abroad publish in English for a different reader — Aleph in Canada, Trend
@@ -21,11 +21,12 @@ never translated into it. One paid door per audience: Farsi readers pay on the s
 on Substack, nothing is for sale in both. Same stack as cruise24.ir and
 boutimar.ir (flat HTML on DirectAdmin), so the same deploy process.
 
-    python3 build.py           # content/ + templates/ + static/  ->  public/   (130 pages today)
+    python3 build.py           # content/ + templates/ + static/  ->  public/   (167 pages today)
     python3 build.py --check   # house rules: «خلیج فارس», no "visa-free" on easy-visa ports
+    node tools/og.mjs          # share cards for new articles; then build again
     node tools/shots.mjs out/  # icons, screenshots through the scroll film, real offline test
 
-Deploy: upload the contents of `public/` to the document root of daryanameh.com. Nothing else. Verify with
+Deploy: upload the contents of `public/` to the document root of daryanameh.com, **including the hidden `.htaccess`** (https, compression, caching, the 404 page, and the headers the feed and the partner widget need). Verify with
 `curl -sI https://daryanameh.com/manifest.webmanifest` (200) and `curl -sI .../sw.js` (200, served from root).
 
 ## Adding content — this is the "where do I insert" answer
@@ -140,7 +141,33 @@ floors and will shift dates by a whole year), and the previous-year branch uses 
 flag of the year being *left*, not entered. Both were live bugs during the build. It is
 verified against nine reference dates and a day-by-day scan from 1990 to 2050.
 
-## The hero film
+## The front page (26 Dec 2026)
+
+Alireza asked for the idea of the Aerive template (an aircraft window you scroll through) carried over to a
+ship. The template's terms give no right to reuse its code or pictures, so **only the idea and the
+choreography were taken; every line of code, picture and word here is ours.**
+
+Order: porthole → through the glass → half under water → down to the deepest point of each sea → contents →
+editorial → the globe with the dossier → the ship passing under the voyage stories → sections → news → letter.
+
+| File | What it does |
+|---|---|
+| `static/js/home.js` | the scroll film: one loop, all timings at the top |
+| `static/js/sea.js` | the moving sea, drawn live (WebGL); a still picture where that is missing |
+| `static/js/globe.js`, `static/data/land.json` | the globe; coastlines from Natural Earth (public domain), made by `tools/land.mjs` |
+| `static/css/home.css` | the front page only; everything shared is in `hub.css` |
+| `locator.py`, `places.json` | the map at the head of every place. **A new port, city or sea needs a line in `places.json`**: `"ports/slug": [longitude, latitude, zoom]`; `--check` lists what is missing |
+| `tools/render/` | the 3D scenes behind the pictures (Blender). Credit: «تصویرسازی سه‌بعدی: دریانامه» |
+| `tools/og.mjs` | the card a link shows in Telegram and WhatsApp |
+
+- The depths in the descent are read from `content/atlas.json`, not typed into the page.
+- Without JavaScript or with reduced motion the page is a finished still page with everything on it. Keep it so.
+- Fonts are served from the site (Vazirmatn, Markazi Text, Cormorant Garamond, all open licence). The masthead
+  is Gulzar, a Nastaliq; `gulzar-brand.woff2` holds only the letters of «دریانامه» and cannot set anything else.
+- Every asset address carries a hash of its content, so a new deploy is seen at once.
+- `issue.json` has one new optional key, `dossier.places` (which place the globe shows for each story).
+
+## The quay → cabin film (inside the Istanbul article)
 
 `static/img/scene-{galataport,ship,balcony,cabin}.webp` are the four hero scenes (1600×900, VP8 WebP,
 55–166 KB each). They are AI-generated with Higgsfield (nano_banana_pro, 16:9) on 6 Sep 2026 and every scene
@@ -222,7 +249,7 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
 
 ## Not done, deliberately
 
-- Port/article photographs. Only the hero scenes exist (three AI-generated stills and the Explora balcony film, all credited); everything else is a colour field until licensed photos exist.
+- Port/article photographs. Only the hero scenes exist (three AI-generated stills and the Explora balcony film, all credited); places show a map, ships and lines show their name on a night horizon, until licensed photos exist.
 - Newsletter: goes to Substack once `channels.substack` is set; until then the form says honestly that nothing was saved.
 - Telegram link is a placeholder handle (`t.me/daryanameh`) until the channel exists.
 - Podcast section says «به‌زودی».
@@ -231,21 +258,8 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
 - Domain not registered; nothing deployed.
 - `/work-with-us/` has no contact address until `channels.partners_email` is set.
 - Explora rights for the balcony film unconfirmed (see above).
-- Fonts load from Google Fonts. Self-host Vazirmatn before launch for readers inside Iran.
 
 ## Parked ideas
-
-- **NEXT TASK, not started (asked 12 Dec 2026, Alireza): rebuild the Daryanameh look on the
-  Aerive template.** Sample site: https://aerive-template.modulify.website/ . His words: "adopt
-  this website for me here on daryanameh, but instead of flight and cabin of airplane need a
-  cabin of cruise, and adopt all in the word of cruise and ocean, and make the needed amendments
-  to the sample site". So: take that template's design, layout and motion; replace every
-  aviation element (flight, aircraft cabin) with the cruise equivalent (ship, cruise cabin,
-  ocean); keep Daryanameh's content, Farsi right-to-left, the issue structure and the hard
-  rules. Paused only because his credits were at 9%; resume when he says credits are back.
-  First step on resume: read the template (it was not opened on 12 Dec, to save credits; if the
-  host is blocked from the container, ask him to allow aerive-template.modulify.website), then
-  build, test, and show a preview. The existing balcony-cabin film is the natural hero footage.
 
 - **More Caspian and Persian Gulf stories** (parked 13 Oct 2026, Alireza). The two
   seas we share deserve a run of their own, not one atlas entry each. Starting
