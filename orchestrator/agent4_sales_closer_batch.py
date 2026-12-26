@@ -226,6 +226,7 @@ def _lead_secret() -> str:
 
 
 EXIT_CHALLENGED = 75          # the host's bot check answered instead of the site
+EXIT_UNREACHABLE = 76         # three attempts, no answer at all
 
 
 class ChallengePage(RuntimeError):
@@ -414,12 +415,21 @@ def main(argv: list[str] | None = None) -> int:
                       "--no-llm to exercise everything except the model call.")
             return 2
 
+    import requests
     try:
         leads = _read_leads(leads_path) if args.leads else _fetch_leads(args.leads_url)
     except ChallengePage as exc:
         log.warning("%s. Nothing was read and nothing is lost: the leads stay on the "
                     "site until a run acknowledges them.", exc)
         return EXIT_CHALLENGED
+    except (requests.ConnectionError, requests.Timeout) as exc:
+        # 25 Dec 2026, 00:20 UTC: no answer to one runner in three tries, normal an hour later.
+        # Not a red run by itself; the workflow marks it as turned away, so the health report
+        # still goes red when no run gets through for hours.
+        log.warning("lead source did not answer: %s. Nothing was read and nothing is lost: "
+                    "the leads stay on the site until a run acknowledges them.",
+                    config.redact(str(exc))[:300])
+        return EXIT_UNREACHABLE
     except Exception as exc:
         log.error("could not load leads: %s", config.redact(str(exc))[:300])
         return 2

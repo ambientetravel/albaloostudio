@@ -180,6 +180,9 @@ jobs:
             if [ "$RC" = "75" ]; then
               echo "::warning title=Leads not read this run::$HOST answered with its host's browser check. The leads stay there for the next run."
               echo "challenged=true" >> "$GITHUB_OUTPUT"
+            elif [ "$RC" = "76" ]; then
+              echo "::warning title=Leads not read this run::$HOST did not answer in three attempts. The leads stay there for the next run."
+              echo "challenged=true" >> "$GITHUB_OUTPUT"
             elif [ "$RC" != "0" ]; then FAILED=1; fi
           done
           exit $FAILED

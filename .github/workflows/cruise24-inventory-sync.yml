@@ -14,7 +14,7 @@
 # Then it rebuilds the pages, works out which files differ from what cruise24.me actually
 # serves (read back live, cruise24-me/deploy_update.py), and:
 #   * with the repo secret CRUISE24_SSH_KEY: uploads exactly those over SSH and reads them
-#     back to confirm; sailing pages that are over are moved to ~/retired/, never deleted;
+#     back to confirm (from the server's disk when GoDaddy turns this runner away); sailing pages that are over are moved to ~/retired/, never deleted;
 #   * without it: leaves them as the artifact "cruise24-update" for a manual upload.
 # Finally it commits the refreshed source data and the live-hash record to main.
 #
@@ -64,7 +64,10 @@ jobs:
           python-version: "3.11"
 
       - name: Selftests
-        run: python3 sync/cruisehost_sync.py --selftest
+        run: |
+          set -euo pipefail
+          python3 sync/cruisehost_sync.py --selftest
+          python3 deploy_update.py --selftest
 
       - name: CruiseHost, one seventh of the catalogue
         run: |
@@ -126,7 +129,15 @@ jobs:
 
       - name: Dry run — what would ship
         if: env.DRY == 'true'
-        run: python3 deploy_update.py --explain 4
+        run: |
+          # 75: GoDaddy's browser check answered this runner, or nothing did. No SSH key on a pull
+          # request, so there is nothing to compare with; that is not a fault in the PR.
+          python3 deploy_update.py --explain 4 && rc=0 || rc=$?
+          if [ "$rc" = "75" ]; then
+            echo "::warning title=Not compared with the live site::cruise24.me could not be read from this runner. The build and selftests above still ran."
+            exit 0
+          fi
+          exit "$rc"
 
       - uses: actions/upload-artifact@v6
         if: env.DRY != 'true' && hashFiles('cruise24-me/dist/update-*') != ''
