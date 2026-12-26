@@ -15,7 +15,8 @@ them for a manual upload or uploads them over SSH.
 "Live" is checked, not assumed (CLAUDE.md: never infer shipped from edited). deploy/live.sha256
 records the hash of every file last seen live (HTML compared without the analytics
 snippet GoDaddy appends to every page it serves); a file whose built hash matches it is skipped,
-anything else is fetched from cruise24.me and compared. So after a manual upload the next run
+anything else is compared: with --ssh by checksum in public_html, over one connection, plus a
+dozen files asked from the site itself; without a key by fetching each from cruise24.me. So after a manual upload the next run
 notices by itself, and the very first run reads the whole site once to fill the record.
 
 Scope: what the build generates and the media it uses. Never .htaccess or api/config.php: they
@@ -183,6 +184,45 @@ def ssh(target: str, key: str, command: str, stdin: bytes | None = None) -> None
                     "-o", "ConnectTimeout=20", target, command], input=stdin, check=True)
 
 
+def on_server(target: str, key: str, rels: list[str]) -> dict[str, str]:
+    """sha256 of the files as they lie in public_html, over one SSH connection.
+
+    Reading 2,000 pages back over the web, before and after each upload, got the runner cut off
+    by the host on 26 Dec 2026: everything had arrived and the run still reported 0 live."""
+    if not rels:
+        return {}
+    r = subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+                        "-o", f"UserKnownHostsFile={pinned_known_hosts(target)}", "-o", "ConnectTimeout=20",
+                        target, f"cd {DOCROOT} && {{ xargs -0 sha256sum -- 2>/dev/null; echo done; }}"],
+                       input="\0".join(rels).encode(), capture_output=True, check=True)
+    lines = r.stdout.decode("utf-8", "replace").splitlines()
+    if not lines or lines[-1] != "done":
+        raise SystemExit("the server's file list came back incomplete; nothing concluded from it")
+    return {l[66:]: l[:64] for l in lines[:-1] if len(l) > 66}
+
+
+def web_sample(rels: list[str], n: int = 12) -> tuple[int, list[str]]:
+    """Ask the site itself for a few of the files: how many answers match, and what the others said."""
+    pick = [r for r in ("index.html", "assets/site.css", "journeys.html") if r in rels]
+    rest = [r for r in rels if r not in pick]
+    pick += rest[::max(1, len(rest) // max(1, n - len(pick)))][:n - len(pick)]
+    good, odd = 0, []
+    for r in pick:
+        req = urllib.request.Request(SITE + urllib.parse.quote(r), headers={"User-Agent": UA, "Cache-Control": "no-cache"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as a:
+                code, body = a.status, a.read()
+        except urllib.error.HTTPError as e:
+            code, body = e.code, b""
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            code, body = 0, str(e).encode()
+        if code == 200 and fingerprint(r, body) == fingerprint(r, (HERE / r).read_bytes()):
+            good += 1
+        else:
+            odd.append(f"{r}: HTTP {code}, {body[:60]!r}")
+    return good, odd
+
+
 SCRIPTS = ("api/enquiry.php", "api/leads.php")
 
 
@@ -239,7 +279,20 @@ def main() -> int:
     print(f"{len(local)} files in scope; {len(candidates)} differ from the last-known live copy; "
           f"{len(gone)} sailing pages no longer built")
 
-    seen = live_hashes(candidates + gone)
+    key = os.environ.get("CRUISE24_SSH_KEY_FILE", "")
+    target = os.environ.get("CRUISE24_SSH_TARGET", "ekrd2r2976p9@92.205.251.216")
+    if args.ssh and not key:
+        print("--ssh: CRUISE24_SSH_KEY_FILE is not set"); return 1
+
+    def server(rels: list[str]) -> dict[str, str | None]:
+        """Each file's fingerprint on the server; None when it is not there. An exact copy of
+        ours has our fingerprint; anything else keeps its own hash."""
+        if not args.ssh:
+            return live_hashes(rels)
+        have = on_server(target, key, rels)
+        return {r: local[r] if r in local and have.get(r) == sha((HERE / r).read_bytes()) else have.get(r) for r in rels}
+
+    seen = server(candidates + gone)
     for r in candidates:
         if seen[r] == local[r]:
             known[r] = local[r]                      # already live (a manual upload, or first run)
@@ -271,10 +324,6 @@ def main() -> int:
 
     scripts_ok = True
     if args.ssh:
-        key = os.environ.get("CRUISE24_SSH_KEY_FILE", "")
-        target = os.environ.get("CRUISE24_SSH_TARGET", "ekrd2r2976p9@92.205.251.216")
-        if not key:
-            print("--ssh: CRUISE24_SSH_KEY_FILE is not set"); return 1
         # Before the pages: a form field must never go live ahead of the script that stores it.
         scripts_ok = ship_scripts(target, key, today)
     if args.ssh and (changed or retire):
@@ -295,7 +344,7 @@ def main() -> int:
             for d in sorted({r.split("/")[0] for r in retire}):
                 ssh(target, key, f"mkdir -p {dest}/{d} && cd {DOCROOT} && mv -f -- "
                     + " ".join(shlex.quote(r) for r in retire if r.startswith(d + "/")) + f" ../{dest}/{d}/")
-        after = live_hashes(changed + retire)
+        after = server(changed + retire)
         ok = [r for r in changed if after[r] == local[r]]
         for r in ok:
             known[r] = local[r]
@@ -315,6 +364,17 @@ def main() -> int:
         if bad:
             print("NOT live after upload: " + ", ".join(bad[:10]))
             return 1
+        # On the disk is not yet on the web: ask the site for a few of them as a visitor would.
+        good, odd = web_sample(ok)
+        print(f"asked the site itself for {good + len(odd)} of them: {good} right")
+        for o in odd:
+            print("  " + o)
+        if odd and not good:
+            blocked = all(re.search(r"HTTP (0|200|403|429|503)\b", o) for o in odd)
+            print("::warning title=Read-back::The files are on the server, but the site gave this machine no usable answer"
+                  + (" (it looks cut off, not the site down)." if blocked else "."))
+            if not blocked:
+                return 1
         return 0 if scripts_ok else 1
 
     save_manifest(known)
