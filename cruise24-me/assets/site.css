@@ -274,8 +274,8 @@ footer .group{border-top:2px dotted var(--line-on-ink)}
 .yachts figure{margin:0}
 .yachts img{border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;width:100%}
 .yachts figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
-@media (max-width:900px){.sailing{grid-template-columns:1fr}.farebox{position:static}}
-.noimg{aspect-ratio:16/10;background:linear-gradient(160deg,var(--ink-2),var(--accent) 140%)}
+@media (max-width:900px){.sailing{grid-template-columns:minmax(0,1fr)}.farebox{position:static}}
+.noimg{aspect-ratio:16/10;background:url(logo-mark-white.png) center/84px auto no-repeat,linear-gradient(160deg,var(--ink-2),var(--accent) 140%)}
 .fares-wrap{max-height:420px;overflow:auto;margin:0 -4px;padding:0 4px}
 .fares tr.sold td{color:var(--muted);text-decoration:line-through}
 .fares tr.sold td:last-child{text-decoration:none;font-weight:600}
@@ -450,3 +450,7 @@ body[data-page=journeys] .head h2{font-size:clamp(1.8rem,3.4vw,2.8rem)}
 @media (max-width:980px){.onboard .tallfig:last-child,.onboard figure:nth-child(n){grid-column:auto;grid-row:auto}}
 @media (max-width:640px){.private::after{background:linear-gradient(180deg,rgba(7,15,24,.1) 20%,rgba(7,15,24,.88) 70%)}}
 @media (max-width:980px){.onboard img{height:auto;aspect-ratio:4/5}}
+/* The menu stays on one line: tighter up to 1360px, the burger (line 37) up to 1120px. */
+.nav ul a,.nav .btn,.logo span{white-space:nowrap}
+@media (min-width:1121px) and (max-width:1360px){.nav .wrap{gap:14px}.nav ul{gap:16px}.nav ul a{font-size:.9rem}.nav .btn{padding:0 14px}.logo small{letter-spacing:.08em}}
+@media (max-width:400px){.logo img{height:32px}.logo small{letter-spacing:0;font-size:.5rem}}

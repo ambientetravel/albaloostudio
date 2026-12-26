@@ -197,4 +197,5 @@ jobs:
         if: inputs.every_picture
         run: |
           pip install -q playwright==1.49.1 pillow && python3 -m playwright install --with-deps chromium >/dev/null
+          (cd cruise24-me && python3 build_journeys.py | cut -c1-80)
           python3 cruise24-me/check_pictures.py --browser

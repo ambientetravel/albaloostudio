@@ -8,6 +8,8 @@ Every picture on cruise24.me, checked on the live server. Reads only, sends noth
      every picture they use, is opened live at desktop and phone size.
 
     python3 check_pictures.py [--browser]        exit 1 when anything is broken
+
+The sailing pages are not in git: run build_journeys.py first.
 """
 import collections
 import hashlib
