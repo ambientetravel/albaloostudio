@@ -57,6 +57,56 @@ FACT_LABELS = {
 VISA_LABEL = {"schengen": "شینگن", "hard": "ویزای دشوار (آمریکا/بریتانیا/کانادا)", "easy": "ویزای آسان",
               "free": "بدون ویزا", "unknown": "نیازمند بررسی"}
 
+# «بدون ویزا» is the one label that can strand a reader, so it is never read off a port alone.
+# House rule: only AROYA's Türkiye+Egypt routes and Seychelles are truly visa-free. The shared
+# classifier sees ports, not the line, so an Istanbul-Alexandria sailing on any other line came
+# back «free». Here the line is asked too; anything else falls to «نیازمند بررسی».
+SEYCHELLES = {"ماهه", "ویکتوریا (سیشل)", "پرالین"}
+EGYPT = {"اسکندریه", "پورت سعید", "سفاگا", "شرم الشیخ", "العین السخنه"}
+
+def visa_level(ports: list[str], line: str = "", title: str = "") -> str:
+    level = _visa.classify(ports).get("level", "unknown")
+    if level != "free": return level
+    real = {p for p in ports if not any(m in p for m in _visa.SEA_DAY_MARKERS)}
+    if real <= SEYCHELLES or re.search(r"aroya|آرویا", f"{line} {title}", re.I): return "free"
+    return "unknown"
+
+# The visa page, by country. The lists themselves are the shared ones (../cruise24-ir/_visa.py);
+# this only says which country each port is in and which spellings are the same port, so a port
+# added there and not here still shows, under «دیگر», and the build says so.
+PORT_COUNTRY = {
+    "schengen": {
+        "یونان": "پیره‌آس (آتن)|سانتورینی|میکونوس|کورفو|رودس|هراکلیون|کاتاکولون|کفالونیا|زاکینتوس|پاتموس|ولوس|تسالونیکی",
+        "ایتالیا": "چیویتاوکیا (رم)|ناپل|جنوا|لیورنو|پالرمو|مسینا|باری|ونیز|تریسته|لا اسپتزیا|کالیاری|سالرنو|کاتانیا|آنکونا|ساوونا|سیراکوز",
+        "اسپانیا": "بارسلون|والنسیا|پالما د مایورکا|ایبیتزا|تاراگونا|مالاگا|کادیز|آلیکانته|لاس پالماس|سانتا کروز د تنریفه|بیلبائو|ویگو|لا کرونیا",
+        "فرانسه": "مارسی|کن|نیس|تولون|اجاکسیو|بستیا|لو هاور|شربور",
+        "نروژ": "اسلو|برگن|گایرانگر|استاوانگر|تروسو|هونینگسواگ|فلام",
+        "پرتغال": "لیسبون|پورتو|فونشال", "آلمان": "هامبورگ|کیل|وارنمونده", "هلند": "روتردام|آمستردام",
+        "کرواسی": "دوبروونیک", "اسلوونی": "کوپر", "مالت": "والتا", "دانمارک": "کپنهاگ", "سوئد": "استکهلم", "فنلاند": "هلسینکی", "استونی": "تالین", "لتونی": "ریگا"},
+    "hard": {
+        "آمریکا": "میامی|پورت کاناورال|فورت لادردیل|نیویورک|گالوستون|تامپا|سیاتل|نیواورلئان|سن دیگو|لس آنجلس|هونولولو|بوستون|سن خوان|شارلوت آمالی (سنت توماس)|کی وست|بالتیمور",
+        "بریتانیا": "ساوتهمپتون|دوور|لندن|لیورپول|گلاسگو|بلفاست|گرینوک", "کانادا": "ونکوور|مونترال|کبک|هالیفاکس|ویکتوریا"},
+    "easy": {"امارات": "دبی|ابوظبی|شارجه|راس الخیمه", "عمان": "مسقط|صلاله", "عربستان": "جده|ینبع|الدمام", "قطر": "دوحه", "بحرین": "منامه", "کویت": "کویت"},
+    "free": {"سیشل": "ماهه|ویکتوریا (سیشل)|پرالین", "ترکیه": "استانبول|کوش‌آداسی|ازمیر|بدروم|مارماریس|آنتالیا|چشمه|دیکیلی|سینوپ|ترابزون", "مصر": "اسکندریه|پورت سعید|سفاگا|شرم الشیخ|العین السخنه"},
+}
+SAME_PORT = {"کوش اداسی": "کوش‌آداسی", "بارسلونا": "بارسلون", "چیویتاوکیا": "چیویتاوکیا (رم)", "پیره‌آس": "پیره‌آس (آتن)", "آتن": "پیره‌آس (آتن)",
+             "تنریفه": "سانتا کروز د تنریفه", "بحرین": "منامه"}
+NOT_A_PORT = {"لیوبلیانا"}  # in the shared list, but inland
+SHOW_AS = {"ویکتوریا": "ویکتوریا (بریتیش کلمبیا)", "ویکتوریا (سیشل)": "ویکتوریا"}
+
+def visa_countries(level: str, shared: set) -> list[dict]:
+    have = {SAME_PORT.get(p, p) for p in shared} - NOT_A_PORT
+    out = []
+    for country, names in PORT_COUNTRY[level].items():
+        ports = [n for n in names.split("|") if n in have]
+        have -= set(ports)
+        spell = [k for k, v in SAME_PORT.items() if v in ports]
+        if ports: out.append({"country": country, "ports": [SHOW_AS.get(x, x) for x in ports], "text": " ".join([country, *ports, *spell])})
+    if have:
+        print(f"  /visa/: no country yet in PORT_COUNTRY[{level!r}] for: " + "، ".join(sorted(have)))
+        out.append({"country": "دیگر", "ports": sorted(have), "text": " ".join(sorted(have))})
+    return out
+
 # The homepage voyage: one example route, told stop by stop, to show the rule that
 # matters most — a sailing from Istanbul becomes a Schengen trip the moment it
 # calls at a Greek port. Levels are computed by the shared classifier on the route
@@ -106,8 +156,14 @@ BYLINE = "تحریریهٔ دریانامه"
 WORDS_PER_MINUTE = 180  # Persian prose, read on a phone
 
 def read_minutes(text: str) -> int:
-    words = len(re.findall(r"\S+", re.sub(r"<[^>]+>", " ", text or "")))
-    return max(1, round(words / WORDS_PER_MINUTE)) if words >= 60 else 0  # too short to promise a read time
+    """0 means «say nothing»: «۱ دقیقه خواندن» under every headline only advertised how short the pieces are."""
+    n = round(len(re.findall(r"\S+", re.sub(r"<[^>]+>", " ", text or ""))) / WORDS_PER_MINUTE)
+    return n if n >= 3 else 0
+
+def entry_href(coll: str, it: dict) -> str:
+    """An entry with something to read has a page. One with only facts is a row in its list:
+    61 of 122 pages were a headline, a four-line table and a footer longer than both."""
+    return f"/{coll}/{it['slug']}/" if it.get("body") else f"/{coll}/#{it['slug']}"
 
 def build_stories(collections, data, articles, depts, sections=()):
     """One list, newest editorial first: articles, then each collection's entries in
@@ -120,7 +176,7 @@ def build_stories(collections, data, articles, depts, sections=()):
         d = a.get("section") or SECTION_OF_KICKER.get(a.get("kicker", ""), "features")
         a["section"], a["section_label"] = d, sec_label.get(d, "")
         a["byline"] = a.get("byline") or BYLINE
-        out.append({"kind": "article", "href": f"/journal/{a['slug']}/", "dept": d, "dept_label": sec_label.get(d, ""),
+        out.append({"kind": "article", "key": f"journal/{a['slug']}", "href": f"/journal/{a['slug']}/", "dept": d, "dept_label": sec_label.get(d, ""),
                     "byline": a["byline"], "lead_html": "".join(re.findall(r"<p>.*?</p>", a.get("html", ""))[:2]),
                     "kicker": a.get("kicker", ""), "title": a["title"], "latin": "", "dek": a.get("summary", ""),
                     "minutes": read_minutes(a.get("html", "")), "date": a.get("date"),
@@ -130,7 +186,7 @@ def build_stories(collections, data, articles, depts, sections=()):
         d = DEPT_OF_COLLECTION.get(c["slug"], "destinations")
         for it in data[c["slug"]]:
             img = it.get("image") if isinstance(it.get("image"), dict) and it["image"].get("src") else None
-            out.append({"kind": "guide", "href": f"/{c['slug']}/{it['slug']}/", "dept": d, "dept_label": label.get(d, ""),
+            out.append({"kind": "guide", "key": f"{c['slug']}/{it['slug']}", "href": entry_href(c["slug"], it), "stub": not it.get("body"), "facts": it.get("facts") or {}, "dept": d, "dept_label": label.get(d, ""),
                         "kicker": it.get("kicker", ""), "title": it["title"], "latin": it.get("latin", ""), "dek": it.get("summary", ""),
                         "minutes": read_minutes(" ".join(it.get("body") or [])), "date": None, "image": img,
                         "slug": it["slug"], "coll": c["slug"], "coll_title": c.get("singular") or c["title"],
@@ -164,6 +220,14 @@ RENDER_CREDIT = "تصویرسازی سه‌بعدی: دریانامه"
 # from content/atlas.json, where each carries its source; none is typed here.
 DESCENT = ["persian-gulf", "caspian", "red-sea", "sea-of-oman", "mediterranean", "atlantic", "pacific"]
 
+def in_section(sec: str, x: dict) -> bool:
+    """Which library entries stand under a section's stories: the atlas by kind of water, the ports under voyages."""
+    if x.get("stub"): return False
+    if x.get("coll") == "ports": return sec == "voyages"
+    if x.get("coll") != "atlas": return False
+    kind, polar = x["facts"].get("kind", ""), x["slug"] in ("arctic", "antarctica", "southern")
+    return polar if sec == "polar" else kind.startswith("رود") if sec == "rivers-stories" else (sec == "oceans" and not polar and not kind.startswith("رود"))
+
 def first_number(t: str) -> int:
     m = re.search(r"[۰-۹0-9][۰-۹0-9٬,]*", t or "")
     return int(re.sub(r"[٬,]", "", m.group(0)).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) if m else 0
@@ -189,7 +253,7 @@ def resolve_issue(issue: dict, stories: list[dict], glossary: list[dict]) -> dic
     """Turn issue.json's page addresses into stories. Returns None when there is no
     issue file, and the homepage falls back to the newest articles."""
     if not issue: return None
-    by = {x["href"].strip("/"): x for x in stories}
+    by = {x["key"]: x for x in stories}
     get = lambda k: by.get((k or "").strip().strip("/"))
     contents = [x for x in (get(k) for k in issue.get("contents", [])) if x]
     dossier = dict(issue.get("dossier") or {})
@@ -224,7 +288,7 @@ def load_picks() -> list[dict]:
 
 def apply_picks(stories: list[dict], picks: list[dict]) -> list[str]:
     """Mark picked stories with their rank; return the picks that match no story."""
-    by = {x["href"].strip("/"): x for x in stories}
+    by = {x["key"]: x for x in stories}
     unknown = []
     for rank, p in enumerate(picks, 1):
         x = by.get(p["story"].strip().strip("/"))
@@ -356,14 +420,14 @@ def fetch_feed(url: str):
 
 def normalise_offer(s: dict, book_url: str) -> dict:
     ports = [p for p in (s.get("ports") or []) if p]
-    v = _visa.classify(ports)
+    level = visa_level(ports, f"{s.get('line', '')} {s.get('ship', '')}", s.get("title") or "")
     dates = s.get("dates") or []
     return {
         "title": s.get("title") or f"{s.get('ship','')} · {s.get('region','')}".strip(" ·"),
         "line": s.get("line", ""), "ship": s.get("ship", ""), "region": s.get("region", ""),
         "nights": s.get("nights"), "ports": ports, "dates": dates[:3], "date_count": len(dates),
         "price_from": s.get("priceFrom"), "currency": s.get("currency", "EUR"),
-        "visa": VISA_LABEL.get(v.get("level", "unknown"), "نیازمند بررسی"), "visa_level": v.get("level", "unknown"),
+        "visa": VISA_LABEL.get(level, "نیازمند بررسی"), "visa_level": level,
         "book_url": s.get("book_url") or book_url, "source": s.get("source", "feed"),
     }
 
@@ -371,14 +435,22 @@ def build(check_only=False):
     site, collections = load("site"), load("collections")
     data = {c["slug"]: load(c["slug"]) for c in collections}
     didyouknow, glossary, offers_cfg = load("didyouknow"), load("glossary"), load("offers")
+    for d in didyouknow:  # its links are typed as page addresses; an entry without a page is a row in its list
+        cs, _, sl = d.get("link", "").strip("/").partition("/")
+        it = next((x for x in data.get(cs, []) if x["slug"] == sl), None)
+        if it: d["link"] = entry_href(cs, it).lstrip("/")
     articles = load_articles()
     news, news_dropped = load_news()
     index = {(c["slug"], it["slug"]): it for c in collections for it in data[c["slug"]]}
+    # Writers link to entries by page address. While an entry has no text of its own, that link goes to its row.
+    row = {f'href="/{c}/{sl}/"': f'href="{entry_href(c, it)}"' for (c, sl), it in index.items() if not it.get("body")}
+    for a in articles + news:
+        a["html"] = re.sub(r'href="/[^"#]+/"', lambda m: row.get(m[0], m[0]), a["html"])
     coll_by_slug = {c["slug"]: c for c in collections}
 
     def resolve(rel):
         it = index.get((rel["collection"], rel["slug"]))
-        return {"href": f"/{rel['collection']}/{rel['slug']}/", "title": it["title"] if it else rel["slug"],
+        return {"href": entry_href(rel["collection"], it), "title": it["title"],
                 "kicker": coll_by_slug[rel["collection"]]["singular"]} if it else None
 
     manual = [dict(normalise_offer({**m, "priceFrom": m.get("price_from"), "source": "manual"}, site["feed"]["book_url"]))
@@ -395,7 +467,10 @@ def build(check_only=False):
     env.filters["term"] = two_scripts
     env.filters["gdate"] = gdate
     built = datetime.date.today().isoformat()
-    base = dict(site=site, nav=site["nav"], collections=collections, labels=FACT_LABELS, built=built, v=asset_version(),
+    editor = site["kunye"].get("responsible_editor", "").strip()
+    if not editor or editor.startswith("["):
+        editor = ""; print("  no responsible editor yet (content/site.json, kunye.responsible_editor): the line is left out of the footer")
+    base = dict(editor=editor, site=site, nav=site["nav"], collections=collections, labels=FACT_LABELS, built=built, v=asset_version(),
                 year_fa=fa(datetime.date.today().year), resolve=resolve)
 
     if PUBLIC.exists(): shutil.rmtree(PUBLIC)
@@ -403,13 +478,13 @@ def build(check_only=False):
     (PUBLIC/"data").mkdir(exist_ok=True)
     (PUBLIC/"data"/"visa.json").write_text(json.dumps({
         "schengen": sorted(_visa.SCHENGEN_PORTS), "free": sorted(_visa.VISA_FREE_PORTS),
-        "hard": sorted(_visa.HARD_VISA_PORTS), "easy": sorted(_visa.EASY_VISA_PORTS),
+        "hard": sorted(_visa.HARD_VISA_PORTS), "easy": sorted(_visa.EASY_VISA_PORTS), "seychelles": sorted(SEYCHELLES),
         "labels": VISA_LABEL}, ensure_ascii=False), encoding="utf-8")
     (PUBLIC/"data"/"offers.json").write_text(json.dumps({"status": feed_status, "built": built, "offers": offers},
                                                         ensure_ascii=False), encoding="utf-8")
     (PUBLIC/"data"/"didyouknow.json").write_text(json.dumps(didyouknow, ensure_ascii=False), encoding="utf-8")
 
-    search = [{"u": f"/{c['slug']}/{it['slug']}/", "t": it["title"], "l": it.get("latin", ""), "k": it.get("kicker", ""), "d": it.get("summary", ""),
+    search = [{"u": entry_href(c["slug"], it), "t": it["title"], "l": it.get("latin", ""), "k": it.get("kicker", ""), "d": it.get("summary", ""),
                "c": c["singular"]} for c in collections for it in data[c["slug"]]]
     search += [{"u": f"/journal/{a['slug']}/", "t": a["title"], "l": "", "k": a.get("kicker", ""), "d": a.get("summary", ""), "c": "مجله"} for a in articles]
     search += [{"u": f"/news/{n['slug']}/", "t": n["title"], "l": "", "k": n.get("category", ""), "d": n.get("summary", ""), "c": "خبر"} for n in news]
@@ -443,21 +518,16 @@ def build(check_only=False):
     (PUBLIC/"img"/"at").mkdir(parents=True, exist_ok=True)
     places = load_places()
     for x in stories:
-        k = x["href"].strip("/")
-        if k in places:
+        k = x["key"]
+        if k in places and not x.get("stub"):
             f = f"img/at/{k.replace('/', '-')}.svg"
             (PUBLIC/f).write_text(locator.svg(*places[k]), encoding="utf-8")
             x["map"] = "/" + f
     picks = sorted((x for x in stories if x.get("pick")), key=lambda x: x["pick"])
-    by_dept = {d["slug"]: [x for x in stories if x["dept"] == d["slug"]] for d in depts}
     with_img = [x for x in stories if x["kind"] == "article" and x["image"]]
     cover = next((x for x in with_img if x["slug"] == site.get("cover")), with_img[0] if with_img else stories[0])
-    base.update(depts=depts, guides=[{"slug": c["slug"], "title": c["title"], "n": len(data[c["slug"]]),
+    base.update(depts=depts, guides=[{"slug": c["slug"], "title": c["title"], "n": len(data[c["slug"]]), "full": sum(bool(x.get("body")) for x in data[c["slug"]]),
                                       "dept": DEPT_OF_COLLECTION.get(c["slug"])} for c in collections])
-    for d in depts:
-        write(f"{d['slug']}/index.html", "department.html", dept=d, stories=by_dept[d["slug"]],
-              colls=[g for g in base["guides"] if g["dept"] == d["slug"]])
-    write("guides/index.html", "guides.html")
     issue = resolve_issue(load_issue(), stories, glossary)
     oceans = [it for it in data.get("atlas", []) if it.get("nums")]
     if oceans:
@@ -470,6 +540,10 @@ def build(check_only=False):
         img = SECTION_IMAGE.get(sec["slug"])
         sec["image"] = {"src": img[0], "alt": img[1], "credit": RENDER_CREDIT} if img else None
         sec["stories"] = [x for x in editorial_stories if x["dept"] == sec["slug"]]
+        sec["shelf"] = [x for x in stories if in_section(sec["slug"], x)]
+    thin = {sec["slug"] for sec in base["sections"] if len(sec["stories"]) + len(sec["shelf"]) < 3}
+    base["nav"] = [n for n in site["nav"] if n["href"].strip("/") not in thin]
+    if thin: print("  sections kept out of the menu until they have three pieces: " + ", ".join(sorted(thin)))
     for x in ((issue or {}).get("dossier") or {}).get("stories", []):
         pl = x.get("place")
         if pl and not x.get("map"):
@@ -478,14 +552,15 @@ def build(check_only=False):
             x["map"], x["map_name"] = "/" + f, pl.get("mark", "")
     order = [x["href"] for x in (issue or {}).get("contents", [])]
     voyage_stories = sorted((x for x in editorial_stories if x["dept"] in ("voyages", "school")),
-                            key=lambda x: order.index(x["href"]) if x["href"] in order else 99)[:4]
+                            key=lambda x: order.index(x["href"]) if x["href"] in order else 99)[:2]
+    write("guides/index.html", "guides.html")
     for sec in base["sections"]:
         write(f"{sec['slug']}/index.html", "section.html", sec=sec, og=og_for(f"section-{sec['slug']}"), stories=[x for x in editorial_stories if x["dept"] == sec["slug"]])
     write("index.html", "home.html", og=og_for("home"), ld=ld_json({"@graph": [
               {"@type": "WebSite", "name": site["brand"]["fa"], "alternateName": site["brand"]["latin"], "url": dom0, "inLanguage": "fa", "publisher": publisher},
               {"@type": "Periodical", "name": site["brand"]["fa"], "inLanguage": "fa", "url": dom0, "publisher": publisher}]}), featured=featured, cover=cover, issue=issue, descent=build_descent(data.get("atlas", [])),
           voyage_stories=voyage_stories, render_credit=RENDER_CREDIT,
-          stories=stories, by_dept=by_dept, didyouknow=didyouknow, offers=offers[:4],
+          stories=stories, didyouknow=didyouknow, offers=offers[:4],
           feed_status=feed_status, articles=articles[:3], gatherings=data["gatherings"][:3], news=news[:6])
     for c in collections:
         cs = [x for x in stories if x["coll"] == c["slug"]]
@@ -493,13 +568,17 @@ def build(check_only=False):
         write(f"{c['slug']}/index.html", "listing.html", coll=c, items=data[c["slug"]], stories=cs, dept=dept,
               oceans=oceans if c["slug"] == "atlas" else None)
         for it in data[c["slug"]]:
+            if not it.get("body"): continue
             rel = [r for r in (resolve(x) for x in it.get("related", [])) if r]
+            here = entry_href(c["slug"], it)
+            told = [{"href": f"/journal/{a['slug']}/", "title": a["title"], "kicker": a.get("section_label") or "مجله"} for a in articles if f'href="{here}"' in a["html"]]
+            rel = told + rel
             st = next(x for x in cs if x["slug"] == it["slug"])
             write(f"{c['slug']}/{it['slug']}/index.html", "detail.html", coll=c, item=it, related=rel, story=st, dept=dept,
                   ld=ld_json(crumbs((site["brand"]["fa"], "/"), (c["title"], f"/{c['slug']}/"), (it["title"], st["href"]))))
     write("offers/index.html", "offers.html", offers=offers, feed_status=feed_status)
-    write("visa/index.html", "visa.html", voyage=build_voyage(data["ports"]), schengen=sorted(_visa.SCHENGEN_PORTS), free=sorted(_visa.VISA_FREE_PORTS),
-          easy=sorted(_visa.EASY_VISA_PORTS), hard=sorted(_visa.HARD_VISA_PORTS))
+    write("visa/index.html", "visa.html", voyage=build_voyage(data["ports"]), schengen=visa_countries("schengen", _visa.SCHENGEN_PORTS),
+          free=visa_countries("free", _visa.VISA_FREE_PORTS), easy=visa_countries("easy", _visa.EASY_VISA_PORTS), hard=visa_countries("hard", _visa.HARD_VISA_PORTS))
     write("glossary/index.html", "glossary.html", glossary=glossary)
     write("news/index.html", "news.html", news=news)
     for n in news:
@@ -654,7 +733,7 @@ def check():
         sec = a.get("section") or SECTION_OF_KICKER.get(a.get("kicker", ""), "features")
         used.add(sec)
         if sec not in secs: print("SECTION: unknown section", repr(sec), "in content/articles/" + a["slug"] + ".md"); bad += 1
-    pages = used | {c["slug"] for c in load("collections")} | {d["slug"] for d in site.get("departments", [])} | {"news", "journal", "guides", "visa", "glossary", "offers", "policy", "work-with-us", ""}
+    pages = used | {c["slug"] for c in load("collections")} | {"news", "journal", "guides", "visa", "glossary", "offers", "policy", "work-with-us", ""}
     for n in site.get("nav", []):
         if n["href"].strip("/").split("/")[0] not in pages: print("NAV: menu link to a page that is not built:", n["href"]); bad += 1
     # Every hero scene needs its files and a credit; a film scene names its source in site.json.

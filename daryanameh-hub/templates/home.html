@@ -24,7 +24,7 @@
     <span class="rule" aria-hidden="true"></span>
     <p class="win__issue">{{ issue.label }}، {{ issue.season }}</p>
    </div>
-   <a class="win__go" href="#contents"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="win__go-m">پایین بروید تا از پنجره بگذریم</span><span class="win__go-s">فهرست {{ issue.label }}</span></a>
+   <a class="win__go" href="#contents"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>فهرست {{ issue.label }}</span><small class="win__go-m">یا پایین بروید تا از پنجره بگذریم</small></a>
   </div>
 
   <div class="win__sky" aria-hidden="true">
@@ -45,6 +45,7 @@
   </div>
   {% endif %}
   <p class="win__credit">{{ render_credit }}</p>
+  <a class="win__skip" href="#contents" tabindex="-1">رفتن به فهرست</a>
  </div>
 </section>
 
@@ -59,8 +60,6 @@
    {% for x in issue.contents %}
    <li class="rv" style="--i:{{ loop.index0 % 2 }}"><a href="{{ x.href }}">
     <span class="toc__h">{{ x.title }}</span>
-    <span class="rule" aria-hidden="true"></span>
-    <span class="toc__d">{{ x.dek }}</span>
     <span class="toc__m">{{ x.dept_label }}{% if x.minutes %}، {{ x.minutes|fa }} دقیقه{% endif %}</span>
    </a></li>
    {% endfor %}
@@ -128,35 +127,6 @@
 </section>
 {% endif %}
 
-<section class="rooms" aria-labelledby="roomsh">
- <div class="wrap">
-  <div class="rooms__in">
-   <div class="rooms__l">
-    <h2 class="rooms__t rv" id="roomsh">هر آب،<br>یک بخش</h2>
-    <div class="rooms__list rv" style="--i:1">
-     {% for s in sections %}
-     <details class="room" name="rooms" data-k="{{ loop.index0 }}"{% if loop.first %} open{% endif %}>
-      <summary><span>{{ s.label }}</span><i aria-hidden="true"></i></summary>
-      <div class="room__b">
-       <p>{{ s.desc }}</p>
-       <ul>{% for x in s.stories[:3] %}<li><a href="{{ x.href }}">{{ x.title }}</a></li>{% endfor %}</ul>
-       <a class="more" href="/{{ s.slug }}/">صفحهٔ {{ s.short or s.label }}</a>
-      </div>
-     </details>
-     {% endfor %}
-    </div>
-   </div>
-   <div class="rooms__pic rv" style="--i:2">
-    {% for s in sections %}{% if s.image %}<img class="{{ 'is-on' if loop.first }}" data-k="{{ loop.index0 }}" src="/{{ s.image.src }}" alt="{{ s.image.alt }}" width="1600" height="1200" loading="lazy" decoding="async">{% endif %}{% endfor %}
-    <p class="rooms__credit">{{ render_credit }}</p>
-   </div>
-  </div>
-  <dl class="clocks" hidden aria-label="ساعت اکنون در شهرهای خوانندگان">
-   {% for c in [('تهران','Asia/Tehran'),('دبی','Asia/Dubai'),('استانبول','Europe/Istanbul'),('لندن','Europe/London'),('تورنتو','America/Toronto'),('لس‌آنجلس','America/Los_Angeles')] %}<div><dt>{{ c[0] }}</dt><dd data-tz="{{ c[1] }}"></dd></div>{% endfor %}
-  </dl>
- </div>
-</section>
-
 <section class="desk" aria-labelledby="deskh">
  <div class="wrap desk__in">
   {% if news %}
@@ -186,11 +156,11 @@
     <div class="dyk__slider col__dyk" id="dyk-slider">{% for d in didyouknow %}<a class="dyk__item{% if loop.first %} is-on{% endif %}" href="/{{ d.link }}">{{ d.text }}</a>{% endfor %}</div>
     <div class="dyk__dots" id="dyk-dots"></div>
    </div>
-   <div class="col rv">
+   {% if site.channels.telegram_live %}<div class="col rv">
     <h3 class="col__k">پرسش شما</h3>
     <p class="col__def">پرسش سفرتان را بفرستید: ویزا، بندر، کابین. پاسخی که به کار دیگران هم بیاید، در این ستون چاپ می‌شود.</p>
     <a class="more" href="{{ site.channels.telegram }}" target="_blank" rel="noopener">فرستادن در تلگرام</a>
-   </div>
+   </div>{% endif %}
   </div>
  </div>
 </section>
@@ -201,7 +171,7 @@
   <div class="letter__f rv" style="--i:1">
    <p>نوشتهٔ تازهٔ شماره، خبرهای هفته، و یک نکتهٔ ویزا. رایگان.</p>
    {% include "_letter-form.html" %}
-   <p class="tiny"><a class="link" href="{{ site.channels.telegram }}" target="_blank" rel="noopener">کانال تلگرام</a></p>
+   {% if site.channels.telegram_live %}<p class="tiny"><a class="link" href="{{ site.channels.telegram }}" target="_blank" rel="noopener">کانال تلگرام</a></p>{% endif %}
   </div>
  </div>
 </section>
@@ -210,7 +180,7 @@
  <div class="wrap shelf__in">
   <div>
    <h2 class="shelf__h" id="shelfh">کتابخانهٔ راهنما</h2>
-   <p class="shelf__list">{% for g in guides %}<a href="/{{ g.slug }}/">{{ g.title }} <small>{{ g.n|fa }}</small></a>{% endfor %}<a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامه</a></p>
+   <p class="shelf__list">{% for g in guides %}<a href="/{{ g.slug }}/">{{ g.title }}</a>{% endfor %}<a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامه</a></p>
   </div>
   <div>
    <h2 class="shelf__h">همراهان تجاری <span class="tag">آگهی</span></h2>

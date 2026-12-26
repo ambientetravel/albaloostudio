@@ -10,15 +10,6 @@
   const story = root.classList.contains('js-story'), save = !!(navigator.connection && navigator.connection.saveData);
   let vw = innerWidth, vh = innerHeight; const nav = $('#nav');
 
-  /* clocks: what time it is where the readers are */
-  const cl = $('.clocks');
-  if (cl) { const tick = () => $$('[data-tz]', cl).forEach(e => { e.textContent = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: e.dataset.tz }).format(new Date()); });
-    try { tick(); cl.hidden = false; setInterval(tick, 20000); } catch (e) { /* no such zone: the row stays hidden */ } }
-
-  /* sections: opening one shows its picture */
-  const rooms = $$('.room'), pics = $$('.rooms__pic img');
-  rooms.forEach(r => r.addEventListener('toggle', () => { if (!r.open) return; rooms.forEach(o => { if (o !== r) o.open = false; }); pics.forEach(i => i.classList.toggle('is-on', i.dataset.k === r.dataset.k)); }));
-
   /* the globe is drawn for everyone with script; it only turns by scroll when motion is welcome */
   const gsec = $('.globe'), gcv = $('.globe__c'), cards = $$('.gcard'); let globe = null, G = null;
   const place = el => el.dataset.lon ? { lon: +el.dataset.lon, lat: +el.dataset.lat, zoom: +el.dataset.zoom || 1, mark: el.dataset.mark } : null;
@@ -42,7 +33,7 @@
   $$('.rv').forEach(e => rv.observe(e));
 
   /* the cover: cabin → porthole → sea → under → the floor of the deepest sea */
-  const win = $('.win'), pin = $('.win__pin'), wall = $('.win__wall'), cv = $('.win__sea'), face = $('.win__face'), mast = $('.win__mast'), ln = $('.win__line'), note = $('.win__note'), go = $('.win__go'), sky = $('.win__sky'), latin = $('.win__latin'), say = $('.win__say'), deep = $('.deep'), credit = $('.win__credit'), shade = $('.win__shade');
+  const win = $('.win'), pin = $('.win__pin'), wall = $('.win__wall'), cv = $('.win__sea'), face = $('.win__face'), mast = $('.win__mast'), ln = $('.win__line'), note = $('.win__note'), go = $('.win__go'), sky = $('.win__sky'), latin = $('.win__latin'), say = $('.win__say'), deep = $('.deep'), credit = $('.win__credit'), shade = $('.win__shade'), skip = $('.win__skip'); let skipAt = null;
   const sea = !save && window.Sea ? Sea(cv) : null; if (sea) win.classList.add('has-sea');
   const M = deep ? JSON.parse(deep.dataset.deep) : [], num = deep && $('.deep__n', deep), lis = deep ? $$('.deep__list li', deep) : []; let shown = -1, seaOn = false;
   const A = .30, B = .47, C = .53; // through the glass by A, waterline by B, the descent from C to the end
@@ -53,12 +44,12 @@
     const f = seg(p, .015, .15); face.style.visibility = f >= 1 ? 'hidden' : 'visible';
     mast.style.transform = `translate3d(${(f * f * 16).toFixed(2)}vw,${(-f * f * 10).toFixed(2)}vh,0)`; ln.style.transform = `translate3d(${(-f * f * 16).toFixed(2)}vw,${(f * f * 10).toFixed(2)}vh,0)`;
     mast.style.opacity = ln.style.opacity = (1 - soft(f)).toFixed(3); note.style.opacity = go.style.opacity = (1 - seg(p, .01, .06)).toFixed(3);
-    const s1 = seg(p, A * .9, A + .05), s2 = 1 - seg(p, B - .07, B - .015); sky.style.opacity = (s1 * s2).toFixed(3);
+    const s1 = seg(p, A * .9, A + .05), s2 = 1 - seg(p, B - .10, B - .06); sky.style.opacity = (s1 * s2).toFixed(3);
     latin.style.letterSpacing = `${lerp(.9, .46, out(seg(p, A * .9, B))).toFixed(3)}em`; say.style.opacity = seg(p, A + .035, A + .075).toFixed(3); sky.style.transform = `translate3d(0,${(-seg(p, A, B) * 6).toFixed(2)}vh,0)`;
-    const d = seg(p, C, .97), h = lerp(1.25, -1.25, soft(seg(p, A - .02, C - .02)));
+    const d = seg(p, C, .97), h = lerp(1.25, -1.25, soft(seg(p, A + .04, C)));
     if (sea && sea.ok) sea.at(h, Math.pow(d, 1.55));
     if (deep) {
-      const on = seg(p, C - .035, C + .02) * (1 - seg(p, .975, 1)); deep.style.opacity = on.toFixed(3); deep.style.visibility = on > 0 ? 'visible' : 'hidden';
+      const on = seg(p, C - .035, C + .02) ; deep.style.opacity = on.toFixed(3); deep.style.visibility = on > 0 ? 'visible' : 'hidden';
       const t = d * M.length, i = Math.min(M.length - 1, Math.floor(t)), a = i ? M[i - 1] : 0, m = t >= M.length ? M[M.length - 1] : lerp(a, M[i], soft(seg(t - i, 0, .72)));
       num.textContent = fa(m); deep.style.setProperty('--d', d.toFixed(4)); let r = -1; M.forEach((v, j) => { if (m >= v - .5) r = j; });
       if (r !== shown) { lis.forEach((l, j) => { l.classList.toggle('is-on', j === r); l.classList.toggle('is-past', j < r); }); shown = r; }
@@ -76,14 +67,17 @@
   };
 
   const prog = el => { const r = el.getBoundingClientRect(); return { p: clamp(-r.top / Math.max(1, r.height - vh)), vis: r.bottom > -60 && r.top < vh + 60, top: r.top, bottom: r.bottom }; };
-  let raf = 0, c1 = -1, g1 = -1, h1 = -1, was = null; const ease = (cur, to) => cur < 0 || Math.abs(to - cur) < .0004 ? to : cur + (to - cur) * .13;
+  let raf = 0, c1 = -1, g1 = -1, h1 = -1, was = null, lastY = scrollY, up = false; const ease = (cur, to) => cur < 0 || Math.abs(to - cur) < .0004 ? to : cur + (to - cur) * .13;
   const wideHull = () => vw >= 900;
   function frame(ms) {
     raf = 0; let again = false;
     const w = prog(win); if (w.vis) { const n = ease(c1, w.p); if (n !== c1 || dirty) { c1 = n; cover(n); } again = again || n !== w.p; if (sea && sea.ok) { sea.draw(ms); again = true; seaOn = true; } } else if (seaOn) { sea.rest(); seaOn = false; }
     if (gsec && globe) { const g = prog(gsec); if (g.vis) { const n = ease(g1, g.p); if (n !== g1 || dirty) { g1 = n; paintGlobe(n); } again = again || n !== g.p; } }
     if (hull && wideHull()) { const h = prog(hull); if (h.vis) { const n = ease(h1, h.p); if (n !== h1 || dirty) { h1 = n; sail(n); } again = again || n !== h.p; } }
-    const st = w.p < .03 ? 'cover' : w.bottom > 80 ? 'sea' : 'page'; if (st !== was) { nav.classList.toggle('is-cover', st === 'cover'); nav.classList.toggle('is-hidden', st === 'sea'); nav.classList.toggle('is-solid', st === 'page'); was = st; }
+    /* the bar leaves for the film and comes back the moment the reader scrolls up, as on any page */
+    const y = scrollY; if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
+    const at = w.p < .03 ? 'cover' : w.bottom > 80 ? 'sea' : 'page', st = at === 'sea' && up ? 'page' : at; if (st !== was) { nav.classList.toggle('is-cover', st === 'cover'); nav.classList.toggle('is-hidden', st === 'sea'); nav.classList.toggle('is-solid', st === 'page'); was = st; }
+    if (skip && at !== skipAt) { skip.classList.toggle('is-on', at === 'sea'); skip.tabIndex = at === 'sea' ? 0 : -1; skipAt = at; }
     dirty = false; if (again && !document.hidden) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }

@@ -21,4 +21,13 @@
   {% endfor %}
   </div>
 </div></section>
+{% if sec.shelf or sec.slug == 'school' %}
+<section class="sec sec--sand"><div class="wrap">
+  <h2 class="shelfs__h">{% if sec.slug == 'school' %}ابزار کار{% elif sec.slug == 'voyages' %}از بندرنامه{% else %}از اطلس آب‌ها{% endif %}</h2>
+  <div class="shelfs">
+  {% if sec.slug == 'school' %}<a href="/visa/"><strong>ویزانامه</strong><span>قاعدهٔ ویزا، بندر به بندر</span></a><a href="/glossary/"><strong>واژه‌نامهٔ کروز</strong><span>اصطلاح‌های بروشور و قرارداد، به فارسی</span></a><a href="/ports/"><strong>بندرنامه</strong><span>آنچه در چند ساعت می‌توان دید</span></a>{% endif %}
+  {% for x in sec.shelf %}<a href="{{ x.href }}"><strong>{{ x.title }}</strong><span>{{ x.dek }}</span></a>{% endfor %}
+  </div>
+</div></section>
+{% endif %}
 {% endblock %}

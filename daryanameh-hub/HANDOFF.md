@@ -21,7 +21,7 @@ never translated into it. One paid door per audience: Farsi readers pay on the s
 on Substack, nothing is for sale in both. Same stack as cruise24.ir and
 boutimar.ir (flat HTML on DirectAdmin), so the same deploy process.
 
-    python3 build.py           # content/ + templates/ + static/  ->  public/   (167 pages today)
+    python3 build.py           # content/ + templates/ + static/  ->  public/   (102 pages today)
     python3 build.py --check   # house rules: «خلیج فارس», no "visa-free" on easy-visa ports
     node tools/og.mjs          # share cards for new articles; then build again
     node tools/shots.mjs out/  # icons, screenshots through the scroll film, real offline test
@@ -223,7 +223,7 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
   both sign-up forms (home, and the new box at the end of every long read) send the reader to
   `<address>/subscribe` with their email filled in. Whether Substack fills the email in was not
   verifiable from here (substack.com blocked); the reader lands on the sign-up page either way.
-  While it is empty, the form says the letter starts with the first issue and nothing was saved.
+  While it is empty there is no form at all.
   It used to say «ایمیل ثبت شد» while saving nothing; that is gone.
 - **Feed:** `/journal/feed.xml`, full text of every long read with absolute links and the
   «نخست در» line, RFC 822 dates (the news feed's dates were fixed to the same format). For feed
@@ -247,11 +247,33 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
   from an agency promoting the line. Confirm before daryanameh.com goes live; to revert, point
   the balcony scene back at `img/scene-balcony.webp` (kept) and delete its `video` and `source`.
 
+## After the independent review (26 Dec 2026)
+
+A fresh reviewer's verdict: the design is ahead of the writing. What changed on the build side, and the rules it left:
+
+- **«بدون ویزا» now asks which line, not only which ports.** `visa_level()` in `build.py`, mirrored in
+  `static/js/offers.js`: free only for Seychelles-only routes or AROYA's Türkiye/Egypt routes; the same ports
+  on any other line are «نیازمند بررسی». The shared `cruise24-ir/_visa.py` is untouched and still answers
+  «free» from ports alone, so cruise24.ir may have the same gap. That is its own session's call.
+- **`/visa/` is grouped by country** from `PORT_COUNTRY`. A port added to the shared list and not to that map
+  still shows, under «دیگر», and the build prints it.
+- **An entry without `body` has no page.** It is a row, with an `id`, in its list. Write a `body` and the page
+  appears; links written as `/coll/slug/` are pointed at the row meanwhile. 61 of 122 are rows today.
+- **Department pages are gone** (`/waters/`, `/journeys/`, `/destinations/`, `/vessels/`); `/guides/` does their job.
+- **A section with fewer than three pieces leaves the menu** and returns by itself. Sections also list their atlas or port entries.
+- **Read time shows from three minutes up.**
+- **Front page:** the opening film is 5 screens on a desktop and 4.2 on a phone (was 7.6 and 6.4), with a visible
+  way past it, and the menu returns on upward scroll. The sections accordion and the clocks are gone: they
+  showed the same ten stories a third time.
+- **`/policy/` says who publishes this**: a travel agency in Kuşadası.
+- **`drafts/`** is outside the build: a sourced long piece and the editorial list for Golbarg.
+
 ## Not done, deliberately
 
 - Port/article photographs. Only the hero scenes exist (three AI-generated stills and the Explora balcony film, all credited); places show a map, ships and lines show their name on a night horizon, until licensed photos exist.
-- Newsletter: goes to Substack once `channels.substack` is set; until then the form says honestly that nothing was saved.
-- Telegram link is a placeholder handle (`t.me/daryanameh`) until the channel exists.
+- Newsletter: goes to Substack once `channels.substack` is set; until then there is no form, only a line saying the letter starts with the first issue.
+- Telegram: the handle `t.me/daryanameh` is not claimed, so no page links to it. Once it is, add `"telegram_live": true` to `site.json` → `channels`; the link and the «پرسش شما» column come back.
+- Responsible editor: `site.json` → `kunye.responsible_editor` is a placeholder in brackets, so the footer leaves the line out until a real name is there.
 - Podcast section says «به‌زودی».
 - News is three seed items only; the desk needs 3–6 a week to do its job.
 - No Jalali date *input* — front matter dates are ISO Gregorian and converted for display.

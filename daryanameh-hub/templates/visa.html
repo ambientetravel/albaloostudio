@@ -1,16 +1,37 @@
 {% extends "base.html" %}
 {% block title %}ویزانامه · ویزای کروز برای گذرنامهٔ ایرانی · {{ site.brand.fa }}{% endblock %}
-{% block description %}کدام بندرها برای گذرنامهٔ ایرانی بدون ویزا، ویزای آسان، شینگن یا ویزای دشوارند.{% endblock %}
+{% block description %}کدام بندرها برای گذرنامهٔ ایرانی ویزای شینگن، ویزای آسان یا ویزای دشوار می‌خواهند، و کدام مسیرها واقعاً بدون ویزا هستند.{% endblock %}
 {% block bodyclass %}page visa-page{% endblock %}
+{% macro group(g) %}<div class="vz__c" data-text="{{ g.text }}"><h3>{{ g.country }}</h3><p>{{ g.ports|join('، ') }}</p></div>{% endmacro %}
 {% block content %}
 <section class="pagehead"><div class="wrap"><p class="kicker">ویزانامه</p><h1 class="display display--md">ویزای کروز برای گذرنامهٔ ایرانی</h1>
-<p class="lede">قاعدهٔ خانه: فقط مسیرهای ترکیه و مصرِ AROYA و سیشل واقعاً بدون ویزا هستند. خلیج فارس و دبی «ویزای آسان» است، نه بدون ویزا. هر بندر یونانی، ایتالیایی، اسپانیایی یا فرانسوی، مسیر را شینگن می‌کند؛ حتی با سوارشدن از استانبول.</p></div></section>
-<section class="sec"><div class="wrap visa">
-  <div class="visa__col"><h2 class="pill pill--free">بدون ویزا</h2><ul>{% for p in free %}<li>{{ p }}</li>{% endfor %}</ul></div>
-  <div class="visa__col"><h2 class="pill pill--easy">ویزای آسان</h2><ul>{% for p in easy %}<li>{{ p }}</li>{% endfor %}</ul></div>
-  <div class="visa__col"><h2 class="pill pill--schengen">شینگن</h2><ul>{% for p in schengen %}<li>{{ p }}</li>{% endfor %}</ul></div>
-  <div class="visa__col"><h2 class="pill pill--hard">ویزای دشوار</h2><ul>{% for p in hard %}<li>{{ p }}</li>{% endfor %}</ul></div>
-</div><p class="tiny wrap">بندری که در هیچ فهرستی نیست «نیازمند بررسی» است؛ ما به جای حدس، همین را می‌گوییم. فهرست‌ها با شبکهٔ فروش مشترک است و با هم به‌روز می‌شوند.</p></section>
+<p class="lede">ویزا را مسیر تعیین می‌کند، نه بندر مبدأ. یک بندر یونانی، ایتالیایی، اسپانیایی یا فرانسوی کافی است تا سفری که از استانبول آغاز شده ویزای شینگن بخواهد.</p></div></section>
+
+<section class="sec sec--tight"><div class="wrap">
+  <div class="vfree">
+    <h2 class="pill pill--free">بدون ویزا، فقط در دو حالت</h2>
+    <div class="vfree__in">
+      <div><h3>سیشل</h3><p>{{ (free|selectattr('country','equalto','سیشل')|first).ports|join('، ') }}. به شرط آنکه کشتی در کشور دیگری توقف نکند.</p></div>
+      <div><h3>مسیرهای ترکیه و مصرِ <bdi>AROYA</bdi></h3>
+        <p>{% for g in free if g.country != 'سیشل' %}<strong>{{ g.country }}:</strong> {{ g.ports|join('، ') }}.{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+        <p class="vfree__no">نام این بندرها به‌تنهایی کافی نیست. همین بندرها در برنامهٔ خطی دیگر «نیازمند بررسی» است، و با یک بندر یونانی، شینگن.</p></div>
+    </div>
+  </div>
+
+  <div class="vz">
+    <div class="vz__head"><h2>بندر خود را پیدا کنید</h2><input class="filter" type="search" placeholder="نام بندر یا کشور…" data-filter="#ports" aria-label="جست‌وجوی بندر یا کشور"></div>
+    <div id="ports">
+      {% for lv, name, note, groups in [
+        ('free', 'بدون ویزا، با شرط', 'فقط سیشل، و مسیرهای ترکیه و مصرِ AROYA', free),
+        ('easy', 'ویزای آسان', 'صدورش ساده است، اما ویزا لازم است', easy),
+        ('schengen', 'ویزای شینگن', 'یک بندر از این فهرست، کل سفر را شینگن می‌کند', schengen),
+        ('hard', 'ویزای دشوار', 'آمریکا، بریتانیا و کانادا، هر کدام ویزای خودش', hard)] %}
+      <section class="vz__lv vz__lv--{{ lv }}"><header><h2 class="pill pill--{{ lv }}">{{ name }}</h2><p>{{ note }}</p></header><div class="vz__g">{% for g in groups %}{{ group(g) }}{% endfor %}</div></section>
+      {% endfor %}
+    </div>
+    <p class="tiny">بندری که در هیچ فهرستی نیست «نیازمند بررسی» است؛ به جای حدس، همین را می‌گوییم. قانون ویزا عوض می‌شود: پیش از پرداخت، از سفارت یا آژانس خود بپرسید.</p>
+  </div>
+</div></section>
 {% include "_voyage.html" %}
 {% endblock %}
 {% block scripts %}<script src="/js/story.js?v={{ v }}" defer></script>{% endblock %}

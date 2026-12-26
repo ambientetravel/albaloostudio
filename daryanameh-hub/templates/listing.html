@@ -4,14 +4,26 @@
 {% block description %}{{ coll.lede }}{% endblock %}
 {% block content %}
 <header class="dhead{% if dept %} dhead--{{ dept.slug }}{% endif %}"><div class="wrap">
-  <p class="kicker">{% if dept %}<a href="/{{ dept.slug }}/">{{ dept.label }}</a> · {% endif %}<a href="/guides/">راهنما</a></p>
+  <p class="kicker"><a href="/guides/">کتابخانهٔ راهنما</a></p>
   <h1 class="dhead__t">{{ coll.title }}</h1>
   <p class="lede">{{ coll.lede }}</p>
   <input class="filter" type="search" placeholder="فیلتر…" data-filter="#list" aria-label="فیلتر">
 </div></header>
-<section class="sec sec--tight"><div class="wrap"><h2 class="vh">همهٔ مدخل‌ها</h2><div class="sgrid" id="list">
-{% for x in stories %}<div class="sgrid__cell" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">{{ S.card(x, 'std', loop.index0 % 3) }}{% if x.visa %}<span class="pill pill--{{ 'free' if 'بدون ویزا' in x.visa else ('schengen' if 'شینگن' in x.visa else 'easy') }}">{{ x.visa }}</span>{% endif %}</div>{% endfor %}
-</div></div></section>
+{% macro pill(x) %}{% if x.visa %}<span class="pill pill--{{ 'free' if 'بدون ویزا' in x.visa else ('schengen' if 'شینگن' in x.visa else 'easy') }}">{{ x.visa }}</span>{% endif %}{% endmacro %}
+{% set full = stories|rejectattr('stub')|list %}{% set rows = stories|selectattr('stub')|list %}
+<section class="sec sec--tight"><div class="wrap" id="list">
+{% if full %}<h2 class="vh">مدخل‌ها</h2><div class="sgrid">
+{% for x in full %}<div class="sgrid__cell" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">{{ S.card(x, 'std', loop.index0 % 3) }}{{ pill(x) }}</div>{% endfor %}
+</div>{% endif %}
+{% if rows %}{#- facts only, nothing written yet: a row here, not a page of its own -#}
+<h2 class="{{ 'rows__h' if full else 'vh' }}">در یک نگاه</h2><div class="rows">
+{% for x in rows %}<article class="row" id="{{ x.slug }}" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">
+  <div><h3 class="row__t">{{ x.title }}</h3>{% if x.latin and x.latin != x.title %}<p class="row__la" dir="ltr">{{ x.latin }}</p>{% endif %}</div>
+  <p class="row__d">{{ x.dek }}</p>
+  <dl class="row__f">{% for k in coll.facts %}{% if x.facts.get(k) and x.facts[k] != '—' %}<div><dt>{{ labels.get(k, k) }}</dt><dd>{{ x.facts[k] }}</dd></div>{% endif %}{% endfor %}</dl>
+</article>{% endfor %}
+</div>{% endif %}
+</div></section>
 {% if oceans %}{% include "_oceans.html" %}{% endif %}
 {% endblock %}
 {% block scripts %}{% if oceans %}<script src="/js/story.js?v={{ v }}" defer></script>{% endif %}{% endblock %}
