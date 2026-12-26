@@ -5059,12 +5059,18 @@ _slept.clear(); _seq[:] = [_Html(_chal)] * 3
 _rq.get, _a4b._sleep = _fake_get, (lambda s: _slept.append(s))
 _rc = _a4b.main(["--leads-url", "https://x/api/leads.php", "--no-llm", "--out", str(_cd / "closed")])
 _left = len(_seq)
+_seq[:] = [_rq.ConnectTimeout("t")] * 3
+_rcu = _a4b.main(["--leads-url", "https://x/api/leads.php", "--no-llm", "--out", str(_cd / "closed")])
+_seq[:] = [_R(401)]
+_rc4 = _a4b.main(["--leads-url", "https://x/api/leads.php", "--no-llm", "--out", str(_cd / "closed")])
 _seq[:] = [_Html("<html>Database error</html>"), _R(200, {"leads": [{"id": 2}]})]
 _blip = _a4b._fetch_leads("https://x/api/leads.php")
 _rq.get, _a4b._sleep = _saved_a4
 ok("Closer: a browser-check page ends the run at once with its own code and no ack; other non-JSON is still retried",
    _rc == _a4b.EXIT_CHALLENGED == 75 and _left == 2 and not (_cd / "closed" / "manifest.json").exists()
    and _blip == [{"id": 2}])
+ok("Closer: a source that never answers has its own code, marked like a turned-away run; a refused signature is still an error",
+   _rcu == _a4b.EXIT_UNREACHABLE == 76 and 'elif [ "$RC" = "76" ]' in _wf4 and _rc4 == 2)
 ok("Closer workflow and health report agree on the marker step and the exit code",
    f"- name: {_hr.TURNED_AWAY_STEP}\n" in _wf4 and 'if [ "$RC" = "75" ]' in _wf4 and "id: qualify" in _wf4)
 

@@ -26,6 +26,13 @@ are MOVED on the server to ~/retired/<date>/, never deleted.
 A file on the server that this script never wrote (e.g. cPanel's own 404.shtml) is copied to
 ~/retired/<date>/replaced/ before an upload replaces it.
 
+GoDaddy answers some GitHub runners with its "are you a browser?" page instead of the site,
+for every URL, existing or not. That page is never taken for ours. It is a verdict on the
+runner's address, so asking again gets it again, and nothing here tries to pass it: with --ssh
+the files are read from the server's disk over the login that uploads them; without --ssh
+nothing can be compared and the script exits 75. An address that does not answer is treated
+the same way. Only a 404 means "not on the site".
+
 --ssh needs CRUISE24_SSH_KEY_FILE (a private key authorised in cPanel → SSH Access) and
 reads CRUISE24_SSH_TARGET (default ekrd2r2976p9@92.205.251.216). It uploads only to a server whose
 ED25519 host key matches HOST_FINGERPRINT (override: CRUISE24_HOST_FINGERPRINT).
@@ -45,6 +52,7 @@ import shlex
 import subprocess
 import sys
 import tarfile
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -59,6 +67,13 @@ SITE = os.environ.get("CRUISE24_SITE", "https://cruise24.me/")   # override only
 MANIFEST = HERE / "deploy" / "live.sha256"
 UA = "Mozilla/5.0 (compatible; deploy-check/1.0)"
 DOCROOT = "public_html"
+EXIT_TURNED_AWAY = 75      # same code Agent 4 uses: the host answered, or nothing did, not the site
+UNREAD = "unread"          # in place of a hash: this file could not be read over the web
+_turned_away = threading.Event()   # set once, so the other few hundred requests are not made
+
+
+class Unread(RuntimeError):
+    """The site could not be read from here. Says nothing about whether a file exists."""
 
 
 def sha(b: bytes) -> str:
@@ -103,31 +118,61 @@ def save_manifest(m: dict[str, str]) -> None:
     MANIFEST.write_text("".join(f"{m[k]}  {k}\n" for k in sorted(m)), encoding="utf-8")
 
 
+def is_challenge(ctype: str, b: bytes) -> bool:
+    """The host's browser-check page: HTTP 200, a few KB of script, no heading, no link.
+    A small page of ours taken for it costs only a check over SSH instead of the web."""
+    if "text/html" not in ctype.lower() or len(b) > 20000:
+        return False
+    low = b.lower()
+    return b"<script" in low and b"<h1" not in low and b"<a " not in low
+
+
 def live_bytes(rel: str) -> bytes | None:
-    """The file as cruise24.me serves it; None when it is not there (or unreachable)."""
+    """The file as cruise24.me serves it; None only when the site says 404. Raises Unread when
+    the host's browser check answers, or nothing usable does."""
+    if _turned_away.is_set():
+        raise Unread("this runner was already turned away")
+    why = ""
     url = SITE + urllib.parse.quote(rel)
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Cache-Control": "no-cache"})
     for _ in range(2):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read()
+                b = r.read()
+                ctype = r.headers.get("Content-Type") or ""
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-        except (urllib.error.URLError, TimeoutError, OSError):
-            pass
-    return None
+            why = f"HTTP {e.code}"
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            why = f"no answer ({e})"
+        else:
+            if is_challenge(ctype, b):
+                _turned_away.set()
+                raise Unread(f"the host's browser check answered for /{rel}")
+            return b
+    if why.startswith("no answer"):
+        _turned_away.set()
+    raise Unread(f"/{rel}: {why}")
 
 
 def live_hash(rel: str) -> str | None:
-    b = live_bytes(rel)
+    try:
+        b = live_bytes(rel)
+    except Unread:
+        return UNREAD
     return None if b is None else fingerprint(rel, b)
 
 
-def live_sailing_pages() -> set[str]:
+def live_sailing_pages(target: str = "", key: str = "") -> set[str]:
     """journeys/… pages the LIVE sitemap still lists: on a first run, before any record
     exists, this is how pages that are over are found."""
-    b = live_bytes("sitemap.xml") or b""
+    try:
+        b = live_bytes("sitemap.xml") or b""
+    except Unread:
+        if not key:
+            raise
+        b = ssh(target, key, f"cd {DOCROOT} && if [ -f sitemap.xml ]; then cat sitemap.xml; fi", capture=True)
     return set(re.findall(r"<loc>https://cruise24\.me/(journeys/[^<]+)</loc>", b.decode("utf-8", "ignore")))
 
 
@@ -135,7 +180,11 @@ def explain(rels: list[str], n: int) -> None:
     """Print how the first n differing text files differ from live, to tell a real change
     from something the server adds to every page."""
     for r in [r for r in rels if r.endswith((".html", ".xml", ".json", ".txt"))][:n]:
-        live = norm(r, live_bytes(r) or b"").decode("utf-8", "ignore").splitlines()
+        try:
+            live = norm(r, live_bytes(r) or b"").decode("utf-8", "ignore").splitlines()
+        except Unread as e:
+            print(f"--- {r}: not compared, {e}")
+            continue
         mine = (HERE / r).read_text(encoding="utf-8").splitlines()
         d = list(difflib.unified_diff(live, mine, "live/" + r, "built/" + r, n=0, lineterm=""))
         print(f"--- {r}: {len(d)} diff lines")
@@ -175,10 +224,43 @@ def pinned_known_hosts(target: str) -> str:
     return path
 
 
-def ssh(target: str, key: str, command: str, stdin: bytes | None = None) -> None:
-    subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+def ssh(target: str, key: str, command: str, stdin: bytes | None = None, capture: bool = False) -> bytes:
+    r = subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
                     "-o", f"UserKnownHostsFile={pinned_known_hosts(target)}",
-                    "-o", "ConnectTimeout=20", target, command], input=stdin, check=True)
+                    "-o", "ConnectTimeout=20", target, command], input=stdin, check=True,
+                   stdout=subprocess.PIPE if capture else None)
+    return r.stdout or b""
+
+
+# Reads names on stdin, sends back the ones that exist as one archive.
+READ_BACK = ("while IFS= read -r f; do if [ -f \"$f\" ]; then printf './%s\\n' \"$f\"; fi; done "
+             "| tar czf - -T -")
+
+
+def server_hashes(rels: list[str], target: str, key: str) -> dict[str, str | None]:
+    """The same answer as live_hashes, from the files on the server's disk; None when not there."""
+    out: dict[str, str | None] = dict.fromkeys(rels)
+    data = ssh(target, key, f"cd {DOCROOT} && {READ_BACK}", "".join(r + "\n" for r in rels).encode(), capture=True)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as t:
+        for m in t:
+            rel = m.name.removeprefix("./")
+            if m.isfile() and rel in out:
+                out[rel] = fingerprint(rel, t.extractfile(m).read())
+    return out
+
+
+def read_live(rels: list[str], target: str = "", key: str = "") -> tuple[dict[str, str | None], int]:
+    """Hashes of what is on the site, and how many of them had to be read over SSH."""
+    seen = live_hashes(rels)
+    unread = [r for r in rels if seen[r] == UNREAD]
+    if not unread:
+        return seen, 0
+    if not key:
+        raise Unread(f"{len(unread)} of {len(rels)} files could not be read from {SITE}")
+    seen.update(server_hashes(unread, target, key))
+    print(f"{len(unread)} of {len(rels)} files could not be read over the web from this runner; "
+          f"read from the server over SSH instead")
+    return seen, len(unread)
 
 
 def main() -> int:
@@ -187,7 +269,12 @@ def main() -> int:
     ap.add_argument("--explain", type=int, default=0, metavar="N", help="print how N differing files differ from live")
     ap.add_argument("--live-urls", default="", metavar="FILE",
                     help="after --ssh, write the URLs of pages confirmed changed or removed (for IndexNow)")
+    ap.add_argument("--selftest", action="store_true", help="check this script against a pretend site; no network")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    key = os.environ.get("CRUISE24_SSH_KEY_FILE", "") if args.ssh else ""
+    target = os.environ.get("CRUISE24_SSH_TARGET", "ekrd2r2976p9@92.205.251.216")
     today = dt.date.today().isoformat()
 
     every = build_bundle.deployable()
@@ -200,12 +287,12 @@ def main() -> int:
     known = load_manifest()
 
     candidates = sorted(r for r, h in local.items() if known.get(r) != h)
-    gone = sorted({r for r in known if r.startswith("journeys/")} | live_sailing_pages())
+    gone = sorted({r for r in known if r.startswith("journeys/")} | live_sailing_pages(target, key))
     gone = [r for r in gone if r not in local]
     print(f"{len(local)} files in scope; {len(candidates)} differ from the last-known live copy; "
           f"{len(gone)} sailing pages no longer built")
 
-    seen = live_hashes(candidates + gone)
+    seen, _ = read_live(candidates + gone, target, key)
     for r in candidates:
         if seen[r] == local[r]:
             known[r] = local[r]                      # already live (a manual upload, or first run)
@@ -236,8 +323,6 @@ def main() -> int:
         print(f"wrote {zpath.relative_to(HERE)}")
 
     if args.ssh and (changed or retire):
-        key = os.environ.get("CRUISE24_SSH_KEY_FILE", "")
-        target = os.environ.get("CRUISE24_SSH_TARGET", "ekrd2r2976p9@92.205.251.216")
         if not key:
             print("--ssh: CRUISE24_SSH_KEY_FILE is not set"); return 1
         if foreign:
@@ -255,7 +340,7 @@ def main() -> int:
             dest = f"retired/{today}"
             ssh(target, key, f"mkdir -p {dest}/journeys && cd {DOCROOT} && mv -f -- "
                 + " ".join(shlex.quote(r) for r in retire) + f" ../{dest}/journeys/")
-        after = live_hashes(changed + retire)
+        after, over_ssh = read_live(changed + retire, target, key)
         ok = [r for r in changed if after[r] == local[r]]
         for r in ok:
             known[r] = local[r]
@@ -264,7 +349,8 @@ def main() -> int:
                 known.pop(r, None)
         bad = [r for r in changed if r not in ok] + [r for r in retire if after[r] is not None]
         print(f"uploaded and read back: {len(ok)}/{len(changed)} files live, "
-              f"{len(retire) - sum(1 for r in retire if after[r] is not None)}/{len(retire)} pages retired")
+              f"{len(retire) - sum(1 for r in retire if after[r] is not None)}/{len(retire)} pages retired"
+              + (f" ({over_ssh} confirmed on the server's disk over SSH, not over the web)" if over_ssh else ""))
         save_manifest(known)
         if args.live_urls:
             # Only what was read back: a changed page now live, or a retired page now gone.
@@ -281,5 +367,89 @@ def main() -> int:
     return 0
 
 
+def selftest() -> int:
+    """The cases of 25 Dec 2026: 350 files uploaded, then "0/350 live", because every URL
+    answered with the host's browser check. No network: the web and the server are stand-ins."""
+    import tempfile
+    from unittest import mock
+
+    challenge = b"<!DOCTYPE html><html><head><script nonce='x'>(function(){})()</script></head><body></body></html>"
+    page = b"<html><body><h1>Hi</h1><a href='/'>home</a></body></html>"
+    fails = []
+
+    def ok(name: str, cond: bool) -> None:
+        print(("ok    " if cond else "FAIL  ") + name)
+        if not cond:
+            fails.append(name)
+
+    class Resp(io.BytesIO):
+        def __init__(self, b: bytes, ctype: str = "text/html; charset=UTF-8"):
+            super().__init__(b)
+            self.headers = {"Content-Type": ctype}
+
+    def web(answer):
+        calls.clear()
+        _turned_away.clear()
+
+        def opened(req, timeout=0):
+            calls.append(req.full_url)
+            a = answer(req.full_url)
+            if isinstance(a, Exception):
+                raise a
+            return a
+        return mock.patch.object(urllib.request, "urlopen", opened)
+
+    def missing(url: str) -> Exception:
+        return urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+    calls: list[str] = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp) / DOCROOT
+        (root / "journeys").mkdir(parents=True)
+        (root / "a.html").write_bytes(page + b"\n")
+        (root / "journeys/x y's.html").write_bytes(page)
+
+        def server(target, key, command, stdin=None, capture=False):
+            return subprocess.run(["sh", "-c", command], input=stdin, cwd=tmp, check=True,
+                                  stdout=subprocess.PIPE).stdout
+
+        names = ["a.html", "journeys/x y's.html", "nope.html"]
+        want = {"a.html": fingerprint("a.html", page), "journeys/x y's.html": fingerprint("b.html", page), "nope.html": None}
+        with mock.patch.object(sys.modules[__name__], "ssh", server):
+            with web(lambda u: missing(u) if "nope" in u else Resp(page)):
+                ok("a normal site is read over the web; 404 is the only 'not there'", read_live(names, "t", "k") == (want, 0))
+            with web(lambda u: Resp(challenge)):
+                got = read_live(names, "t", "k")
+                ok("browser check: every file is read from the server, a missing one stays missing", got == (want, 3))
+            many = [f"p{i}.html" for i in range(300)]
+            with web(lambda u: Resp(challenge)):
+                live_hashes(many)
+                ok("browser check: the rest of the requests are not made", len(calls) <= 12)
+            with web(lambda u: urllib.error.URLError("timed out")):
+                ok("no answer: read from the server too", read_live(names, "t", "k") == (want, 3))
+            with web(lambda u: urllib.error.HTTPError(u, 503, "busy", {}, None)):
+                ok("HTTP 503 is not 'not there'", live_hash("a.html") == UNREAD)
+            for what, answer in (("browser check", Resp(challenge)), ("no answer", urllib.error.URLError("x"))):
+                with web(lambda u: answer):
+                    try:
+                        read_live(["a.html"]); raised = False
+                    except Unread:
+                        raised = True
+                    ok(f"{what} without --ssh: refuses to guess", raised)
+            with web(lambda u: Resp(challenge)):
+                ok("nothing on the server yet: an empty answer, not an error", server_hashes(["nope.html"], "t", "k") == {"nope.html": None})
+    _turned_away.clear()
+    # None of our own finished pages may look like the check (redirect stubs and the embed may; see is_challenge).
+    odd = [p.relative_to(HERE).as_posix() for p in build_bundle.deployable()
+           if p.suffix == ".html" and p.parent.name in ("journeys", "guides") and is_challenge("text/html", p.read_bytes())]
+    ok("no sailing page or guide of ours looks like the browser check", not odd)
+    print("ALL PASS" if not fails else f"{len(fails)} FAILED")
+    return 1 if fails else 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Unread as e:
+        print(f"NOT compared, nothing shipped: {e}")
+        sys.exit(EXIT_TURNED_AWAY)
