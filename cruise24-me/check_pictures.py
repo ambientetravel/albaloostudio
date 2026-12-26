@@ -4,8 +4,8 @@ Every picture on cruise24.me, checked on the live server. Reads only, sends noth
 
   1. Every picture and video any page names (img, poster, background, share picture, voyage list)
      is fetched once: it must answer 200, open as a picture, and match the file in the repository.
-  2. With --browser: every page that is not a single sailing, and one sailing page for each
-     different set of pictures, is opened live at desktop and phone size.
+  2. With --browser: every page that is not a single sailing, and enough sailing pages to show
+     every picture they use, is opened live at desktop and phone size.
 
     python3 check_pictures.py [--browser]        exit 1 when anything is broken
 """
@@ -136,15 +136,17 @@ def main():
         print(f"  {u}: {w}; used on {len(where[u])} page(s), e.g. {where[u][0]}")
     bad = []
     if "--browser" in sys.argv:
-        one, sets = [], set()
-        for p, us in used.items():
-            if p.startswith("journeys/"):
-                if frozenset(us) in sets:
-                    continue
-                sets.add(frozenset(us))
+        # Sailing pages share one layout: open just enough of them to see every picture they use.
+        one = [p for p in used if not p.startswith("journeys/")]
+        sailing = {p: us for p, us in used.items() if p.startswith("journeys/")}
+        left = set().union(*sailing.values())
+        while left:
+            p = max(sailing, key=lambda q: len(sailing[q] & left))
+            left -= sailing.pop(p)
             one.append(p)
+        n = sum(p.startswith("journeys/") for p in one)
         done, bad = browse(one)
-        print(f"BROWSER {len(one)} live pages ({len(sets)} sailing pages, one per set of pictures) at 2 sizes: "
+        print(f"BROWSER {len(one)} live pages ({n} sailing pages, enough to show every picture) at 2 sizes: "
               f"{done['views']} views, {done['pictures']} pictures seen, {len(bad)} views with a fault")
         for b in bad:
             print("  ", *b)
