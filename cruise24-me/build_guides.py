@@ -75,6 +75,7 @@ def round_trip(pattern: str):
 GUIDES = [
     {
         "slug": "rhine-river-cruise-amsterdam-zurich",
+        "seo": "Amsterdam to Zurich river cruises on the Rhine",
         "title": "Rhine river cruises between Amsterdam and Zurich",
         "short": "Rhine: Amsterdam ↔ Zurich",
         "query": "Scenic river cruise Amsterdam to Zurich",
@@ -87,6 +88,7 @@ GUIDES = [
     },
     {
         "slug": "river-cruise-prague-amsterdam",
+        "seo": "Prague to Amsterdam river cruises",
         "title": "River cruises between Prague and Amsterdam",
         "short": "Prague ↔ Amsterdam",
         "query": "Prague to Amsterdam river cruise",
@@ -99,6 +101,7 @@ GUIDES = [
     },
     {
         "slug": "river-cruise-amsterdam-budapest",
+        "seo": "Amsterdam to Budapest river cruises",
         "title": "River cruises between Amsterdam and Budapest",
         "short": "Amsterdam ↔ Budapest",
         "query": "Scenic Amsterdam to Budapest",
@@ -111,6 +114,7 @@ GUIDES = [
     },
     {
         "slug": "danube-river-cruise-budapest-bucharest",
+        "seo": "Budapest to Bucharest river cruises",
         "title": "Lower Danube river cruises: Budapest to Bucharest",
         "short": "Danube: Budapest ↔ Bucharest",
         "query": "Scenic Budapest to Bucharest",
@@ -159,6 +163,7 @@ GUIDES = [
     },
     {
         "slug": "cruise-istanbul-to-athens",
+        "seo": "Istanbul to Athens cruises",
         "title": "Cruises between Istanbul and Athens",
         "short": "Istanbul ↔ Athens",
         "query": "Cruise from Istanbul to Athens",
@@ -296,7 +301,7 @@ def facts(ss) -> str:
     stop = collections.Counter()
     for s in ss:
         stop.update(set(ports(s)[1:-1]))
-    top = [p for p, _ in stop.most_common(8)]
+    top = sorted(stop, key=lambda p: (-stop[p], p))[:8]   # ties by name: the same data must build the same page
     who = "".join(f"<li><b>{esc(l)}</b>: {n} sailing{'s' if n != 1 else ''}, on {esc(and_list(sorted(ships[l])))}</li>" for l, n in lines.most_common())
     span = (f"{date.fromisoformat(months[0] + '-01').strftime('%B %Y')} to {date.fromisoformat(months[-1] + '-01').strftime('%B %Y')}"
             if months else "dates on request")
@@ -316,6 +321,15 @@ def visa_block(ss) -> str:
     return (f'<h2 class="h-sub">Visa on this route</h2><p>The rule follows the ports, not where you board: one call in a Schengen '
             f'country puts the whole cruise under Schengen rules. Your residence visa does not change this; your passport does.</p>'
             f'<ul class="ticks">{items}</ul>')
+
+
+def seo_tail(ss, with_years: bool = True) -> str:
+    """" 2027–2028, from €4,990": the seasons and the lowest open fare, for the search result."""
+    deps = [d for s in ss for d in s["departures"]]
+    ys = sorted({d["date"][:4] for d in deps})
+    ps = [d["priceFrom"] for d in deps if d.get("priceFrom") and not d.get("soldOut")]
+    span = "" if not (ys and with_years) else f" {ys[0]}" if len(ys) == 1 else f" {ys[0]}–{ys[-1]}"
+    return span + (f", from €{min(ps):,}" + ("" if with_years else " per person") if ps else "")
 
 
 def guide_page(g, ss, all_guides, page_fn) -> str:
@@ -342,8 +356,8 @@ def guide_page(g, ss, all_guides, page_fn) -> str:
   </aside>
 </div></section>
 '''
-    return page_fn(slug=f"guides/{g['slug']}.html", base="../", title=f"{g['title']} · Cruise24",
-                   desc=f"{g['title']}: {len(ss)} itineraries from {and_list(sorted({s['line'] for s in ss}))}, with every departure, the ports and the visa rule.",
+    return page_fn(slug=f"guides/{g['slug']}.html", base="../", title=f"{g.get('seo') or g['title']}{seo_tail(ss)} · Cruise24", name=g["title"],
+                   desc=f"{g['title']}: {sum(len(s['departures']) for s in ss)} departures from {and_list(sorted({s['line'] for s in ss}))}{seo_tail(ss, False)}. Every departure, the ports and the visa rule.",
                    body=body)
 
 
@@ -395,12 +409,12 @@ def residence_page(sailings, page_fn) -> str:
                       + "<ul class=\"ticks\">" + "".join(f'<li><a href="{esc(s["url"])}">{esc(s["title"])}</a>, {esc(s["line"])}, {esc(fmt_date(next_dep(s)))}</li>' for s in ex) + "</ul>")
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
   <div class="wrap"><span class="kicker">Visa guide</span><h1>Which cruises can I take on a UAE or GCC residence visa?</h1>
-  <p>Your residence visa lets you live in the Gulf and come home to it. Which cruises you can take depends on your passport and the ports a ship calls at.</p></div>
+  <p>Your residence visa lets you live in the GCC and come home to it. Which cruises you can take depends on your passport and the ports a ship calls at.</p></div>
 </section>
 <section class="section light" style="padding-top:40px"><div class="wrap sailing">
   <div>
     <h2 class="h-sub">The short answer</h2>
-    <p>A UAE, Saudi, Qatari, Omani, Kuwaiti or Bahraini residence permit is not itself a visa for the countries a cruise visits. A few countries ease their rules for Gulf residents, and we check that for you. For a cruise, two things decide what you need. The first is your passport. The second is the ports: one Schengen port puts the whole voyage under Schengen rules, and one US port under US rules.</p>
+    <p>A UAE, Saudi, Qatari, Omani, Kuwaiti or Bahraini residence permit is not itself a visa for the countries a cruise visits. A few countries ease their rules for GCC residents, and we check that for you. For a cruise, two things decide what you need. The first is your passport. The second is the ports: one Schengen port puts the whole voyage under Schengen rules, and one US port under US rules.</p>
     <p>Below, the {len(sailings)} itineraries in our inventory today are grouped by the visa rule that applies to them, with that group's wording as it appears on each sailing page and a few examples.</p>
     {"".join(blocks)}
     <h2 class="h-sub">What we do</h2>
@@ -414,7 +428,7 @@ def residence_page(sailings, page_fn) -> str:
 '''
     return page_fn(slug="guides/cruises-on-a-uae-gcc-residence-visa.html", base="../",
                    title="Which cruises can I take on a UAE or GCC residence visa? · Cruise24",
-                   desc="A Gulf residence permit is not a visa for anywhere else. Our live inventory grouped by the visa rule that applies, with examples.",
+                   desc="A GCC residence permit is not a visa for anywhere else. Our live inventory grouped by the visa rule that applies, with examples.",
                    body=body)
 
 
@@ -427,7 +441,7 @@ def hub_page(entries, page_fn) -> str:
 <section class="section light" style="padding-top:40px"><div class="wrap"><ul class="ticks">{items}</ul></div></section>
 '''
     return page_fn(slug="guides.html", title="Route and visa guides · Cruise24",
-                   desc="Route guides for the Rhine, Danube, Adriatic, Aegean, Cape Verde and Cape Horn, and visa guides for Gulf residents.", body=body)
+                   desc="Route guides for the Rhine, Danube, Adriatic, Aegean, Cape Verde and Cape Horn, and visa guides for GCC residents.", body=body)
 
 
 def build(sailings, page_fn) -> tuple[dict[str, str], dict[str, list[tuple[str, str]]], dict]:

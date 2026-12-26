@@ -244,7 +244,39 @@ def apply(existing, fetched, today, authoritative, stale_before=None):
         n["syncedAt"] = today
         out.append(n)
         stats["new"] += 1
+    stats["superseded"] = supersede(out)
     return out, stats
+
+
+def supersede(sailings):
+    """One CruiseHost voyage code is one voyage. When a line changes its ports, the route (and so
+    our itinerary id) changes but the code does not, and the old record would stay on sale next to
+    the new one with yesterday's ports and fare until it went stale (47 voyages on 26 Dec 2026,
+    16 of them at an old fare). The record seen last keeps the voyage. Returns how many departures
+    were taken off older records; a record left with none is hidden."""
+    newest = {}
+    for s in sailings:
+        if s.get("hidden"):
+            continue
+        for d in s.get("departures", []):
+            c = d.get("cruisehostId")
+            if c:
+                newest[c] = max(newest.get(c, ""), s.get("syncedAt") or "")
+    n = 0
+    for s in sailings:
+        if s.get("hidden"):
+            continue
+        # two records seen the same day are both what CruiseHost sells: neither is dropped
+        keep = [d for d in s.get("departures", []) if (s.get("syncedAt") or "") >= newest.get(d.get("cruisehostId"), "")]
+        if len(keep) == len(s.get("departures", [])):
+            continue
+        n += len(s["departures"]) - len(keep)
+        s["departures"] = keep
+        prices = [d["priceFrom"] for d in keep if d.get("priceFrom")]
+        s["priceFrom"] = min(prices) if prices else None
+        if not keep:
+            s["hidden"] = True
+    return n
 
 
 def fetch_ship_images(sailings, verbose=True):
@@ -392,6 +424,13 @@ def selftest():
     back = {k: v for k, v in old.items() if k != "hidden"}
     merged, st = apply([dict(old, hidden=True)], [back], today, authoritative=False, stale_before="2026-09-06")
     assert not merged[0].get("hidden") and st["updated"] + st["unchanged"] == 1, "seen again -> shown again"
+    # the line changes a port: same voyage code, new route, and only the new one stays on sale
+    was = {"cruisehostId": "R1", "syncedAt": "2026-09-20", "priceFrom": 80, "departures": [
+        {"date": "2027-05-01", "priceFrom": 80, "cruisehostId": "V1"}, {"date": "2027-06-01", "priceFrom": 90, "cruisehostId": "V2"}]}
+    now = {"cruisehostId": "R2", "priceFrom": 95, "departures": [{"date": "2027-05-01", "priceFrom": 95, "cruisehostId": "V1"}]}
+    merged, st = apply([was], [now], today, authoritative=False)
+    assert st["superseded"] == 1 and [d["cruisehostId"] for d in merged[0]["departures"]] == ["V2"] and merged[0]["priceFrom"] == 90, merged
+    assert not merged[0].get("hidden") and len(merged[1]["departures"]) == 1, merged
     # spread: every page of every family exactly once per cycle, about 1/7 a day
     for n in (1, 6, 39, 106, 109):
         cur, cover = 1, []

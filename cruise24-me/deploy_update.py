@@ -128,7 +128,7 @@ def live_sailing_pages() -> set[str]:
     """journeys/… pages the LIVE sitemap still lists: on a first run, before any record
     exists, this is how pages that are over are found."""
     b = live_bytes("sitemap.xml") or b""
-    return set(re.findall(r"<loc>https://cruise24\.me/(journeys/[^<]+)</loc>", b.decode("utf-8", "ignore")))
+    return set(re.findall(r"<loc>https://cruise24\.me/((?:journeys|routes)/[^<]+)</loc>", b.decode("utf-8", "ignore")))
 
 
 def explain(rels: list[str], n: int) -> None:
@@ -200,7 +200,7 @@ def main() -> int:
     known = load_manifest()
 
     candidates = sorted(r for r, h in local.items() if known.get(r) != h)
-    gone = sorted({r for r in known if r.startswith("journeys/")} | live_sailing_pages())
+    gone = sorted({r for r in known if r.startswith(("journeys/", "routes/"))} | live_sailing_pages())
     gone = [r for r in gone if r not in local]
     print(f"{len(local)} files in scope; {len(candidates)} differ from the last-known live copy; "
           f"{len(gone)} sailing pages no longer built")
@@ -253,8 +253,9 @@ def main() -> int:
             ssh(target, key, f"cd {DOCROOT} && tar xzf -", buf.getvalue())
         if retire:
             dest = f"retired/{today}"
-            ssh(target, key, f"mkdir -p {dest}/journeys && cd {DOCROOT} && mv -f -- "
-                + " ".join(shlex.quote(r) for r in retire) + f" ../{dest}/journeys/")
+            for d in sorted({r.split("/")[0] for r in retire}):
+                ssh(target, key, f"mkdir -p {dest}/{d} && cd {DOCROOT} && mv -f -- "
+                    + " ".join(shlex.quote(r) for r in retire if r.startswith(d + "/")) + f" ../{dest}/{d}/")
         after = live_hashes(changed + retire)
         ok = [r for r in changed if after[r] == local[r]]
         for r in ok:

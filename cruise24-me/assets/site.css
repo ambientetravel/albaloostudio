@@ -324,6 +324,18 @@ footer .group{border-top:2px dotted var(--line-on-ink)}
 .fares-wrap{max-height:420px;overflow:auto;margin:0 -4px;padding:0 4px}
 .fares tr.sold td{color:var(--muted);text-decoration:line-through}
 .fares tr.sold td:last-child{text-decoration:none;font-weight:600}
+/* route pages: every departure in full, ship column reads left, enquiry form inside the white card */
+.fares-wrap.all{max-height:none}
+.fares.by-ship td:first-child{white-space:nowrap} .fares.by-ship a{border-bottom:1px solid var(--accent)}
+.farebox .btn.full{text-align:center}
+.fares.by-ship td:nth-child(3),.fares.by-ship th:nth-child(3){text-align:left;padding-left:24px}
+.farebox .form{grid-template-columns:minmax(0,1fr)}
+.farebox .form label,.farebox .form .note{color:var(--muted)}
+.farebox .form input,.farebox .form select,.farebox .form textarea{width:100%;min-width:0;color:var(--text);background:#fff;border-color:var(--line)}
+.farebox .form .note.ok{color:var(--text)} .farebox .form .note.err{color:#b3261e}
+.routes-index .h-sub{font-size:1.5rem;margin:40px 0 12px}
+.routes-index .routes-list{display:block;columns:2;column-gap:48px} .routes-index .routes-list li{break-inside:avoid;margin-bottom:8px}
+@media (max-width:760px){.routes-index .routes-list{columns:1}.fares.by-ship td:nth-child(3),.fares.by-ship th:nth-child(3){padding-left:14px}}
 
 /* footer: Ambiente Group band */
 footer .group-band{margin-top:44px;padding-top:28px;border-top:2px dotted var(--line-on-ink)}

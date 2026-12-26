@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import port_countries  # noqa: E402  (the wider port -> country rules)
 import jsonld  # noqa: E402
 import build_guides  # noqa: E402  (route and visa guides, built from the same inventory)
+import build_routes  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "data" / "sources"
@@ -305,17 +306,17 @@ def visa_lines(codes: list[str]) -> list[str]:
     if "TR" in cs:
         out.append("Türkiye: visa-free or e-visa for many passports, not all.")
     if cs & {"US", "PR", "VI"}:
-        out.append("United States: visa or ESTA.")
+        out.append("United States: a US visa, or an ESTA if your passport is in the Visa Waiver Program.")
     if cs & {"GB", "GG"}:
         out.append("United Kingdom: its own entry rules (an ETA for many passports), separate from Schengen.")
     if "IE" in cs:
         out.append("Ireland: outside Schengen, with its own entry rules.")
     if "RS" in cs:
-        out.append("Serbia is outside Schengen: if you need a Schengen visa, it should be multiple-entry.")
+        out.append("Serbia is outside Schengen, so the ship leaves and re-enters the Schengen area: ask us before booking what your visa has to allow.")
     if "CY" in cs:
         out.append("Cyprus: EU but outside Schengen, with its own entry rules.")
     if cs & {"GL", "FO", "SJ"}:
-        out.append("Greenland, the Faroes and Svalbard are outside Schengen: if you need a Schengen visa, it should be multiple-entry and valid for them.")
+        out.append("Greenland, the Faroes and Svalbard are outside Schengen, with their own entry rules: ask us before booking what your visa has to allow.")
     if "CA" in cs:
         out.append("Canada: visa or eTA.")
     if cs & {"BL", "MQ", "GF", "PF"}:
@@ -441,7 +442,7 @@ def chrome():
     return head, nav, foot
 
 
-def page(head, nav, foot, *, slug, title, desc, body, base="", canonical=None):
+def page(head, nav, foot, *, slug, title, desc, body, base="", canonical=None, **ld):
     h = head
     h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", h, flags=re.S)
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', h)
@@ -453,13 +454,14 @@ def page(head, nav, foot, *, slug, title, desc, body, base="", canonical=None):
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', "", h, flags=re.S)
     if base:
         h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{base}">', 1)
-    h += jsonld.block(slug, title, desc, url)
+    h += jsonld.block(slug, title, desc, url, **ld)
     return (h + "</head>\n<body data-page=\"journeys\">\n" + nav + body + foot +
             '\n<script src="assets/vendor/gsap.min.js"></script>\n<script src="assets/vendor/ScrollTrigger.min.js"></script>\n'
             '<script src="assets/site.js"></script>\n<script src="assets/journeys.js"></script>\n</body>\n</html>\n')
 
 
 GUIDE_LINKS: dict[str, list[tuple[str, str]]] = {}   # sailing id -> [(guide url, label)], filled in main()
+ROUTE_LINKS: dict[str, tuple[str, str, int]] = {}    # sailing id -> (route page, its name, departures on it)
 STATIC_CARDS = 36   # written into the HTML for crawlers and no-JS; journeys.js renders the rest from the index
 
 
@@ -528,7 +530,7 @@ def listing(sailings, head, nav, foot) -> str:
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
   <img src="{esc(m("Thumbnail-Vertical.jpg"))}" alt="" loading="eager">
   <div class="wrap"><span class="kicker">Journeys</span><h1>Sailings you can book</h1>
-  <p>{len(sailings)} sailings from {and_list(sorted({s["line"] for s in sailings}))}. {n_focus} of them call in Türkiye, Greece or Italy, and those come first. {fare_sources(sailings)} Every fare is confirmed with the line before you commit. <a href="guides.html" style="border-bottom:1px solid var(--accent)">Route and visa guides</a>.</p></div>
+  <p>{len(sailings)} sailings from {and_list(sorted({s["line"] for s in sailings}))}. {n_focus} of them call in Türkiye, Greece or Italy, and those come first. {fare_sources(sailings)} Every fare is confirmed with the line before you commit. Browse <a href="routes.html" style="border-bottom:1px solid var(--accent)">cruises by route</a> or read the <a href="guides.html" style="border-bottom:1px solid var(--accent)">route and visa guides</a>.</p></div>
 </section>
 <section class="section light" style="padding-top:28px">
   <div class="wrap">
@@ -545,7 +547,7 @@ def listing(sailings, head, nav, foot) -> str:
     </div>
     <p style="text-align:center;margin-top:28px"><button class="btn" id="fmore" type="button" style="color:var(--text)">Show more sailings</button></p>
     <p class="fine" id="fempty" hidden>Nothing matches those choices. Clear one of them, or <a href="contact.html" style="border-bottom:1px solid var(--accent)">tell us what you have in mind</a>.</p>
-    <p class="fine" style="margin-top:32px">Sources: {", ".join(f"{k} ({v})" for k, v in lines.items())}. Silversea and Scenic join when their CruiseHost inventory is connected.</p>
+    <p class="fine" style="margin-top:32px">Sources: {", ".join(f"{k} ({v})" for k, v in lines.items())}.</p>
   </div>
 </section>
 '''
@@ -610,15 +612,45 @@ def detail(s, head, nav, foot) -> str:
     {fares}
     <p class="fine">{esc(s["priceBasis"])}. Source: {esc(s["source"])}{", as of " + date.fromisoformat(s["asOf"]).strftime("%-d %B %Y") if s["asOf"] else ""}. The line adds its service charge where it applies; we confirm the live fare and cabin before you commit.</p>
     <a class="btn solid full" href="contact.html#{esc(s["id"])}">Ask about this sailing</a>
-    <a class="btn full" href="journeys.html">All sailings</a>
+    {f'<a class="btn full" href="{esc(rt[0])}">All {esc(rt[1])}{f" ({rt[2]} departures)" if rt[2] > 1 else ""}</a>' if (rt := ROUTE_LINKS.get(s["id"])) else '<a class="btn full" href="journeys.html">All sailings</a>'}
     {"".join(f'<p class="fine" style="margin-top:14px">Route guide: <a href="{esc(u)}" style="border-bottom:1px solid var(--accent)">{esc(t)}</a></p>' for u, t in GUIDE_LINKS.get(s["id"], []))}
   </aside>
 </div></section>
 '''
     return page(head, nav, foot, slug=f"journeys/{s['id']}.html", base="../",
                 title=s.get("_seo") or seo_title(s),
-                desc=f"{s['line']} {ship}: {s['nights']} nights, {pretty_port(s['route'][0])} to {pretty_port(s['route'][-1])}." + (f" From {euro(s['priceFrom'])} per person." if s["priceFrom"] else ""),
-                body=body)
+                desc=sailing_desc(s), body=body, **sailing_ld(s))
+
+
+def sailing_desc(s) -> str:
+    """What the search result says: ship once (never "Scenic Scenic Opal"), date, fare, what is on the page."""
+    ship = " or ".join(s["ships"])
+    who = ship if ship.lower().startswith(s["line"].lower().split()[0]) else f"{s['line']} {ship}"
+    a, b = short_port(s["route"][0]), short_port(s["route"][-1])
+    way = f"round trip from {a}" if a == b else f"{a} to {b}"
+    ds = dates_of(s)
+    when = "" if not ds else (f", {date.fromisoformat(ds[0]).strftime('%-d %b %Y')}" if len(ds) == 1
+                              else f", {len(ds)} departures from {date.fromisoformat(ds[0]).strftime('%-d %b %Y')}")
+    fare = f" From {euro(s['priceFrom'])} per person." if s["priceFrom"] else ""
+    return f"{who}: {way}, {s['nights']} nights{when}.{fare} The ports in order, every fare and the visa rule."
+
+
+def sailing_ld(s) -> dict:
+    """Route breadcrumb and a schema.org Trip: only the ports, line and fares already on the page."""
+    crumbs = [("Journeys", "journeys.html")]
+    if s["id"] in ROUTE_LINKS:
+        crumbs = [("Cruise routes", "routes.html"), (ROUTE_LINKS[s["id"]][1], ROUTE_LINKS[s["id"]][0])]
+    url = "https://cruise24.me/" + s["url"]
+    ports = list(dict.fromkeys(x for x in (pretty_port(p) for p in s["route"]) if x != "At sea"))
+    trip = {"@type": "Trip", "name": s["title"], "url": url,
+            "itinerary": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "item": {"@type": "Place", "name": n}} for i, n in enumerate(ports)]},
+            "provider": {"@type": "Organization", "name": s["line"]}}
+    offers = [{"@type": "Offer", "price": d["priceFrom"], "priceCurrency": s.get("currency") or "EUR", "url": url,
+               "name": f"Departure {d['date']}, per person"} for d in s["departures"] if d.get("priceFrom") and not d.get("soldOut")]
+    if offers:
+        trip["offers"] = offers
+    return {"crumbs": crumbs, "extra": [trip]}
 
 
 # Port notes for the focus countries. Short, and only what is well established; no
@@ -733,6 +765,16 @@ def main() -> int:
     GUIDE_LINKS.clear()
     GUIDE_LINKS.update(links)
     out.update(guide_files)
+    sm = HERE / "sitemap.xml"
+    route_files, route_links, route_mod = build_routes.build(
+        sailings, lambda **kw: page(head, nav, foot, **kw), short_port, euro, links, sm.read_text(encoding="utf-8") if sm.exists() else "")
+    ROUTE_LINKS.clear()
+    ROUTE_LINKS.update(route_links)
+    for s in sailings:   # a route a guide covers has no route page: the guide is its page
+        if s["id"] not in ROUTE_LINKS and links.get(s["id"]):
+            u, label = links[s["id"]][0]
+            ROUTE_LINKS[s["id"]] = (u, label + (" river cruises" if s.get("kind") == "RIVER" else " cruises"), guide_stats[u[7:-5]]["departures"])
+    out.update(route_files)
     # ships.html and itineraries.html are redirects now (to lines.html#ships, destinations.html#itineraries)
     static = ["", "journeys.html", "destinations.html", "ports.html", "lines.html", "mice.html", "about.html",
               "journal.html", "contact.html", "conditions.html", "imprint.html", "privacy.html"]
@@ -742,6 +784,7 @@ def main() -> int:
     built = {"", "journeys.html", "destinations.html", "ports.html"}
     entries = [(f"https://cruise24.me/{p}", TODAY if p in built else None) for p in static] + \
               [(f"https://cruise24.me/{g}", TODAY) for g in sorted(guide_files)] + \
+              [("https://cruise24.me/routes.html", TODAY)] + sorted((f"https://cruise24.me/{r}", m) for r, m in route_mod.items()) + \
               [(f"https://cruise24.me/{s['url']}", s.get("asOf")) for s in sailings]
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                           + "".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{m}</lastmod>" if m else "") + "</url>\n" for u, m in entries)
@@ -754,7 +797,7 @@ def main() -> int:
             raise SystemExit("«Arabian Gulf» in generated output — refused")
         if k != "data/data-checks.json" and re.search(r"boutimar|\.ir\b", text, re.I):
             raise SystemExit(f"{k}: mentions boutimar/.ir — cruise24.me must not; refused")
-    stale = [p for d in ("journeys", "guides") if (HERE / d).exists()
+    stale = [p for d in ("journeys", "guides", "routes") if (HERE / d).exists()
              for p in (HERE / d).glob("*.html") if f"{d}/{p.name}" not in out]
     if check:
         diff = [k for k, v in out.items() if not (HERE / k).exists() or (HERE / k).read_text(encoding="utf-8") != v]
@@ -762,13 +805,14 @@ def main() -> int:
         return 1 if diff or stale else 0
     (HERE / "journeys").mkdir(exist_ok=True)
     (HERE / "guides").mkdir(exist_ok=True)
+    (HERE / "routes").mkdir(exist_ok=True)
     for p in stale:
         p.unlink()
     for k, v in out.items():
         (HERE / k).write_text(v, encoding="utf-8")
     c = Counter(s["line"] for s in sailings)
     print(f"{len(sailings)} sailings ({dict(c)}), {sum(1 for s in sailings if s['focus'])} in Türkiye/Greece/Italy; "
-          f"wrote journeys.html + {len(sailings)} pages + {len(guide_files)} guide pages; removed {len(stale)} stale")
+          f"wrote journeys.html + {len(sailings)} pages + {len(guide_files)} guide pages + {len(route_mod)} route pages; removed {len(stale)} stale")
     return 0
 
 
