@@ -12,6 +12,8 @@
 
     <p class="srcline">منبع: {% if item.source_url %}<a class="link" href="{{ item.source_url }}" rel="nofollow noopener" target="_blank">{{ item.source }}</a>{% else %}{{ item.source }}{% endif %}</p>
 
+    {% include "_share.html" %}
+
     {% if related %}
     <nav class="related" aria-label="در دریانامه">
       <h2 class="display--sm">در دریانامه</h2>

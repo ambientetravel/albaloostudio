@@ -4,8 +4,10 @@
 {% block content %}
 <article class="detail" data-offline="{{ 'yes' if item.offline else 'no' }}">
   <header class="ghead">
-    <div class="wrap ghead__in">
-      <p class="kicker">{% if dept %}<a href="/{{ dept.slug }}/">{{ dept.label }}</a> · {% endif %}<a href="/{{ coll.slug }}/">{{ coll.title }}</a>{% if item.kicker %} · {{ item.kicker }}{% endif %}</p>
+    {% set short = item.title.split(' ·')[0].split(' (')[0] %}
+    <div class="ghead__two{% if not (story.map or (item.image and item.image.src)) %} ghead__two--solo{% endif %}">
+    <div class="ghead__in">
+      <p class="kicker"><a href="/{{ coll.slug }}/">{{ coll.title }}</a>{% if item.kicker %} · {{ item.kicker }}{% endif %}</p>
       <h1 class="display ghead__t">{{ item.title }}</h1>
       {% if item.latin and item.latin != item.title %}<p class="latin">{{ item.latin }}</p>{% endif %}
       <p class="ghead__dek">{{ item.summary }}</p>
@@ -13,13 +15,15 @@
       {% if item.offline %}<button class="btn btn--ghost btn--sm" data-save-offline>ذخیره برای خواندن روی کشتی</button>{% endif %}
     </div>
     {% if item.image and item.image.src %}<figure class="ghead__photo"><img src="{{ item.image.src }}" alt="{{ item.image.alt or item.title }}">{% if item.image.credit %}<figcaption>عکس: {{ item.image.credit }}</figcaption>{% endif %}</figure>
-    {% else %}<div class="wrap"><div class="ghead__cover cover cover--{{ story.dept }}" aria-hidden="true"><span class="cover__coll">{{ story.coll_title }}</span><span class="cover__fa">{{ item.title.split(' ·')[0].split(' (')[0] }}</span>{% if item.latin %}<span class="cover__la">{{ item.latin }}</span>{% endif %}</div></div>{% endif %}
+    {% elif story.map %}<figure class="map"><img src="{{ story.map }}" alt="جای {{ short }} روی نقشه" width="800" height="600" fetchpriority="high"><p class="map__n" aria-hidden="true">{{ short }}</p></figure>{% endif %}
+    </div>
   </header>
   <div class="wrap detail__grid">
     <div class="detail__body">
       {% for p in item.body %}<p>{{ p }}</p>{% endfor %}
       {% if item.cta %}<a class="btn btn--ink" href="{{ item.cta.href }}">{{ item.cta.label }}</a>{% endif %}
       {% if item.source %}<p class="srcline">منبع رقم‌ها: {{ item.source }}</p>{% endif %}
+      {% include "_share.html" %}
       {% if item.didyouknow %}<aside class="dyk-inline"><p class="kicker">می‌دانستید؟</p><p>{{ item.didyouknow }}</p></aside>{% endif %}
     </div>
     <aside class="facts">

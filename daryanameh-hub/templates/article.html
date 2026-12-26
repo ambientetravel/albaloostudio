@@ -2,17 +2,19 @@
 {% block title %}{{ article.title }} · {{ site.brand.fa }}{% endblock %}
 {% block description %}{{ article.summary }}{% endblock %}
 {% block bodyclass %}page longform{% endblock %}
+{% block ogtype %}article{% endblock %}
 {% block content %}
 <div class="reading" id="reading" aria-hidden="true"><span id="readingBar"></span></div>
 
 <article class="lf{% if film %} lf--film{% endif %}">
   {% if film %}{% include "_film.html" %}{% else %}
-  <header class="lf__open{% if not article.hero %} lf__open--plain{% endif %}">
+  <header class="lf__open{% if not article.hero %} {{ "lf__open--map" if story.map else "lf__open--plain" }}{% endif %}">
     {% if article.hero %}
     <div class="lf__media" data-hero>
       <img src="/{{ article.hero }}" alt="{{ article.hero_alt|default(article.title, true) }}" fetchpriority="high" decoding="async">
     </div>
     {% endif %}
+    {% if not article.hero and story.map %}<div class="map" aria-hidden="true"><img src="{{ story.map }}" alt="" width="800" height="600">{% if story.map_name %}<p class="map__n">{{ story.map_name }}</p>{% endif %}</div>{% endif %}
     <div class="lf__openin wrap">
       <p class="kicker"><a href="/{{ article.section }}/">{{ article.section_label }}</a>{% if article.kicker %} · {{ article.kicker }}{% endif %}{% if in_issue %} · <a href="/">{{ issue.label }}</a>{% endif %}</p>
       <h1 class="display lf__title">{{ article.title }}</h1>
@@ -30,6 +32,7 @@
 
   <footer class="lf__end wrap wrap--narrow">
     <p class="lf__sign">{{ article.byline }}</p>
+    {% include "_share.html" %}
     <aside class="lf__letter" aria-label="نامهٔ پنجشنبه">
       <p class="lf__letter-t">این نوشته را با نامهٔ پنجشنبهٔ دریانامه دریافت کنید.</p>
       <p class="lf__letter-d">هر هفته یک نوشتهٔ بلند، خبرهای هفته و یک نکتهٔ ویزا. رایگان.</p>
@@ -47,4 +50,4 @@
   </footer>
 </article>
 {% endblock %}
-{% block scripts %}{% if film %}<script src="/js/story.js?v={{ built }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if film %}<script src="/js/story.js?v={{ v }}" defer></script>{% endif %}{% endblock %}

@@ -24,6 +24,8 @@ No rate, date or inclusion appears unless it is in content/ or in the feed.
 Visa levels come from cruise24-ir/_visa.py, the one classifier all properties share.
 """
 from __future__ import annotations
+import hashlib
+import locator
 import argparse, datetime, html, json, re, shutil, subprocess, sys
 from email.utils import format_datetime
 from pathlib import Path
@@ -134,6 +136,43 @@ def build_stories(collections, data, articles, depts, sections=()):
                         "visa": (it.get("facts") or {}).get("visa", "")})
     return out
 
+def load_places() -> dict:
+    return {k: v for k, v in json.loads((HERE/"places.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+
+def asset_version() -> str:
+    """Changes only when a stylesheet, script, face or picture changes: the ?v= on every asset
+    and the service worker's cache name. (A date did not: two deploys in one day looked the same.)"""
+    h = hashlib.sha1()
+    for f in sorted(p for p in STATIC.rglob("*") if p.is_file() and p.suffix in (".css", ".js", ".woff2", ".webp", ".svg", ".json")):
+        h.update(f.name.encode()); h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+def ld_json(d: dict) -> str:
+    return json.dumps({"@context": "https://schema.org", **d}, ensure_ascii=False).replace("</", "<\\/")
+
+# Each section's picture: the accordion on the front page and the head of the section page.
+# All five are our own 3D renders (sources in tools/render/), never a photograph of a place.
+SECTION_IMAGE = {
+    "oceans": ("img/w-sea.webp", "موج‌های اقیانوس در غروب"), "polar": ("img/w-ice.webp", "کوه یخ در آب آرام"),
+    "rivers-stories": ("img/w-river.webp", "پیچ رودی میان تپه‌های خشک"), "voyages": ("img/w-ship.webp", "کشتی کروز با چراغ‌های روشن، پس از غروب"),
+    "notes": ("img/w-porthole.webp", "پنجرهٔ گردِ کابین رو به دریا، با یک استکان چای"), "school": ("img/w-porthole.webp", "پنجرهٔ گردِ کابین رو به دریا، با یک استکان چای"),
+}
+RENDER_CREDIT = "تصویرسازی سه‌بعدی: دریانامه"
+
+# The descent on the front page: the floors of real seas, shallow to deep. Depths are read
+# from content/atlas.json, where each carries its source; none is typed here.
+DESCENT = ["persian-gulf", "caspian", "red-sea", "sea-of-oman", "mediterranean", "atlantic", "pacific"]
+
+def first_number(t: str) -> int:
+    m = re.search(r"[۰-۹0-9][۰-۹0-9٬,]*", t or "")
+    return int(re.sub(r"[٬,]", "", m.group(0)).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))) if m else 0
+
+def build_descent(atlas: list[dict]) -> list[dict]:
+    by = {a["slug"]: a for a in atlas}
+    out = [{"slug": k, "title": by[k]["title"], "m": first_number(by[k]["facts"].get("max_depth", "")),
+            "approx": "حدود" in by[k]["facts"].get("max_depth", ""), "spot": by[k]["facts"].get("deepest", "")} for k in DESCENT if k in by]
+    return sorted((x for x in out if x["m"]), key=lambda x: x["m"])
+
 def load_issue() -> dict:
     f = CONTENT/"issue.json"
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
@@ -147,6 +186,8 @@ def resolve_issue(issue: dict, stories: list[dict], glossary: list[dict]) -> dic
     contents = [x for x in (get(k) for k in issue.get("contents", [])) if x]
     dossier = dict(issue.get("dossier") or {})
     dossier["stories"] = [x for x in (get(k) for k in dossier.get("stories", [])) if x]
+    for k, pl in (dossier.get("places") or {}).items():
+        if get(k): get(k)["place"] = pl
     in_dossier = {x["href"] for x in dossier["stories"]}
     for x in contents: x["in_dossier"] = x["href"] in in_dossier
     cover = dict(issue.get("cover") or {}); cover["story"] = get(cover.get("story"))
@@ -345,7 +386,7 @@ def build(check_only=False):
     env.filters["jdate"] = jdate
     env.filters["gdate"] = gdate
     built = datetime.date.today().isoformat()
-    base = dict(site=site, nav=site["nav"], collections=collections, labels=FACT_LABELS, built=built,
+    base = dict(site=site, nav=site["nav"], collections=collections, labels=FACT_LABELS, built=built, v=asset_version(),
                 year_fa=fa(datetime.date.today().year), resolve=resolve)
 
     if PUBLIC.exists(): shutil.rmtree(PUBLIC)
@@ -359,15 +400,22 @@ def build(check_only=False):
                                                         ensure_ascii=False), encoding="utf-8")
     (PUBLIC/"data"/"didyouknow.json").write_text(json.dumps(didyouknow, ensure_ascii=False), encoding="utf-8")
 
-    search = [{"u": f"/{c['slug']}/{it['slug']}/", "t": it["title"], "l": it.get("latin", ""), "k": it.get("kicker", ""),
+    search = [{"u": f"/{c['slug']}/{it['slug']}/", "t": it["title"], "l": it.get("latin", ""), "k": it.get("kicker", ""), "d": it.get("summary", ""),
                "c": c["singular"]} for c in collections for it in data[c["slug"]]]
-    search += [{"u": f"/journal/{a['slug']}/", "t": a["title"], "l": "", "k": a.get("kicker", ""), "c": "مجله"} for a in articles]
-    search += [{"u": f"/news/{n['slug']}/", "t": n["title"], "l": "", "k": n.get("category", ""), "c": "خبر"} for n in news]
+    search += [{"u": f"/journal/{a['slug']}/", "t": a["title"], "l": "", "k": a.get("kicker", ""), "d": a.get("summary", ""), "c": "مجله"} for a in articles]
+    search += [{"u": f"/news/{n['slug']}/", "t": n["title"], "l": "", "k": n.get("category", ""), "d": n.get("summary", ""), "c": "خبر"} for n in news]
     search += [{"u": "/visa/", "t": "ویزانامه", "l": "visa", "k": "ویزا", "c": "راهنما"}, {"u": "/glossary/", "t": "واژه‌نامهٔ کروز", "l": "glossary", "k": "", "c": "راهنما"},
                {"u": "/work-with-us/", "t": "همکاری با ما", "l": "advertise", "k": "آگهی و حمایت", "c": "دریانامه"}]
     (PUBLIC/"data"/"search.json").write_text(json.dumps(search, ensure_ascii=False), encoding="utf-8")
 
     urls = []
+    dom0 = site["brand"]["domain"]
+    og_for = lambda k: f"/img/og/{k}.jpg" if (STATIC/"img"/"og"/f"{k}.jpg").exists() else "/img/og/home.jpg"
+    publisher = {"@type": "Organization", "name": site["brand"]["fa"], "alternateName": site["brand"]["latin"], "url": dom0,
+                 "logo": {"@type": "ImageObject", "url": dom0 + "/img/icon-512.png"}}
+    def crumbs(*pairs):
+        return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": dom0 + u}
+                                                               for i, (n, u) in enumerate(pairs, 1)]}
     def write(path: str, tpl: str, **ctx):
         out = PUBLIC/path
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -382,6 +430,15 @@ def build(check_only=False):
     base.update(sections=[x for x in sections if any(y["dept"] == x["slug"] for y in editorial_stories)])
     unknown_picks = apply_picks(stories, load_picks())
     if unknown_picks: print("  editor's picks not found (check the address): " + ", ".join(unknown_picks))
+    # Locator maps: one file per place, shared by every page that names it.
+    (PUBLIC/"img"/"at").mkdir(parents=True, exist_ok=True)
+    places = load_places()
+    for x in stories:
+        k = x["href"].strip("/")
+        if k in places:
+            f = f"img/at/{k.replace('/', '-')}.svg"
+            (PUBLIC/f).write_text(locator.svg(*places[k]), encoding="utf-8")
+            x["map"] = "/" + f
     picks = sorted((x for x in stories if x.get("pick")), key=lambda x: x["pick"])
     by_dept = {d["slug"]: [x for x in stories if x["dept"] == d["slug"]] for d in depts}
     with_img = [x for x in stories if x["kind"] == "article" and x["image"]]
@@ -401,26 +458,47 @@ def build(check_only=False):
                    "area_fa": o["facts"].get("share", ""), "depth_fa": o["facts"].get("max_depth", ""),
                    "deepest": o["facts"].get("deepest", "")} for o in oceans]
     for sec in base["sections"]:
-        write(f"{sec['slug']}/index.html", "section.html", sec=sec, stories=[x for x in editorial_stories if x["dept"] == sec["slug"]])
-    write("index.html", "home.html", featured=featured, voyage=build_voyage(data["ports"]), cover=cover, issue=issue, oceans=oceans,
+        img = SECTION_IMAGE.get(sec["slug"])
+        sec["image"] = {"src": img[0], "alt": img[1], "credit": RENDER_CREDIT} if img else None
+        sec["stories"] = [x for x in editorial_stories if x["dept"] == sec["slug"]]
+    for x in ((issue or {}).get("dossier") or {}).get("stories", []):
+        pl = x.get("place")
+        if pl and not x.get("map"):
+            f = f"img/at/{x['href'].strip('/').replace('/', '-')}.svg"
+            (PUBLIC/f).write_text(locator.svg(pl["lon"], pl["lat"], pl.get("zoom", 1), mark=pl.get("zoom", 1) > 1.05), encoding="utf-8")
+            x["map"], x["map_name"] = "/" + f, pl.get("mark", "")
+    order = [x["href"] for x in (issue or {}).get("contents", [])]
+    voyage_stories = sorted((x for x in editorial_stories if x["dept"] in ("voyages", "school")),
+                            key=lambda x: order.index(x["href"]) if x["href"] in order else 99)[:4]
+    for sec in base["sections"]:
+        write(f"{sec['slug']}/index.html", "section.html", sec=sec, og=og_for(f"section-{sec['slug']}"), stories=[x for x in editorial_stories if x["dept"] == sec["slug"]])
+    write("index.html", "home.html", og=og_for("home"), ld=ld_json({"@graph": [
+              {"@type": "WebSite", "name": site["brand"]["fa"], "alternateName": site["brand"]["latin"], "url": dom0, "inLanguage": "fa", "publisher": publisher},
+              {"@type": "Periodical", "name": site["brand"]["fa"], "inLanguage": "fa", "url": dom0, "publisher": publisher}]}), featured=featured, cover=cover, issue=issue, descent=build_descent(data.get("atlas", [])),
+          voyage_stories=voyage_stories, render_credit=RENDER_CREDIT,
           stories=stories, by_dept=by_dept, didyouknow=didyouknow, offers=offers[:4],
           feed_status=feed_status, articles=articles[:3], gatherings=data["gatherings"][:3], news=news[:6])
     for c in collections:
         cs = [x for x in stories if x["coll"] == c["slug"]]
         dept = next((d for d in depts if d["slug"] == DEPT_OF_COLLECTION.get(c["slug"])), None)
-        write(f"{c['slug']}/index.html", "listing.html", coll=c, items=data[c["slug"]], stories=cs, dept=dept)
+        write(f"{c['slug']}/index.html", "listing.html", coll=c, items=data[c["slug"]], stories=cs, dept=dept,
+              oceans=oceans if c["slug"] == "atlas" else None)
         for it in data[c["slug"]]:
             rel = [r for r in (resolve(x) for x in it.get("related", [])) if r]
             st = next(x for x in cs if x["slug"] == it["slug"])
-            write(f"{c['slug']}/{it['slug']}/index.html", "detail.html", coll=c, item=it, related=rel, story=st, dept=dept)
+            write(f"{c['slug']}/{it['slug']}/index.html", "detail.html", coll=c, item=it, related=rel, story=st, dept=dept,
+                  ld=ld_json(crumbs((site["brand"]["fa"], "/"), (c["title"], f"/{c['slug']}/"), (it["title"], st["href"]))))
     write("offers/index.html", "offers.html", offers=offers, feed_status=feed_status)
-    write("visa/index.html", "visa.html", schengen=sorted(_visa.SCHENGEN_PORTS), free=sorted(_visa.VISA_FREE_PORTS),
+    write("visa/index.html", "visa.html", voyage=build_voyage(data["ports"]), schengen=sorted(_visa.SCHENGEN_PORTS), free=sorted(_visa.VISA_FREE_PORTS),
           easy=sorted(_visa.EASY_VISA_PORTS), hard=sorted(_visa.HARD_VISA_PORTS))
     write("glossary/index.html", "glossary.html", glossary=glossary)
     write("news/index.html", "news.html", news=news)
     for n in news:
         rel = [r for r in (resolve(x) for x in n.get("related", [])) if r]
         write(f"news/{n['slug']}/index.html", "news-item.html", item=n, related=rel,
+              ld=ld_json({"@type": "NewsArticle", "headline": n["title"], "description": n["summary"], "datePublished": str(n["date"]), "inLanguage": "fa",
+                          "mainEntityOfPage": f"{dom0}/news/{n['slug']}/", "image": dom0 + og_for("home"), "author": publisher, "publisher": publisher,
+                          **({"isBasedOn": n["source_url"]} if n.get("source_url") else {})}),
               more=[o for o in news if o["slug"] != n["slug"]][:3])
     write("journal/index.html", "journal.html", articles=articles, stories=editorial_stories, cover=cover, picks=[x for x in picks if x["kind"] == "article"])
     for a in articles:
@@ -428,13 +506,27 @@ def build(check_only=False):
         seq = (issue or {}).get("contents", [])
         i = next((k for k, x in enumerate(seq) if x is st), None)
         nxt = seq[(i + 1) % len(seq)] if i is not None and len(seq) > 1 else None
-        write(f"journal/{a['slug']}/index.html", "article.html", article=a, story=st, issue=issue,
+        write(f"journal/{a['slug']}/index.html", "article.html", article=a, story=st, issue=issue, og=og_for(a["slug"]),
+              ld=ld_json({"@type": "Article", "headline": a["title"], "description": a.get("summary", ""), "datePublished": str(a["date"]), "inLanguage": "fa",
+                          "articleSection": a.get("section_label", ""), "mainEntityOfPage": f"{dom0}/journal/{a['slug']}/", "image": dom0 + og_for(a["slug"]),
+                          "author": {"@type": "Organization", "name": a["byline"], "url": dom0}, "publisher": publisher}),
               in_issue=i is not None, next_in_issue=nxt, film=st.get("film"))
     write("policy/index.html", "policy.html")
     write("work-with-us/index.html", "advertise.html", ad=load("advertise"))
     if not site.get("channels", {}).get("partners_email"):
         print("  /work-with-us/: no partners_email in site.json channels, so the page says the address comes later")
     write("offline/index.html", "offline.html")
+    write("404.html", "404.html"); urls.remove("/404.html")
+
+    # Share cards (Telegram, WhatsApp, Google) are drawn by tools/og.mjs from this list.
+    cards = [{"key": "home", "kind": "home", "title": site["brand"]["fa"], "small": site["brand"]["descriptor_fa"]}]
+    cards += [{"key": f"section-{x['slug']}", "kind": "photo", "title": x["label"], "small": x["desc"], "bg": x["image"]["src"]} for x in base["sections"] if x.get("image")]
+    for x in editorial_stories:
+        bg = (x["image"] or {}).get("src", "") if x.get("image") else x.get("map", "")
+        cards.append({"key": x["slug"], "kind": "photo" if x.get("image") else ("map" if bg else "plain"), "title": x["title"], "small": x["dept_label"], "bg": bg.lstrip("/")})
+    (HERE/"tools"/"og-list.json").write_text(json.dumps(cards, ensure_ascii=False, indent=1), encoding="utf-8")
+    lost = [c["key"] for c in cards if not (STATIC/"img"/"og"/f"{c['key']}.jpg").exists()]
+    if lost: print("  no share card yet (run: node tools/og.mjs, then build again): " + ", ".join(lost))
 
     sm = ["<?xml version='1.0' encoding='UTF-8'?>", "<urlset xmlns='http://www.sitemaps.org/schemas/sitemap/0.9'>"]
     for u in urls:
@@ -499,9 +591,14 @@ def build(check_only=False):
         (PUBLIC/"embed"/"news.js").write_text(
             embed.read_text(encoding="utf-8").replace("__ORIGIN__", dom), encoding="utf-8")
     # Precache manifest for the service worker: shell + every port page (offline port guides).
-    shell = ["/", "/news/", "/offline/", "/css/hub.css", "/js/hub.js", "/js/story.js", "/js/offers.js", "/js/pwa.js", "/manifest.webmanifest",
-             "/data/visa.json", "/data/offers.json"] + [f"/img/{p.name}" for p in (STATIC/"img").glob("*.svg")] + [f"/img/{p.name}" for p in (STATIC/"img").glob("*.png")] + [f"/img/{p.name}" for p in (STATIC/"img").glob("*.webp")]
-    (PUBLIC/"precache.json").write_text(json.dumps({"version": built + "-" + str(len(urls)), "shell": shell,
+    v = base["v"]
+    shell = ["/", "/news/", "/offline/", "/manifest.webmanifest", "/data/land.json", "/data/search.json", "/data/visa.json",
+             "/img/cabin-1200.webp", "/img/sea-dusk.webp", "/img/icon.svg", "/img/icon-192.png"] \
+        + [f"/fonts/{p.name}" for p in sorted((STATIC/"fonts").glob("*.woff2"))] \
+        + [f"/{d}/{f}?v={v}" for d, f in (("css", "hub.css"), ("css", "home.css"), ("js", "hub.js"), ("js", "pwa.js"), ("js", "sea.js"), ("js", "globe.js"), ("js", "home.js"))]
+    for u in shell:
+        if not u.endswith("/") and not (PUBLIC/u.split("?")[0].lstrip("/")).exists(): print("  PRECACHE: missing", u)
+    (PUBLIC/"precache.json").write_text(json.dumps({"version": base["v"] + "-" + built, "shell": shell,
                                                     "pages": urls}, ensure_ascii=False), encoding="utf-8")
     print(f"built {len(urls)} pages · news: {len(news)} · offers: {len(offers)} ({feed_status}) "
           f"· {sum(len(v) for v in data.values())} items")
@@ -537,6 +634,8 @@ def check():
             if not (STATIC/ref).exists(): print("MISSING IMAGE:", ref, "in", p.relative_to(HERE)); bad += 1
     # Every editor's pick must name a page that exists: a typo would silently drop it.
     real = {f"journal/{a['slug']}" for a in load_articles()} | {f"{c['slug']}/{it['slug']}" for c in load("collections") for it in load(c["slug"])}
+    for k in load_places():
+        if k not in real: print("PLACE: places.json names a page that does not exist:", k); bad += 1
     bad += check_issue(load_issue(), real, {g["term"] for g in load("glossary")})
     # Every article must sit in a section that exists, and every menu link must reach a page:
     # a misspelt `section:` silently left /rivers-stories/ unbuilt while the menu pointed at it.

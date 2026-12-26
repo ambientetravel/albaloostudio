@@ -1,5 +1,5 @@
 {
- "_راهنما": "شمارهٔ جاری. صفحهٔ اول سایت از همین فایل ساخته می‌شود. نشانی‌ها مثل picks.json است: journal/نام-فایل-بدون-md. «contents» ترتیب فهرست «در این شماره» است. «dossier.stories» نوشته‌های پرونده‌اند (باید در contents هم باشند). «word» باید دقیقاً یکی از «term»های glossary.json باشد. پیش از فرستادن: python3 build.py --check",
+ "_راهنما": "شمارهٔ جاری. صفحهٔ اول سایت از همین فایل ساخته می‌شود. نشانی‌ها مثل picks.json است: journal/نام-فایل-بدون-md. «contents» ترتیب فهرست «در این شماره» است. «dossier.stories» نوشته‌های پرونده‌اند (باید در contents هم باشند). «dossier.places» جای هر نوشته روی کرهٔ صفحهٔ اول است: طول و عرض جغرافیایی، بزرگ‌نمایی، و نام نقطه؛ نوشتهٔ بی‌جا هم مشکلی ندارد، کره همان‌جا که هست می‌ماند. «word» باید دقیقاً یکی از «term»های glossary.json باشد. پیش از فرستادن: python3 build.py --check",
  "number": 0,
  "label": "پیش‌شماره",
  "season": "پاییز ۱۴۰۵",
@@ -18,7 +18,13 @@
    "journal/do-qotb",
    "journal/khalij-fars-kamoq",
    "journal/karun-arvand"
-  ]
+  ],
+  "places": {
+   "journal/panj-oqyanus": {"lon": -152, "lat": 4, "zoom": 1, "mark": "اقیانوس آرام"},
+   "journal/do-qotb": {"lon": 10, "lat": -72, "zoom": 1.15, "mark": "جنوبگان"},
+   "journal/khalij-fars-kamoq": {"lon": 52, "lat": 26.8, "zoom": 3.6, "mark": "خلیج فارس"},
+   "journal/karun-arvand": {"lon": 48.6, "lat": 30.6, "zoom": 5.2, "mark": "کارون و اروندرود"}
+  }
  },
  "contents": [
   "journal/chera-daryanameh",

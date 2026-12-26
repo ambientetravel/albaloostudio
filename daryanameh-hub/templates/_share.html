@@ -1,0 +1,3 @@
+{#- Pass it on. Plain links to Telegram and WhatsApp (no trackers), plus copy. -#}
+{% set surl = site.brand.domain ~ '/' ~ path.replace('index.html','') %}{% set stitle = (article.title if article else item.title) %}
+<p class="share"><span>بفرستید برای کسی:</span><a href="https://t.me/share/url?url={{ surl|urlencode }}&amp;text={{ stitle|urlencode }}" target="_blank" rel="noopener">تلگرام</a><a href="https://wa.me/?text={{ (stitle ~ ' ' ~ surl)|urlencode }}" target="_blank" rel="noopener">واتس‌اپ</a><button type="button" data-copy="{{ surl }}">رونوشت پیوند</button></p>

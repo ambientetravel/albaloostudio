@@ -6,21 +6,25 @@
 <title>{% block title %}{{ site.brand.fa }} · {{ site.brand.tagline_fa }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ site.brand.tagline_fa }}{% endblock %}">
 <link rel="canonical" href="{{ site.brand.domain }}/{{ path.replace('index.html','') }}">
-<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="{% block ogtype %}website{% endblock %}"><meta property="og:locale" content="fa_IR">
 <meta property="og:site_name" content="{{ site.brand.fa }}">
 <meta property="og:title" content="{{ self.title() }}"><meta property="og:description" content="{{ self.description() }}">
-<meta name="theme-color" content="#0b1220">
+<meta property="og:url" content="{{ site.brand.domain }}/{{ path.replace('index.html','') }}">
+<meta property="og:image" content="{{ site.brand.domain }}{{ og|default('/img/og/home.jpg') }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{{ site.brand.fa }} · نوشته‌ها" href="/journal/feed.xml"><link rel="alternate" type="application/rss+xml" title="{{ site.brand.fa }} · اخبار" href="/news/feed.xml">
+<meta name="theme-color" content="#060b10">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-ar.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/markazi-ar.woff2" crossorigin>
 <script>/* motion only when the reader allows it; without this class every page rests fully visible */
 document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-story')</script>
-<link rel="stylesheet" href="/css/hub.css?v={{ built }}">
-{% block head %}{% endblock %}
+<link rel="stylesheet" href="/css/hub.css?v={{ v }}">
+{% if ld %}<script type="application/ld+json">{{ ld|safe }}</script>
+{% endif %}{% block head %}{% endblock %}
 </head>
 <body class="{% block bodyclass %}page{% endblock %}">
 <a class="skip" href="#main">پرش به محتوا</a>
@@ -56,6 +60,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
 </main>
 <footer class="foot">
   <div class="wrap foot__in">
+    <p class="foot__back"><a href="/{% if path == 'index.html' %}#cover{% endif %}"><i aria-hidden="true"></i>بازگشت به پنجره</a></p>
     <div class="foot__brand">
       <div class="brand__fa">{{ site.brand.fa }}</div>
       <p class="foot__tag">{{ site.brand.tagline_fa }}</p>
@@ -64,7 +69,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     <div class="foot__cols">
       <div><h4>مجله</h4><a href="/">این شماره</a>{% for d in sections %}<a href="/{{ d.slug }}/">{{ d.label }}</a>{% endfor %}<a href="/news/">خبر</a><a href="/journal/">آرشیو</a></div>
       <div><h4>راهنما</h4>{% for c in collections %}<a href="/{{ c.slug }}/">{{ c.title }}</a>{% endfor %}<a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامهٔ کروز</a><a href="/policy/">سیاست تحریریه و آگهی</a></div>
-      <div><h4>همراهان تجاری <span class="tag">آگهی</span></h4>{% for p in site.partners %}<a href="{{ p.href }}" rel="sponsored noopener" target="_blank">{{ p.name }} <small>· {{ p.role }}</small></a>{% endfor %}<a href="/work-with-us/">همکاری با ما <small>· نرخ‌ها و همراهان بنیان‌گذار</small></a></div>
+      <div><h4>همراهان تجاری <span class="tag">آگهی</span></h4>{% for p in site.partners %}<a href="{{ p.href }}" rel="sponsored noopener" target="_blank">{{ p.name }} <small>· {{ p.role }}</small></a>{% endfor %}<a href="/work-with-us/">همکاری با ما <small>نرخ‌ها و همراهان بنیان‌گذار</small></a></div>
     </div>
     <div class="foot__kunye">
       <span>{{ site.brand.fa }} یک نشریهٔ {{ site.kunye.owner }} است · {{ site.kunye.city }}</span>
@@ -73,8 +78,8 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     </div>
   </div>
 </footer>
-<script src="/js/hub.js?v={{ built }}" defer></script>
-<script src="/js/pwa.js?v={{ built }}" defer></script>
+<script src="/js/hub.js?v={{ v }}" defer></script>
+<script src="/js/pwa.js?v={{ v }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -13,7 +13,10 @@
   const still = () => { root.classList.remove('js-story'); hero && hero.classList.add('hero--static'); nav && nav.classList.add('is-solid'); };
   if (hero && !root.classList.contains('js-story')) still();
   else if (hero) addEventListener('load', () => { if (!window.__story) still(); });
-  if (!hero && nav) nav.classList.add('is-solid');
+  // The front page runs on home.js. If it never arrives, rest everything and show the masthead.
+  const home = document.body.classList.contains('home');
+  if (home) addEventListener('load', () => { if (!window.__home) still(); });
+  else if (!hero && nav) nav.classList.add('is-solid');
 
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))), { rootMargin: '0px 0px -8% 0px' });
@@ -23,13 +26,21 @@
   const slider = $('#dyk-slider');
   if (slider) {
     const items = $$('.dyk__item', slider), dots = $('#dyk-dots'); let i = 0, t;
-    items.forEach((_, n) => { const d = document.createElement('i'); n === 0 && d.classList.add('is-on'); d.addEventListener('click', () => go(n)); dots.appendChild(d); });
-    const go = n => { items[i].classList.remove('is-on'); dots.children[i].classList.remove('is-on'); i = n % items.length; items[i].classList.add('is-on'); dots.children[i].classList.add('is-on'); clearInterval(t); t = setInterval(() => go(i + 1), 6000); };
-    t = setInterval(() => go(i + 1), 6000);
+    items.forEach((_, n) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'نکتهٔ ' + (n + 1).toLocaleString('fa-IR')); n === 0 && d.classList.add('is-on'); d.addEventListener('click', () => go(n)); dots.appendChild(d); });
+    const go = n => { items[i].classList.remove('is-on'); dots.children[i].classList.remove('is-on'); i = n % items.length; items[i].classList.add('is-on'); dots.children[i].classList.add('is-on'); clearInterval(t); if (!reduce) t = setInterval(() => go(i + 1), 7000); };
+    if (!reduce) t = setInterval(() => go(i + 1), 7000);
   }
 
+  /* ---------- Persian text, folded for matching ----------
+     Arabic ي/ك, hamza forms, diacritics, half-space or none, Persian or Latin digits:
+     a reader types any of them and means the same word. */
+  const fold = t => String(t || '').toLowerCase().normalize('NFKC').replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/ي|ى|ئ/g, 'ی').replace(/ك/g, 'ک').replace(/ۀ|ة/g, 'ه').replace(/أ|إ|آ|ٱ/g, 'ا').replace(/ؤ/g, 'و')
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u200c\u200e\u200f\-–·،؛:()«»]/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = q => fold(q).split(' ').filter(Boolean);
+  const has = (text, ws) => { const t = fold(text), j = t.replace(/ /g, ''); return ws.every(w => t.includes(w) || j.includes(w)); };
+
   /* ---------- listing filter ---------- */
-  $$('[data-filter]').forEach(inp => { const list = $(inp.dataset.filter); inp.addEventListener('input', () => { const q = inp.value.trim().toLowerCase(); $$('[data-text]', list).forEach(el => el.hidden = q && !el.dataset.text.toLowerCase().includes(q)); }); });
+  $$('[data-filter]').forEach(inp => { const list = $(inp.dataset.filter); inp.addEventListener('input', () => { const q = words(inp.value); $$('[data-text]', list).forEach(el => { el.hidden = q.length > 0 && !has(el.dataset.text, q); }); }); });
 
   /* ---------- search: a panel under the masthead, over every built page ---------- */
   let idx = null;
@@ -40,13 +51,15 @@
   sbtn && sbtn.addEventListener('click', () => openSearch(panel.hidden));
   panel && $('[data-close-search]', panel).addEventListener('click', () => openSearch(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden) openSearch(false); });
+  // Title first, then name in Latin or kicker, then the summary.
+  const rank = (list, q) => list.map(p => [has(p.t, q) ? 0 : has(p.t + ' ' + (p.l || '') + ' ' + (p.k || ''), q) ? 1 : has([p.t, p.l, p.k, p.d].join(' '), q) ? 2 : 9, p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   if (input) {
     input.addEventListener('input', async () => {
-      const q = input.value.trim().toLowerCase(); if (q.length < 2) { results.innerHTML = ''; return; }
-      const list = await loadIdx(); const hits = list.filter(p => (p.t + ' ' + (p.l || '') + ' ' + (p.k || '')).toLowerCase().includes(q)).slice(0, 10);
+      const q = words(input.value); if (q.join('').length < 2) { results.innerHTML = ''; return; }
+      const hits = rank(await loadIdx(), q).slice(0, 12);
       results.innerHTML = hits.map(h => `<a href="${esc(h.u)}"><small>${esc(h.c)}</small>${esc(h.t)}</a>`).join('') || '<p>چیزی پیدا نشد.</p>';
     });
-    window.hubSearch = f => { const q = f.q.value.trim(); if (!q) return false; loadIdx().then(l => { const h = l.find(p => (p.t + ' ' + (p.l || '')).toLowerCase().includes(q.toLowerCase())); location.href = h ? h.u : '/journal/'; }); return false; };
+    window.hubSearch = f => { const q = words(f.q.value); if (!q.length) return false; loadIdx().then(l => { const h = rank(l, q)[0]; if (h) location.href = h.u; }); return false; };
   }
 
   /* ---------- magazine: department chips and "more stories" ---------- */
@@ -106,6 +119,8 @@
       revealables.forEach(el => io.observe(el));
     }
   }
+
+  $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = 'رونوشت شد'; setTimeout(() => { b.textContent = t; }, 2200); } catch (e) { toast(b.dataset.copy); } }));
 
   // Shown only while the letter has no home yet (site.json channels.substack empty): say so, never pretend.
   window.hubNewsletter = f => { toast('خبرنامه با نخستین شماره راه می‌افتد. ایمیل شما هنوز جایی ذخیره نشد.'); return false; };

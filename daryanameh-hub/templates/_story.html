@@ -6,6 +6,8 @@
 {% macro visual(s) -%}
 {% if s.image -%}
 <figure class="sc__img"><img src="{{ s.image.src }}" alt="{{ s.image.alt }}" loading="lazy" decoding="async" width="1600" height="900"></figure>
+{%- elif s.map -%}
+<div class="sc__img map" aria-hidden="true"><img src="{{ s.map }}" alt="" loading="lazy" decoding="async" width="800" height="600">{% set n = s.map_name or (short(s) if s.kind == 'guide') %}{% if n %}<p class="map__n">{{ n }}</p>{% endif %}</div>
 {%- else -%}
 <div class="sc__cover cover cover--{{ s.dept }}" aria-hidden="true">
   <span class="cover__coll">{{ s.coll_title }}</span>

@@ -1,0 +1,18 @@
+<section class="oc" id="oceans-compared" data-story="oc" aria-labelledby="och">
+ <div class="wrap">
+  <header class="oc__head st">
+   <h2 class="oc__t" id="och">پنج اقیانوس، کنار هم</h2>
+   <p class="oc__d">نوار آبی، پهنه؛ نوار طلایی، بیشترین ژرفا. اقیانوس آرام به‌تنهایی نزدیک به نیمِ آب‌های زمین است و ژرف‌ترین نقطهٔ سیاره را هم دارد.</p>
+  </header>
+  <ol class="oc__list">
+   {% for o in oceans %}
+   <li class="oc__row st" data-i="{{ loop.index0 }}" style="--aw:{{ o.aw }};--dw:{{ o.dw }}">
+    <a href="/atlas/{{ o.slug }}/" class="oc__name">{{ o.title }}</a>
+    <span class="oc__bars" aria-hidden="true"><span class="oc__area"></span><span class="oc__depth"></span></span>
+    <span class="oc__num"><span>{{ o.area_fa }}</span><span>ژرفا: {{ o.depth_fa }}</span></span>
+   </li>
+   {% endfor %}
+  </ol>
+  <p class="oc__src">رقم‌ها: ویکی‌پدیای انگلیسی (Ocean و مقاله‌های هر اقیانوس)، ۸ اکتبر ۲۰۲۶.</p>
+ </div>
+</section>
