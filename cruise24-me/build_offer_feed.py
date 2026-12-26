@@ -27,6 +27,8 @@ import re
 import sys
 from pathlib import Path
 
+from build_journeys import COUNTRY
+
 HERE = Path(__file__).resolve().parent
 BASE = "https://cruise24.me"
 MAX_OFFERINGS = 60
@@ -78,7 +80,7 @@ def main() -> int:
     for s in sailings:
         e = by_line.setdefault(s["k"], {"name": s["l"], "areas": collections.Counter(), "countries": collections.Counter()})
         e["areas"].update(s.get("a", []))
-        e["countries"].update(c.lower() for c in s.get("f", []))
+        e["countries"].update(COUNTRY[c].lower() for c in s.get("c", []))
 
     offerings = []
     for k in PRIORITY + sorted(set(by_line) - set(PRIORITY)):

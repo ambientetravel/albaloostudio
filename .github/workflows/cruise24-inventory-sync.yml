@@ -38,6 +38,10 @@ on:
       - "cruise24-me/build_journeys.py"
       - "cruise24-me/build_guides.py"
       - "cruise24-me/build_routes.py"
+      - "cruise24-me/build_home.py"
+      - "cruise24-me/port_exact.py"
+      - "cruise24-me/port_countries.py"
+      - "cruise24-me/sync/fx_sync.py"
       - "cruise24-me/build_bundle.py"
       - "cruise24-me/deploy_update.py"
       - ".github/workflows/cruise24-inventory-sync.yml"
@@ -95,6 +99,8 @@ jobs:
       - name: Rebuild the pages
         run: |
           set -euo pipefail
+          python3 sync/fx_sync.py --selftest
+          python3 sync/fx_sync.py
           python3 build_journeys.py
           python3 build_offer_feed.py
 
@@ -144,8 +150,8 @@ jobs:
           git config user.email "cruise24-sync@users.noreply.github.com"
           # What the sync produced (kept across a retry) and what the build regenerates
           # from it (rebuilt on a retry, so a hand edit pushed meanwhile is never undone).
-          kept="data/sources sync/state.json sync/last-report.json media/cruisehost deploy"
-          built="index.html journeys.html destinations.html ports.html sitemap.xml data/data-checks.json offer.json guides guides.html routes routes.html"
+          kept="data/fx.json data/sources sync/state.json sync/last-report.json media/cruisehost deploy"
+          built="index.html shortlist.html journeys.html destinations.html ports.html sitemap.xml data/data-checks.json offer.json guides guides.html routes routes.html"
           msg="cruise24.me inventory: $(python3 -c "import json;r=json.load(open('sync/last-report.json'));print(r['ran'], r['mode'], '-', r['updated'], 'updated,', r['new'], 'new,', r['expired'], 'expired,', r.get('stale', 0), 'stale')")"
           save="$RUNNER_TEMP/kept"
           present() { for f in "$@"; do [ -e "$f" ] && echo "$f"; done; }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your shortlist · Cruise24</title>
+<meta name="description" content="The sailings you saved, side by side: ship, dates, fare, ports and visa rules.">
+<link rel="canonical" href="https://cruise24.me/shortlist.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cruise24">
+<meta property="og:title" content="Your shortlist · Cruise24">
+<meta property="og:description" content="The sailings you saved, side by side: ship, dates, fare, ports and visa rules.">
+<meta property="og:url" content="https://cruise24.me/shortlist.html">
+<meta name="theme-color" content="#0c1824">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:image" content="https://cruise24.me/assets/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Your shortlist","description":"The sailings you saved, side by side: ship, dates, fare, ports and visa rules.","url":"https://cruise24.me/shortlist.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cruise24","url":"https://cruise24.me/"},"publisher":{"@id":"https://cruise24.me/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Cruise24","item":"https://cruise24.me/"},{"@type":"ListItem","position":2,"name":"Your shortlist","item":"https://cruise24.me/shortlist.html"}]}]}</script>
+</head>
+<body data-page="shortlist">
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Cruise24 home"><img class="mark-white" src="assets/logo-mark-white.png" alt="" width="60" height="46"><img class="mark-ink" src="assets/logo-mark.png" alt="" width="60" height="46"><span>AmbiMare<small>Cruise24 · by Ambiente</small></span></a>
+  <ul id="menu">
+    <li><a href="journeys.html">Journeys</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="lines.html">Lines &amp; ships</a></li><li><a href="mice.html">MICE at sea</a></li><li><a href="guides.html">Visa &amp; guides</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a class="btn" href="contact.html">Plan a voyage</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></nav>
+<section class="page-hero" style="min-height:auto;padding-bottom:40px">
+  <div class="wrap"><span class="kicker">Your shortlist</span><h1>Side by side</h1>
+  <p>The sailings you saved, on this device only. Compare them, send the list to whoever is travelling with you, or ask us about all of them at once.</p></div>
+</section>
+<section class="section light" style="padding-top:36px"><div class="wrap">
+  <div class="sl-acts" id="sl-acts" hidden><a class="btn" id="sl-wa" href="https://wa.me/" target="_blank" rel="noopener">Send by WhatsApp</a><button class="btn" id="sl-copy" type="button">Copy link</button><button class="linkbtn" id="sl-clear" type="button">Empty the list</button></div>
+  <p class="fine" id="sl-shared" hidden>This is a list someone sent you. Nothing on it is saved on this device until you press a heart.</p>
+  <div class="sl-scroll"><table class="sl" id="sl"></table></div>
+  <div id="sl-empty"><p class="lede">Nothing saved yet.</p><p style="margin-top:14px">Press the heart on any sailing and it appears here.</p><p style="margin-top:24px"><a class="btn solid" href="journeys.html">Browse sailings</a></p></div>
+  <noscript><p>The shortlist needs JavaScript. You can always <a href="contact.html">write to us</a> with the names of the sailings.</p></noscript>
+</div></section>
+<section class="section" id="ask" hidden><div class="wrap request">
+  <div><span class="kicker">Ask about all of them</span><h2>Which one is right for you?</h2><p class="lede">We check every sailing on the list for a free cabin, the final fare and the entry rules for your passport, and write back within one working day.</p></div>
+  <form class="form" action="api/enquiry.php" method="post" data-enquiry>
+    <label>Name <input type="text" name="name" autocomplete="name" required></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    <label>Travellers <select name="pax"><option>2</option><option>1</option><option>3</option><option>4</option><option>5+</option></select></label>
+    <label>Phone or WhatsApp (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+    <label class="full">Passports, and any visa or residence permit you hold (optional) <input type="text" name="passport" placeholder="e.g. Indian passport, UAE resident, no Schengen visa yet"></label>
+    <label class="full">Your list and anything we should know <textarea name="notes" id="sl-notes" rows="6"></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="c24_nb" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>
+    <button class="btn solid full" type="submit">Send request</button>
+    <p class="note" role="status" aria-live="polite">No payment now. We check capacity and the final fare with the line before you commit.</p>
+  </form>
+</div></section>
+<script type="application/json" id="c24-countries">{"AG":"Antigua","AI":"Anguilla","AL":"Albania","AO":"Angola","AQ":"Antarctica","AR":"Argentina","AS":"American Samoa","AT":"Austria","AU":"Australia","AW":"Aruba","BB":"Barbados","BE":"Belgium","BG":"Bulgaria","BJ":"Benin","BL":"St Barthélemy","BM":"Bermuda","BQ":"Bonaire","BR":"Brazil","BS":"Bahamas","BZ":"Belize","CA":"Canada","CH":"Switzerland","CI":"Côte d'Ivoire","CK":"Cook Islands","CL":"Chile","CN":"China","CO":"Colombia","CR":"Costa Rica","CV":"Cape Verde","CW":"Curaçao","CY":"Cyprus","CZ":"Czechia","DE":"Germany","DK":"Denmark","DM":"Dominica","DO":"Dominican Republic","DZ":"Algeria","EC":"Ecuador","EE":"Estonia","EG":"Egypt","ES":"Spain","FI":"Finland","FJ":"Fiji","FK":"Falkland Islands","FM":"Micronesia","FO":"Faroe Islands","FR":"France","GB":"United Kingdom","GD":"Grenada","GF":"French Guiana","GG":"Guernsey","GH":"Ghana","GI":"Gibraltar","GL":"Greenland","GM":"The Gambia","GP":"Guadeloupe","GR":"Greece","GS":"South Georgia","GT":"Guatemala","GU":"Guam","GW":"Guinea-Bissau","HK":"Hong Kong","HN":"Honduras","HR":"Croatia","HU":"Hungary","ID":"Indonesia","IE":"Ireland","IL":"Israel","IM":"Isle of Man","IN":"India","IS":"Iceland","IT":"Italy","JE":"Jersey","JM":"Jamaica","JP":"Japan","KH":"Cambodia","KN":"St Kitts and Nevis","KR":"South Korea","KY":"Cayman Islands","LA":"Laos","LC":"St Lucia","LK":"Sri Lanka","LT":"Lithuania","LV":"Latvia","MA":"Morocco","MC":"Monaco","ME":"Montenegro","MP":"Northern Mariana Islands","MQ":"Martinique","MS":"Montserrat","MT":"Malta","MU":"Mauritius","MV":"Maldives","MX":"Mexico","MY":"Malaysia","NA":"Namibia","NL":"Netherlands","NO":"Norway","NU":"Niue","NZ":"New Zealand","PA":"Panama","PE":"Peru","PF":"French Polynesia","PG":"Papua New Guinea","PH":"Philippines","PL":"Poland","PM":"Saint-Pierre et Miquelon","PN":"Pitcairn Islands","PR":"Puerto Rico","PT":"Portugal","PW":"Palau","RE":"Réunion","RO":"Romania","RS":"Serbia","SB":"Solomon Islands","SC":"Seychelles","SE":"Sweden","SG":"Singapore","SH":"St Helena, Ascension and Tristan da Cunha","SI":"Slovenia","SJ":"Svalbard","SK":"Slovakia","SL":"Sierra Leone","SN":"Senegal","SV":"El Salvador","SX":"Sint Maarten","TC":"Turks and Caicos","TG":"Togo","TH":"Thailand","TN":"Tunisia","TO":"Tonga","TR":"Türkiye","TT":"Trinidad and Tobago","TW":"Taiwan","US":"United States","UY":"Uruguay","VC":"St Vincent and the Grenadines","VG":"British Virgin Islands","VI":"US Virgin Islands","VN":"Vietnam","VU":"Vanuatu","WS":"Samoa","ZA":"South Africa"}</script>
+<footer><div class="wrap">
+  <div class="cols">
+    <div class="brand"><img src="assets/logo-white.png" alt="Cruise24 · excellent cruise deals of the Middle East" width="220" height="202" loading="lazy"><p style="max-width:40ch">Cruise24 brings the world of cruising to the Middle East: ocean cruises, river weeks and luxury small-ship journeys, booked with direct contracts and one person on your file. A brand of <a href="about.html" style="border-bottom:1px solid var(--line-on-ink)">Ambiente Group</a>.</p><div class="social"><a href="https://www.facebook.com/cruise24.me" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.4V14h2.8v8h3.3z"/></svg></a><a href="https://www.instagram.com/cruise24.me/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 4c2.2 0 2.5 0 3.4.1 2.3.1 3.4 1.2 3.5 3.5.1.9.1 1.1.1 3.4s0 2.5-.1 3.4c-.1 2.3-1.2 3.4-3.5 3.5-.9.1-1.1.1-3.4.1s-2.5 0-3.4-.1c-2.3-.1-3.4-1.2-3.5-3.5C5 13.5 5 13.3 5 11s0-2.5.1-3.4C5.2 5.3 6.3 4.2 8.6 4.1 9.5 4 9.7 4 12 4zm0-1.7c-2.3 0-2.6 0-3.5.1-3.1.1-4.8 1.8-4.9 4.9-.1.9-.1 1.2-.1 3.5s0 2.6.1 3.5c.1 3.1 1.8 4.8 4.9 4.9.9.1 1.2.1 3.5.1s2.6 0 3.5-.1c3.1-.1 4.8-1.8 4.9-4.9.1-.9.1-1.2.1-3.5s0-2.6-.1-3.5c-.1-3.1-1.8-4.8-4.9-4.9-.9-.1-1.2-.1-3.5-.1z"/></svg></a><a href="https://www.linkedin.com/company/cruise24/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a></div></div>
+    <div><h4>Explore</h4><ul><li><a href="journeys.html">Journeys</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="routes.html">Cruises by route</a></li><li><a href="destinations.html#itineraries">Sailings by season</a></li><li><a href="lines.html">Lines &amp; ships</a></li><li><a href="ports.html">Ports</a></li><li><a href="journal.html">Journal</a></li></ul></div>
+    <div><h4>Groups &amp; events</h4><ul><li><a href="mice.html">MICE at sea</a></li><li><a href="mice.html#celebrations">Celebrations on board</a></li><li><a href="https://exploreorient.com" target="_blank" rel="noopener">Explore Orient · MICE &amp; DMC</a></li><li><a href="https://ambientetravel.com" target="_blank" rel="noopener">Ambiente Travel</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li><li><a href="conditions.html">Booking conditions</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="imprint.html">Imprint</a></li></ul></div>
+  </div>
+  <div class="group-band">
+    <p class="group-intro"><b>Ambiente Group</b> · one family of travel companies, two home markets, one way of working: the real price, the visa position and a named planner, before anyone pays.</p>
+    <div class="group-cos">
+      <div><b>Ambiente Tours GmbH</b><span>Germany</span><em>For travellers across the DACH region: Germany, Austria and Switzerland.</em></div>
+      <div><b>Ambiente Turizm Seyahat</b><span>Kuşadası, Türkiye</span><em>For the MENAT region: the Middle East, North Africa and Türkiye.</em></div>
+    </div>
+    <p class="group-fine">Explora Journeys imagery used with permission of the line. Fares per person, cheapest available cabin, two sharing.</p>
+  </div>
+</div></footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/shortlist.js"></script>
+</body>
+</html>

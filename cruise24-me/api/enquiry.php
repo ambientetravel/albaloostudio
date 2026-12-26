@@ -51,6 +51,9 @@ $pax   = field($in, 'pax', 8);
 $where = field($in, 'where', 80);
 $when  = field($in, 'when', 200);
 $notes = field($in, 'notes', 4000);
+// Optional: how to reach the traveller by phone, and what decides the visa question.
+$phone    = field($in, 'phone', 40);
+$passport = field($in, 'passport', 200);
 $page  = field($in, 'page', 200);
 $ref   = preg_replace('/[^A-Za-z0-9-]/', '', field($in, 'sailing', 64)) ?? '';
 // Partner agency id from the brand-neutral embed (embed/enquiry.html?p=<id>): a short
@@ -99,6 +102,8 @@ if ($ref !== '')   $lines[] = 'Sailing ref: ' . $ref;
 if ($pax !== '')   $lines[] = 'Travellers: ' . $pax;
 if ($where !== '') $lines[] = 'Where: ' . $where;
 if ($when !== '')  $lines[] = 'When: ' . $when;
+if ($phone !== '')    $lines[] = 'Phone or WhatsApp: ' . $phone;
+if ($passport !== '') $lines[] = 'Passports and visas: ' . $passport;
 if ($notes !== '') $lines[] = $notes;
 
 $lead = [

@@ -1,7 +1,7 @@
 {
  "schema_version": "offer.v1",
  "site": "cruise24.me",
- "generated_at": "2026-12-26T00:11:59Z",
+ "generated_at": "2026-12-26T00:31:54Z",
  "offerings": [
   {
    "slug": "explora-journeys",
@@ -13,20 +13,23 @@
     "americas",
     "italy",
     "western-med",
-    "greece",
     "northern-europe",
+    "greece",
     "adriatic",
     "asia-pacific",
     "atlantic",
     "turkiye",
-    "africa-arabia",
-    "polar",
-    "seychelles"
+    "polar"
    ],
    "countries": [
     "italy",
+    "united states",
+    "spain",
+    "puerto rico",
     "greece",
-    "türkiye"
+    "france",
+    "croatia",
+    "denmark"
    ]
   },
   {
@@ -39,21 +42,26 @@
     "americas",
     "western-med",
     "asia-pacific",
-    "northern-europe",
     "italy",
+    "northern-europe",
     "atlantic",
     "polar",
-    "adriatic",
     "greece",
-    "africa-arabia",
+    "adriatic",
     "tahiti",
     "turkiye",
+    "africa-arabia",
     "seychelles"
    ],
    "countries": [
     "italy",
-    "greece",
-    "türkiye"
+    "spain",
+    "united states",
+    "france",
+    "portugal",
+    "japan",
+    "puerto rico",
+    "st kitts and nevis"
    ]
   },
   {
@@ -74,7 +82,12 @@
    ],
    "countries": [
     "greece",
+    "seychelles",
+    "french polynesia",
+    "malta",
     "italy",
+    "senegal",
+    "the gambia",
     "türkiye"
    ]
   },
@@ -88,8 +101,8 @@
     "rivers",
     "americas",
     "polar",
-    "northern-europe",
     "western-med",
+    "northern-europe",
     "asia-pacific",
     "italy",
     "atlantic",
@@ -100,9 +113,14 @@
     "africa-arabia"
    ],
    "countries": [
-    "greece",
-    "türkiye",
-    "italy"
+    "germany",
+    "hungary",
+    "the netherlands",
+    "france",
+    "austria",
+    "slovakia",
+    "croatia",
+    "switzerland"
    ]
   },
   {
@@ -121,8 +139,13 @@
    ],
    "countries": [
     "italy",
+    "croatia",
+    "montenegro",
     "greece",
-    "türkiye"
+    "malta",
+    "türkiye",
+    "spain",
+    "france"
    ]
   },
   {
@@ -143,8 +166,13 @@
    ],
    "countries": [
     "italy",
+    "spain",
+    "france",
     "greece",
-    "türkiye"
+    "portugal",
+    "croatia",
+    "malta",
+    "morocco"
    ]
   },
   {
@@ -157,15 +185,20 @@
     "italy",
     "western-med",
     "greece",
-    "atlantic",
     "adriatic",
     "turkiye",
+    "atlantic",
     "africa-arabia"
    ],
    "countries": [
     "italy",
+    "malta",
     "greece",
-    "türkiye"
+    "spain",
+    "france",
+    "croatia",
+    "türkiye",
+    "montenegro"
    ]
   },
   {
@@ -178,14 +211,19 @@
     "western-med",
     "italy",
     "greece",
-    "atlantic",
     "adriatic",
-    "turkiye"
+    "turkiye",
+    "atlantic"
    ],
    "countries": [
     "italy",
+    "france",
+    "spain",
     "greece",
-    "türkiye"
+    "croatia",
+    "montenegro",
+    "gibraltar",
+    "monaco"
    ]
   },
   {
@@ -197,15 +235,20 @@
    "regions": [
     "western-med",
     "italy",
-    "atlantic",
     "greece",
     "turkiye",
-    "adriatic"
+    "adriatic",
+    "atlantic"
    ],
    "countries": [
+    "france",
     "italy",
+    "spain",
+    "malta",
+    "morocco",
+    "greece",
     "türkiye",
-    "greece"
+    "croatia"
    ]
   },
   {
@@ -216,17 +259,21 @@
    "url": "https://cruise24.me/journeys.html#all.any.star-clippers",
    "regions": [
     "italy",
-    "western-med",
     "greece",
-    "adriatic",
+    "western-med",
     "turkiye",
-    "atlantic",
-    "northern-europe"
+    "adriatic",
+    "atlantic"
    ],
    "countries": [
     "italy",
     "greece",
-    "türkiye"
+    "france",
+    "türkiye",
+    "croatia",
+    "spain",
+    "malta",
+    "montenegro"
    ]
   },
   {
@@ -273,9 +320,9 @@
   },
   {
    "slug": "rivers",
-   "title": "European rivers",
+   "title": "River cruises",
    "type": "destination",
-   "summary": "Cruises on European rivers, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
+   "summary": "Cruises on River cruises, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
    "url": "https://cruise24.me/journeys.html#rivers.any",
    "regions": [
     "rivers"
@@ -382,16 +429,6 @@
    ]
   },
   {
-   "slug": "africa-arabia",
-   "title": "Africa, the Red Sea and the Indian Ocean",
-   "type": "destination",
-   "summary": "Cruises in Africa, the Red Sea and the Indian Ocean, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
-   "url": "https://cruise24.me/journeys.html#africa-arabia.any",
-   "regions": [
-    "africa-arabia"
-   ]
-  },
-  {
    "slug": "tahiti",
    "title": "Tahiti and French Polynesia",
    "type": "destination",
@@ -399,6 +436,16 @@
    "url": "https://cruise24.me/journeys.html#tahiti.any",
    "regions": [
     "tahiti"
+   ]
+  },
+  {
+   "slug": "africa-arabia",
+   "title": "Africa, the Red Sea and the Indian Ocean",
+   "type": "destination",
+   "summary": "Cruises in Africa, the Red Sea and the Indian Ocean, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
+   "url": "https://cruise24.me/journeys.html#africa-arabia.any",
+   "regions": [
+    "africa-arabia"
    ]
   },
   {

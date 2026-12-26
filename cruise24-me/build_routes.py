@@ -81,10 +81,15 @@ def where_of(ss) -> str:
     return "Not sure yet"
 
 
+def eur(n, euro) -> str:
+    """The fare in euros, marked so assets/site.js can add the visitor's own currency."""
+    return f'<span class="eur" data-eur="{n}">{euro(n)}</span>'
+
+
 def rows(ss, euro) -> str:
     out = []
     for d, s in sorted(((d, s) for s in ss for d in s["departures"]), key=lambda x: (x[0]["date"], x[1]["title"])):
-        fare = "Sold out" if d.get("soldOut") else euro(d["priceFrom"]) if d.get("priceFrom") else "On request"
+        fare = "Sold out" if d.get("soldOut") else eur(d["priceFrom"], euro) if d.get("priceFrom") else "On request"
         ship = d.get("ship") or " / ".join(s["ships"])
         out.append(f'<tr data-date="{d["date"]}"{" class=sold" if d.get("soldOut") else ""}>'
                    f'<td><a href="{g.esc(s["url"])}">{g.esc(g.fmt_date(d["date"]))}</a></td><td>{s["nights"]}</td>'
@@ -93,7 +98,7 @@ def rows(ss, euro) -> str:
     for s in undated:
         out.append(f'<tr><td><a href="{g.esc(s["url"])}">Dates on request</a></td><td>{s["nights"]}</td>'
                    f'<td>{g.esc(s["line"])} · {g.esc(" / ".join(s["ships"]))}</td>'
-                   f'<td>{euro(s["priceFrom"]) if s.get("priceFrom") else "On request"}</td></tr>')
+                   f'<td>{eur(s["priceFrom"], euro) if s.get("priceFrom") else "On request"}</td></tr>')
     return ('<div class="fares-wrap all"><table class="fares by-ship"><thead><tr><th>Departure</th><th>Nights</th><th>Line · ship</th>'
             '<th>From, per person</th></tr></thead><tbody>' + "".join(out) + "</tbody></table></div>"
             '<p class="fine fares-past" hidden>Every departure listed here has sailed. Ask us for the next dates.</p>')

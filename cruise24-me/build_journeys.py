@@ -33,8 +33,10 @@ import sys
 from collections import Counter, OrderedDict
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_home  # noqa: E402  (the live parts of the home page and the shortlist page)
 import port_exact  # noqa: E402  (ports checked by hand; they win)
 import port_countries  # noqa: E402  (the wider port -> country rules)
 import jsonld  # noqa: E402
@@ -159,7 +161,7 @@ AREAS = OrderedDict([
     ("turkiye", "Türkiye"), ("greece", "Greece and the Greek islands"), ("italy", "Italy, Sicily and Malta"),
     ("adriatic", "Croatia and the Adriatic"), ("western-med", "Western Mediterranean"),
     ("northern-europe", "Northern Europe and the fjords"), ("atlantic", "Atlantic islands and crossings"),
-    ("rivers", "European rivers"), ("americas", "Caribbean and the Americas"), ("polar", "Arctic and Antarctica"),
+    ("rivers", "River cruises"), ("americas", "Caribbean and the Americas"), ("polar", "Arctic and Antarctica"),
     ("asia-pacific", "Asia and the Pacific"), ("africa-arabia", "Africa, the Red Sea and the Indian Ocean"),
     ("seychelles", "Seychelles"), ("tahiti", "Tahiti and French Polynesia"), ("world", "World and ocean crossings"),
 ])
@@ -361,6 +363,24 @@ def visa_lines(codes: list[str]) -> list[str]:
     return out
 
 
+def visa_group(s) -> str:
+    """How the listing filters a route: "o" only Schengen ports, "s" Schengen and others, "u" a US
+    port, "n" neither, "v" the Seychelles alone; "su" is both. "?" when a stop has no country yet,
+    which never counts as free of either."""
+    cs = set(s["countries"])
+    if s.get("unplaced") or not cs:
+        return "?"
+    if cs == {"SC"}:
+        return "v"
+    if cs <= SCHENGEN:
+        return "o"
+    return (("s" if cs & SCHENGEN else "") + ("u" if cs & US_ENTRY else "")) or "n"
+
+
+VISA_CHIP = {"o": "Schengen ports only", "s": "Schengen rules", "u": "US visa or ESTA", "su": "Schengen and US rules",
+             "n": "No Schengen port", "v": "Visa-free on arrival"}
+
+
 def visa_for(s) -> list[str]:
     lines = visa_lines(s["countries"])
     if s.get("unplaced"):
@@ -496,6 +516,44 @@ def page(head, nav, foot, *, slug, title, desc, body, base="", canonical=None, *
             '<script src="assets/site.js"></script>\n<script src="assets/journeys.js"></script>\n</body>\n</html>\n')
 
 
+HONEYPOT = '<label class="hp" aria-hidden="true">Leave this empty <input type="text" name="c24_nb" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>'
+SIMILAR: dict[str, list[dict]] = {}   # sailing id -> three close alternatives, filled in main()
+
+
+def similar(sailings, n: int = 3) -> dict[str, list[dict]]:
+    """Same waters, same kind of ship, near in date and length; another route first."""
+    pools: dict[tuple, list] = {}
+    info = {}
+    for s in sailings:
+        ds = dates_of(s)
+        info[s["id"]] = (date.fromisoformat(ds[0]).toordinal() if ds else 0, frozenset(s["countries"]))
+        for a in s["areas"]:
+            pools.setdefault((a, s.get("kind")), []).append(s)
+    out = {}
+    for s in sailings:
+        d0, c0 = info[s["id"]]
+        best = {}
+        for a in s["areas"]:
+            for o in pools[(a, s.get("kind"))]:
+                if o["id"] == s["id"]:
+                    continue
+                d1, c1 = info[o["id"]]
+                gap = abs(d1 - d0) if d0 and d1 else 200
+                p, q = s["priceFrom"] or 0, o["priceFrom"] or 0
+                best[o["id"]] = (gap / 30 + abs(o["nights"] - s["nights"]) / 2 - 4 * len(c0 & c1) / max(1, len(c0 | c1))
+                                 + (abs(p - q) / max(p, q) * 3 if p and q else 1) + (3 if o["title"] == s["title"] else 0), o["id"], o)
+        picks, titles = [], set()
+        for _, _, o in sorted(best.values(), key=lambda t: t[:2]):
+            if o["title"] in titles:
+                continue
+            titles.add(o["title"])
+            picks.append(o)
+            if len(picks) == n:
+                break
+        out[s["id"]] = picks
+    return out
+
+
 GUIDE_LINKS: dict[str, list[tuple[str, str]]] = {}   # sailing id -> [(guide url, label)], filled in main()
 ROUTE_LINKS: dict[str, tuple[str, str, int]] = {}    # sailing id -> (route page, its name, departures on it)
 STATIC_CARDS = 36   # written into the HTML for crawlers and no-JS; journeys.js renders the rest from the index
@@ -515,9 +573,34 @@ def index_record(s) -> dict:
     open_deps = [d for d in s["departures"] if not d.get("soldOut")]
     dep = open_deps[0]["date"] if open_deps else (s["departures"][0]["date"] if s["departures"] else None)
     ports = list(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea"))
-    return {"id": s["id"], "u": s["url"], "t": s["title"], "l": s["line"], "k": s["lineKey"], "s": s["ships"], "n": s["nights"],
-            "d": dep, "dc": len(s["departures"]), "ds": dates_of(s), "p": s["priceFrom"], "a": s["areas"], "m": s["months"],
-            "f": [COUNTRY[c] for c in s["focus"]], "i": s.get("image"), "r": ports[:9] + (["…"] if len(ports) > 9 else [])}
+    rec = {"id": s["id"], "u": s["url"], "t": s["title"], "l": s["line"], "k": s["lineKey"], "s": s["ships"], "n": s["nights"],
+           "d": dep, "dc": len(s["departures"]), "ds": dates_of(s), "p": s["priceFrom"], "a": s["areas"], "m": s["months"],
+           "c": s["countries"], "g": s["region"], "v": visa_group(s), "i": s.get("image"), "r": ports}
+    if s["focus"]:
+        rec["f"] = 1
+    if s.get("kind") == "RIVER":
+        rec["o"] = "r"
+    return rec
+
+
+def countries_json(sailings) -> str:
+    """Country names for the listing's search box and the shortlist: code -> name."""
+    used = sorted({c for s in sailings for c in s["countries"]})
+    return ('<script type="application/json" id="c24-countries">' +
+            json.dumps({c: re.sub(r"^the ", "", COUNTRY[c]) for c in used}, ensure_ascii=False, separators=(",", ":")) + "</script>")
+
+
+def fare_tag(n) -> str:
+    """A fare in euros that assets/site.js can also show in the visitor's own currency."""
+    return f'<span class="eur" data-eur="{n}">{euro(n)}</span>'
+
+
+HEART = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.3 4.6 13a4.8 4.8 0 0 1 0-6.8 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 6.8z"/></svg>'
+
+
+def save_button(s, label: bool = False) -> str:
+    return (f'<button class="save{" wide" if label else ""}" type="button" data-save="{esc(s["id"])}" aria-pressed="false" '
+            f'aria-label="Save {esc(s["title"])} to your shortlist">{HEART}{"<span>Save to shortlist</span>" if label else ""}</button>')
 
 
 def card(s) -> str:
@@ -525,18 +608,17 @@ def card(s) -> str:
     dep = open_deps[0]["date"] if open_deps else (s["departures"][0]["date"] if s["departures"] else None)
     when = (f"Next departure {date.fromisoformat(dep).strftime('%-d %b %Y')}" if dep else "Departure dates on request")
     more = f" · {len(s['departures'])} dates" if len(s["departures"]) > 1 else ""
-    chips = "".join(f'<span class="chip">{esc(COUNTRY[c])}</span>' for c in s["focus"])
+    vg = visa_group(s)
     ship = " or ".join(s["ships"])
-    return (f'<a class="jcard2" href="{esc(s["url"])}" data-areas="{" ".join(s["areas"])}" data-months="{" ".join(s["months"]) or "request"}" '
-            f'data-line="{s["lineKey"]}" data-nights="{s["nights"]}" data-price="{s["priceFrom"] or 999999}" data-date="{dep or "9999"}" data-dates="{" ".join(dates_of(s))}" data-focus="{1 if s["focus"] else 0}">'
+    return (f'<article class="jcard2" data-dates="{" ".join(dates_of(s))}"><a class="jc-link" href="{esc(s["url"])}">'
             + (f'<img src="{esc(s["image"])}" alt="" loading="lazy">' if s.get("image") else '<div class="noimg"></div>') +
             f'<div class="jc-body"><small>{esc(s["line"])} · {esc(ship)}</small>'
             f'<h3>{esc(s["title"])}</h3>'
             f'<p class="jc-route">{esc(" · ".join(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea")))}</p>'
-            f'<div class="jc-chips">{chips}</div>'
+            f'<div class="jc-chips">' + (f'<span class="chip v-{vg}">{VISA_CHIP[vg]}</span>' if vg in VISA_CHIP else "") + '</div>'
             f'<div class="jc-foot"><span>{s["nights"]} nights<br><em class="jc-when">{esc(when)}{more}</em></span>'
-            + (f'<span class="jc-price">from <b>{euro(s["priceFrom"])}</b><em>per person</em></span>' if s["priceFrom"] else '<span class="jc-price"><b style="font-size:1rem">Fare on request</b></span>')
-            + '</div></div></a>')
+            + (f'<span class="jc-price">from <b class="eur" data-eur="{s["priceFrom"]}">{euro(s["priceFrom"])}</b><em>per person</em></span>' if s["priceFrom"] else '<span class="jc-price"><b style="font-size:1rem">Fare on request</b></span>')
+            + f'</div></div></a>{save_button(s)}</article>')
 
 
 def and_list(items: list[str]) -> str:
@@ -566,26 +648,34 @@ def listing(sailings, head, nav, foot) -> str:
     body = f'''<section class="page-hero" style="min-height:auto;padding-bottom:40px">
   <img src="{esc(m("Thumbnail-Vertical.jpg"))}" alt="" loading="eager">
   <div class="wrap"><span class="kicker">Journeys</span><h1>Sailings you can book</h1>
-  <p>{len(sailings)} sailings from {and_list(sorted({s["line"] for s in sailings}))}. {n_focus} of them call in Türkiye, Greece or Italy, and those come first. {fare_sources(sailings)} Every fare is confirmed with the line before you commit. Browse <a href="routes.html" style="border-bottom:1px solid var(--accent)">cruises by route</a> or read the <a href="guides.html" style="border-bottom:1px solid var(--accent)">route and visa guides</a>.</p></div>
+  <p>{len(sailings):,} sailings on {len({s["line"] for s in sailings})} small-ship and luxury lines. {n_focus} call in Türkiye, Greece or Italy, and those come first. Or browse <a href="routes.html" style="border-bottom:1px solid var(--brass)">cruises by route</a>.</p></div>
 </section>
 <section class="section light" style="padding-top:28px">
   <div class="wrap">
     <form class="filters" id="filters" onsubmit="event.preventDefault()">
+      <label class="wide">Port, country or ship <input id="f-q" type="search" placeholder="Santorini, Japan, Scenic Opal…" autocomplete="off"></label>
       <label>Where <select id="f-area"><option value="">Anywhere</option>{area_opts}</select></label>
       <label>When <select id="f-month"><option value="">Any time</option>{month_opts}<option value="request">Dates on request</option></select></label>
-      <label>Line <select id="f-line"><option value="">All lines</option>{"".join(f'<option value="{k}">{esc(v)}</option>' for k, v in dict((s["lineKey"], s["line"]) for s in sailings).items())}</select></label>
-      <label>Length <select id="f-nights"><option value="">Any length</option><option value="0-5">Up to 5 nights</option><option value="6-8">6 to 8 nights</option><option value="9-14">9 to 14 nights</option><option value="15-99">15 nights or more</option></select></label>
-      <label>Sort <select id="f-sort"><option value="focus">Türkiye, Greece, Italy first</option><option value="date">Soonest departure</option><option value="price">Lowest fare</option></select></label>
+      <label>Visa <select id="f-visa"><option value="">Any route</option><option value="o">Schengen ports only</option><option value="n">No Schengen port</option><option value="x">No Schengen or US port</option><option value="u">With a US port</option></select></label>
+      <button class="btn adv-toggle" id="f-adv" type="button" aria-expanded="false" aria-controls="filters">More filters</button>
+      <label class="adv">Ocean or river <select id="f-kind"><option value="">Both</option><option value="sea">Ocean</option><option value="river">River</option></select></label>
+      <label class="adv">Fare per person <select id="f-budget"><option value="">Any fare</option><option value="3000">Up to €3,000</option><option value="5000">Up to €5,000</option><option value="8000">Up to €8,000</option><option value="12000">Up to €12,000</option></select></label>
+      <label class="adv">Length <select id="f-nights"><option value="">Any length</option><option value="0-5">Up to 5 nights</option><option value="6-8">6 to 8 nights</option><option value="9-14">9 to 14 nights</option><option value="15-999">15 nights or more</option></select></label>
+      <label class="adv">Line <select id="f-line"><option value="">All lines</option>{"".join(f'<option value="{k}">{esc(v)}</option>' for k, v in sorted(dict((s["lineKey"], s["line"]) for s in sailings).items(), key=lambda kv: kv[1]))}</select></label>
     </form>
-    <p class="fcount" id="fcount" aria-live="polite">{len(sailings)} sailings</p>
+    <div class="fbar"><p class="fcount" id="fcount" aria-live="polite">{len(sailings)} sailings</p>
+      <button class="linkbtn" id="fclear" type="button" hidden>Clear filters</button>
+      <label class="fsort">Sort <select id="f-sort"><option value="focus">Türkiye, Greece, Italy first</option><option value="date">Soonest departure</option><option value="price">Lowest fare</option><option value="night">Lowest fare per night</option></select></label></div>
+    <p class="fine fvisa" id="fvisa" hidden></p>
     <div class="jgrid2" id="jgrid" data-index="data/journeys-index.json">
 {chr(10).join(card(s) for s in sailings[:STATIC_CARDS])}
     </div>
     <p style="text-align:center;margin-top:28px"><button class="btn" id="fmore" type="button" style="color:var(--text)">Show more sailings</button></p>
     <p class="fine" id="fempty" hidden>Nothing matches those choices. Clear one of them, or <a href="contact.html" style="border-bottom:1px solid var(--accent)">tell us what you have in mind</a>.</p>
-    <p class="fine" style="margin-top:32px">Sources: {", ".join(f"{k} ({v})" for k, v in lines.items())}.</p>
+    <p class="fine" style="margin-top:32px">{fare_sources(sailings)} Every fare is confirmed with the line before you commit. On the site: {", ".join(f"{k} ({v})" for k, v in lines.items())}.</p>
   </div>
 </section>
+{countries_json(sailings)}
 '''
     return page(head, nav, foot, slug="journeys.html", title="Journeys · Cruise24",
                 desc=f"{len(sailings)} sailings from {len({s['line'] for s in sailings})} cruise lines, with Türkiye, Greece and Italy first. Real fares, dates and routes, confirmed with the line before you book.",
@@ -604,13 +694,13 @@ def detail(s, head, nav, foot) -> str:
     if s["departures"]:
         multi = len({d.get("ship") for d in s["departures"] if d.get("ship")}) > 1
         def fare(d):
-            return "Sold out" if d.get("soldOut") else (euro(d["priceFrom"]) if d.get("priceFrom") else "On request")
+            return "Sold out" if d.get("soldOut") else (fare_tag(d["priceFrom"]) if d.get("priceFrom") else "On request")
         fares = ('<div class="fares-wrap"><table class="fares"><thead><tr><th>Departure</th>' + ("<th>Ship</th>" if multi else "") + '<th>From, per person</th></tr></thead><tbody>' +
                  "".join(f'<tr data-date="{d["date"]}"{" class=sold" if d.get("soldOut") else ""}><td>{date.fromisoformat(d["date"]).strftime("%a %-d %b %Y")}</td>' + (f'<td>{esc(d.get("ship") or "")}</td>' if multi else "") + f'<td>{fare(d)}</td></tr>' for d in s["departures"]) +
                  "</tbody></table></div>"
                  '<p class="fine fares-past" hidden>Every departure listed here has sailed. Ask us for the next dates.</p>')
     else:
-        fares = (f'<p class="bigfare">from <b>{euro(s["priceFrom"])}</b> per person</p>' if s["priceFrom"] else "") + '<p class="fine">No departure dates in the source. Dates and the live fare come with your quote.</p>'
+        fares = (f'<p class="bigfare">from <b class="eur" data-eur="{s["priceFrom"]}">{euro(s["priceFrom"])}</b> per person</p>' if s["priceFrom"] else "") + '<p class="fine">No departure dates in the source. Dates and the live fare come with your quote.</p>'
     shipnote = ""
     if s["lineKey"] not in ("explora-journeys", "variety-cruises"):
         what = "river ship" if s.get("kind") == "RIVER" else "ship"
@@ -618,7 +708,7 @@ def detail(s, head, nav, foot) -> str:
         shipnote = f'{pic}<p>{esc(s["ships"][0])}, a {what} of {esc(s["line"])}. Ship details and what the fare includes come with your quote.</p>'
     elif s["lineKey"] == "explora-journeys":
         y = EXPLORA_YEAR.get(s["ships"][0])
-        shipnote = f'<p>{esc(s["ships"][0])}, all-suite, Explora Journeys{f", in service since {y}" if y and y <= 2026 else f", entering service in {y}" if y else ""}. What the Explora fare includes is <a href="index.html#inclusions" style="border-bottom:1px solid var(--accent)">listed on the home page</a>.</p>'
+        shipnote = f'<p>{esc(s["ships"][0])}, all-suite, Explora Journeys{f", in service since {y}" if y and y <= 2026 else f", entering service in {y}" if y else ""}. What the Explora fare includes is <a href="lines.html#inclusions" style="border-bottom:1px solid var(--accent)">on our lines page</a>.</p>'
     else:
         imgs = "".join(f'<figure><img src="media/variety/{esc(YACHT_IMG[n])}" alt="{esc(n)}" loading="lazy"><figcaption>{esc(n)}</figcaption></figure>' for n in s["ships"] if n in YACHT_IMG)
         which = ("This route is sailed by " + " or ".join(s["ships"]) + "; each departure's yacht is in the fares table.") if len(s["ships"]) > 1 else ""
@@ -627,31 +717,68 @@ def detail(s, head, nav, foot) -> str:
             inc = ('<div class="grid2" style="margin-top:18px"><div><h3 style="font-size:1.1rem">Included</h3><ul class="ticks">' + "".join(f"<li>{esc(x)}</li>" for x in s["included"]) +
                    '</ul></div><div><h3 style="font-size:1.1rem">Not included</h3><ul class="ticks">' + "".join(f"<li>{esc(x)}</li>" for x in s.get("notIncluded", [])) + "</ul></div></div>")
         shipnote = f'<div class="yachts">{imgs}</div><p>Variety Cruises: small ships of 50 to 72 guests. {esc(which)}</p>{inc}' + ("" if inc else "<p>Inclusions are confirmed with your quote.</p>")
-    flags = ""  # data-quality flags go to data/data-checks.json, never into public HTML
-    body = f'''<section class="page-hero" style="min-height:52svh">
+    # data-quality flags go to data/data-checks.json, never into public HTML
+    vg = visa_group(s)
+    ports = list(dict.fromkeys(p for p in (pretty_port(x) for x in s["route"]) if p != "At sea"))
+    names = [re.sub(r"^the ", "", COUNTRY[c]) for c in s["countries"]]
+    facts = [("Nights", str(s["nights"])), ("Ports", str(len(ports))),
+             ("Countries", str(len(names)) if len(names) > 3 else ", ".join(names))]
+    if s["priceFrom"]:
+        facts.append(("Per night, from", fare_tag(round(s["priceFrom"] / s["nights"]))))
+    if vg in VISA_CHIP:
+        facts.append(("Visa", f'<a href="{esc(s["url"])}#visa">{VISA_CHIP[vg]}</a>'))
+    factbar = "".join(f"<div><dt>{k}</dt><dd>{v if k in ('Visa', 'Per night, from') else esc(v)}</dd></div>" for k, v in facts if v)
+    open_deps = [d for d in s["departures"] if not d.get("soldOut")]
+    dep_opts = "".join(f'<option data-date="{d["date"]}">{date.fromisoformat(d["date"]).strftime("%-d %B %Y")}</option>' for d in open_deps)
+    when_field = (f'<label class="full">Departure <select name="when">{dep_opts}{"<option>Not sure yet</option>" if len(open_deps) > 1 else ""}<option>Another date</option></select></label>'
+                  if open_deps else '<label class="full">Roughly when <input type="text" name="when" placeholder="e.g. Easter 2027"></label>')
+    near = "".join(card(o) for o in SIMILAR.get(s["id"], []))
+    body = f'''<section class="page-hero sail-hero">
   {f'<img src="{esc(s["image"])}" alt="" loading="eager">' if s.get("image") else ""}
   <div class="wrap"><span class="kicker">{esc(s["line"])} · {esc(ship)}</span><h1>{esc(s["title"])}</h1>
-  <p>{s["nights"]} nights · {esc(s["region"])} · {esc(pretty_port(s["route"][0]))} to {esc(pretty_port(s["route"][-1]))}</p></div>
+  <p>{s["nights"]} nights · {esc(s["region"])} · {esc(pretty_port(s["route"][0]))} to {esc(pretty_port(s["route"][-1]))}</p>
+  <div class="hero-acts">{save_button(s, True)}<button class="save wide" type="button" data-share="{esc(s["title"])}, {s["nights"]} nights, {esc(ship)}"><span>Share</span></button></div></div>
 </section>
-{flags}
+<section class="factbar"><dl class="wrap">{factbar}</dl></section>
 <section class="section light" style="padding-top:48px"><div class="wrap sailing">
   <div>
     <span class="kicker">The route</span>
     {itin}
+    <h2 class="h-sub" id="visa">Visa</h2>
+    <ul class="ticks">{"".join(f"<li>{esc(v)}</li>" for v in s["visa"])}</ul>
     <h2 class="h-sub">The ship</h2>
     {shipnote}
-    <h2 class="h-sub">Visa</h2>
-    <ul class="ticks">{"".join(f"<li>{esc(v)}</li>" for v in s["visa"])}</ul>
   </div>
   <aside class="farebox">
     <span class="kicker">Fares</span>
     {fares}
     <p class="fine">{esc(s["priceBasis"])}. Source: {esc(s["source"])}{", as of " + date.fromisoformat(s["asOf"]).strftime("%-d %B %Y") if s["asOf"] else ""}. The line adds its service charge where it applies; we confirm the live fare and cabin before you commit.</p>
-    <a class="btn solid full" href="contact.html#{esc(s["id"])}">Ask about this sailing</a>
-    {f'<a class="btn full" href="{esc(rt[0])}">All {esc(rt[1])}{f" ({rt[2]} departures)" if rt[2] > 1 else ""}</a>' if (rt := ROUTE_LINKS.get(s["id"])) else '<a class="btn full" href="journeys.html">All sailings</a>'}
+    <a class="btn solid full" href="{esc(s["url"])}#ask">Ask about this sailing</a>
+    {f'<a class="btn full" href="{esc(rt[0])}">All {esc(rt[1][0].lower() + rt[1][1:] if rt[1].startswith("Round") else rt[1])}{f" ({rt[2]} departures)" if rt[2] > 1 else ""}</a>' if (rt := ROUTE_LINKS.get(s["id"])) else '<a class="btn full" href="journeys.html">All sailings</a>'}
     {"".join(f'<p class="fine" style="margin-top:14px">Route guide: <a href="{esc(u)}" style="border-bottom:1px solid var(--accent)">{esc(t)}</a></p>' for u, t in GUIDE_LINKS.get(s["id"], []))}
   </aside>
 </div></section>
+<section class="section ask" id="ask"><div class="wrap request">
+  <div><span class="kicker">Ask about this sailing</span><h2>Is it still free, and does your visa cover it?</h2>
+  <p class="lede">Send your dates and your passport. We check the cabin and the final fare with the line, and the entry rules for every port, and write back within one working day. Nothing to pay until you say yes.</p>
+  <p class="contact-note">Rather write or call? <a href="mailto:res@cruise24.me?subject={esc(quote(f"{s['title']}, {ship}, ref {s['id']}"))}">res@cruise24.me</a> · <a href="tel:+4926649931821">+49 (0) 2664 9931 821</a></p></div>
+  <form class="form" action="api/enquiry.php" method="post" data-enquiry>
+    <input type="hidden" name="sailing" value="{esc(s["id"])}">
+    <input type="hidden" name="where" value="{esc(f"{s['title']}, {s['line']} {ship}, {s['nights']} nights"[:80])}">
+    <label>Name <input type="text" name="name" autocomplete="name" required></label>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    {when_field}
+    <label>Travellers <select name="pax"><option>2</option><option>1</option><option>3</option><option>4</option><option>5+</option></select></label>
+    <label>Phone or WhatsApp (optional) <input type="tel" name="phone" autocomplete="tel"></label>
+    <label class="full">Passports, and any visa or residence permit you hold (optional) <input type="text" name="passport" placeholder="e.g. Indian passport, UAE resident, no Schengen visa yet"></label>
+    <label class="full">Anything we should know (optional) <textarea name="notes" placeholder="Cabin type, children's ages, a birthday, a wheelchair"></textarea></label>
+    {HONEYPOT}
+    <button class="btn solid full" type="submit">Send request</button>
+    <p class="note" role="status" aria-live="polite">No payment now. We check capacity and the final fare with the line before you commit.</p>
+  </form>
+</div></section>
+{f'<section class="section light"><div class="wrap"><div class="head"><span class="kicker">Close to this one</span><h2>Similar sailings</h2></div><div class="jgrid2">{near}</div></div></section>' if near else ""}
+<div class="stickybar" id="stickybar"><span>{f'from <b>{euro(s["priceFrom"])}</b> per person' if s["priceFrom"] else "Fare on request"}</span><a class="btn solid" href="{esc(s["url"])}#ask">Ask</a></div>
 '''
     return page(head, nav, foot, slug=f"journeys/{s['id']}.html", base="../",
                 title=s.get("_seo") or seo_title(s),
@@ -761,25 +888,30 @@ def ports_page(sailings, head, nav, foot) -> str:
                 body=body)
 
 
+ON_REQUEST = {"western-med": "MSC, Celestyal", "rivers": "A-ROSA, Amadeus, nicko cruises", "africa-arabia": "AROYA, MSC", "northern-europe": "MSC"}
+
+
 def recount(path: str, sailings) -> str:
-    """Pages that quote "N sailings to book" next to a journeys.html#<area> link get the live count."""
+    """Region cards that link to journeys.html#<area>.any[.any.q-<words>] get the live count behind
+    the link, and the lines that really sail there today."""
     html_ = (HERE / path).read_text(encoding="utf-8")
+
+    def behind(area, q):
+        words = unquote(q or "").lower().split()
+        hay = lambda s: " ".join([s["title"], s["line"], s["region"], *s["ships"], *(pretty_port(p) for p in s["route"]), *(COUNTRY[c] for c in s["countries"])]).lower()
+        return [s for s in sailings if area in s["areas"] and all(w in hay(s) for w in words)]
+
     def fix(mt):
-        area = mt.group(1)
-        n = sum(1 for s in sailings if area in s["areas"])
-        return mt.group(0).replace(mt.group(2), str(n))
-    return re.sub(r'journeys\.html#([a-z-]+)\.any"[^<]*?(?:<[^>]+>[^<]*?){0,8}?(\d+) sailings to book', fix, html_)
-
-
-def home_search(sailings) -> str:
-    """The home page's 'When' menu lists the months that really have departures."""
-    idx = (HERE / "index.html").read_text(encoding="utf-8")
-    months = sorted({mo for s in sailings for mo in s["months"]})
-    opts = '<option value="">Any time</option>' + "".join(f'<option value="{mo}">{month_label(mo)}</option>' for mo in months)
-    new, n = re.subn(r'(<select name="when" id="hs-when">).*?(</select>)', lambda mt: mt.group(1) + opts + mt.group(2), idx, flags=re.S)
-    if n != 1:
-        raise SystemExit("home search 'when' menu not found in index.html")
-    return new
+        ss = behind(mt.group("area"), mt.group("q"))
+        block = re.sub(r"\d+ sailings to book", f"{len(ss)} sailings to book", mt.group(0))
+        top = ", ".join(k for k, _ in Counter(s["line"] for s in ss).most_common(5))
+        extra = ON_REQUEST.get(mt.group("area"))
+        if top:
+            block = re.sub(r"(<dt>Lines</dt><dd>).*?(</dd>)", lambda m: m.group(1) + esc(top + (f". On request: {extra}" if extra else "")) + m.group(2), block, flags=re.S)
+        return block
+    link = r'journeys\.html#(?P<area>[a-z-]+)\.any(?:\.any\.q-(?P<q>[^"]+))?"'
+    html_ = re.sub(r'<article class="region">(?:(?!</article>).)*?' + link + r'.*?</article>', fix, html_, flags=re.S)
+    return re.sub(r'<a class="post" href="' + link + r'.*?</a>', fix, html_, flags=re.S)
 
 
 def main() -> int:
@@ -793,7 +925,6 @@ def main() -> int:
            "data/data-checks.json": json.dumps({"_about": "Records to verify against the line before launch. Internal: do not deploy.", "checks": checks}, ensure_ascii=False, indent=1) + "\n",
            "journeys.html": listing(sailings, head, nav, foot),
            "data/journeys-index.json": json.dumps([index_record(s) for s in sailings], ensure_ascii=False, separators=(",", ":")),
-           "index.html": home_search(sailings),
            "destinations.html": recount("destinations.html", sailings),
            "ports.html": ports_page(sailings, head, nav, foot)}
     guide_files, links, guide_stats = build_guides.build(
@@ -811,6 +942,10 @@ def main() -> int:
             u, label = links[s["id"]][0]
             ROUTE_LINKS[s["id"]] = (u, label + (" river cruises" if s.get("kind") == "RIVER" else " cruises"), guide_stats[u[7:-5]]["departures"])
     out.update(route_files)
+    SIMILAR.clear()
+    SIMILAR.update(similar(sailings))
+    out["index.html"] = build_home.home(sys.modules[__name__], (HERE / "index.html").read_text(encoding="utf-8"), sailings)
+    out["shortlist.html"] = build_home.shortlist(sys.modules[__name__], sailings, lambda **kw: page(head, nav, foot, **kw))
     # ships.html and itineraries.html are redirects now (to lines.html#ships, destinations.html#itineraries)
     static = ["", "journeys.html", "destinations.html", "ports.html", "lines.html", "mice.html", "about.html",
               "journal.html", "contact.html", "conditions.html", "imprint.html", "privacy.html"]
