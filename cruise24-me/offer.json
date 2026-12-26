@@ -1,7 +1,7 @@
 {
  "schema_version": "offer.v1",
  "site": "cruise24.me",
- "generated_at": "2026-12-26T00:48:22Z",
+ "generated_at": "2026-12-26T01:09:23Z",
  "offerings": [
   {
    "slug": "explora-journeys",
@@ -11,8 +11,8 @@
    "url": "https://cruise24.me/journeys.html#all.any.explora-journeys",
    "regions": [
     "americas",
-    "italy",
     "western-med",
+    "italy",
     "northern-europe",
     "greece",
     "adriatic",
@@ -28,8 +28,8 @@
     "puerto rico",
     "greece",
     "france",
-    "croatia",
-    "denmark"
+    "denmark",
+    "canada"
    ]
   },
   {
@@ -55,10 +55,10 @@
    ],
    "countries": [
     "italy",
-    "spain",
     "united states",
-    "france",
+    "spain",
     "portugal",
+    "france",
     "japan",
     "puerto rico",
     "st kitts and nevis"
@@ -103,8 +103,8 @@
     "polar",
     "western-med",
     "northern-europe",
-    "asia-pacific",
     "italy",
+    "asia-pacific",
     "atlantic",
     "greece",
     "turkiye",
@@ -158,8 +158,8 @@
     "italy",
     "western-med",
     "greece",
-    "atlantic",
     "adriatic",
+    "atlantic",
     "turkiye",
     "africa-arabia",
     "northern-europe"
@@ -169,8 +169,8 @@
     "spain",
     "france",
     "greece",
-    "portugal",
     "croatia",
+    "portugal",
     "malta",
     "morocco"
    ]
@@ -212,8 +212,8 @@
     "italy",
     "greece",
     "adriatic",
-    "turkiye",
-    "atlantic"
+    "atlantic",
+    "turkiye"
    ],
    "countries": [
     "italy",
