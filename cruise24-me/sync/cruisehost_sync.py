@@ -279,25 +279,47 @@ def supersede(sailings):
     return n
 
 
+def is_photo(head):
+    """JPEG, PNG or WebP by its first bytes, whatever the name or the address says."""
+    return head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or (head[:4] == b"RIFF" and head[8:12] == b"WEBP")
+
+
 def fetch_ship_images(sailings, verbose=True):
-    """Download each ship photo once into media/cruisehost/, point the record at it."""
+    """Download each ship photo once into media/cruisehost/, point the record at it.
+
+    For a ship it has no photo of, CruiseHost answers 200 with a grey SVG drawing under a .jpg
+    address (Scenic Spirit II and III, Nov 2026: a broken picture on 38 pages). That is not saved:
+    the ship has no photo until CruiseHost has one, and every sync asks again, once per ship.
+    """
     os.makedirs(SHIPS_DIR, exist_ok=True)
+    none = set()
     for s in sailings:
         src = s.get("shipImageSource")
         if not src:
             continue
         name = re.sub(r"[^A-Za-z0-9._-]+", "-", src.rsplit("/", 1)[-1]) or "ship.jpg"
         dst = os.path.join(SHIPS_DIR, name)
-        if not os.path.exists(dst):
+        if os.path.exists(dst):
+            with open(dst, "rb") as f:
+                if not is_photo(f.read(16)):
+                    os.remove(dst)           # a drawing saved before this check existed
+        if not os.path.exists(dst) and src not in none:
             try:
                 req = urllib.request.Request(src, headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=TIMEOUT) as r, open(dst + ".part", "wb") as f:
-                    f.write(r.read())
+                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                    body = r.read()
+                if not is_photo(body[:16]):
+                    raise ValueError("no photo of %s yet, only a placeholder" % s.get("ship"))
+                with open(dst + ".part", "wb") as f:
+                    f.write(body)
                 os.replace(dst + ".part", dst)
             except Exception as e:
+                none.add(src)
                 if verbose:
                     print("  ! ship image %s: %s" % (src, e), file=sys.stderr)
-                continue
+        if not os.path.exists(dst):
+            s.pop("shipImage", None)
+            continue
         s["shipImage"] = "media/cruisehost/" + name
 
 
@@ -387,6 +409,7 @@ def rolling_pages(start: int, pages: int, size: int) -> list[int]:
 
 
 def selftest():
+    assert is_photo(b"\xff\xd8\xff\xe0" + b"0" * 12) and is_photo(b"RIFF0000WEBPVP8 ") and not is_photo(b'<?xml version="1.'), "is_photo"
     today = "2026-09-27"
     names = {}
     p1 = {"allentries": 3, "pages": 2, "cruises": [

@@ -27,6 +27,11 @@ on:
         type: boolean
         default: false
 
+      every_picture:
+        description: "Fetch every picture any page uses from the live server, and open every page type in a real browser (sends nothing)"
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -188,3 +193,9 @@ jobs:
               b.close()
           sys.exit(1 if bad else 0)
           PY
+      - name: Every picture on the site
+        if: inputs.every_picture
+        run: |
+          pip install -q playwright==1.49.1 pillow && python3 -m playwright install --with-deps chromium >/dev/null
+          (cd cruise24-me && python3 build_journeys.py | cut -c1-80)
+          python3 cruise24-me/check_pictures.py --browser
