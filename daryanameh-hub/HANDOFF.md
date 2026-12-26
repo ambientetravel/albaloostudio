@@ -178,7 +178,7 @@ md5-checked on both ends; if you regenerate, do it from a machine with normal eg
 Shot list, should you reshoot with a camera: (1) Galataport quay at dusk with a ship moored, (2) the ship's
 side, rows of balconies, from the quay, (3) a balcony looking through the open door, (4) the cabin interior
 with the sea in the glass. Same file names, or edit `site.json` → `hero.scenes`, and the film works unchanged.
-The engine is `static/js/hub.js` (no library; a sticky stage scrubbed against scroll with damping).
+The engine is `static/js/story.js` (no library; a sticky stage scrubbed against scroll with damping).
 `prefers-reduced-motion` and no-JS get the cabin scene and the full interface immediately.
 
 ## PWA

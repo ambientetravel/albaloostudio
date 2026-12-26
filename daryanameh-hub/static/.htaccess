@@ -11,6 +11,9 @@ AddDefaultCharset utf-8
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # an error page on its way out is not a new visit
+  RewriteCond %{ENV:REDIRECT_STATUS} !^$
+  RewriteRule ^ - [L]
   # certificate checks must stay reachable over http, or renewal fails
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTPS} !=on
