@@ -286,7 +286,8 @@ def main() -> int:
         if changed:
             buf = io.BytesIO()
             with tarfile.open(fileobj=buf, mode="w:gz") as t:
-                for r in changed:
+                # Pages last: a page must never be live before the styles and photos it asks for.
+                for r in sorted(changed, key=lambda r: (r.endswith(".html"), r)):
                     t.add(HERE / r, arcname=r)
             ssh(target, key, f"cd {DOCROOT} && tar xzf -", buf.getvalue())
         if retire:

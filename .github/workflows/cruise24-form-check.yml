@@ -22,6 +22,11 @@ on:
         type: boolean
         default: false
 
+      pictures_test:
+        description: "Open and scroll live pages in a real browser, first as a new and then as a returning visitor; report broken pictures (sends nothing)"
+        type: boolean
+        default: false
+
 permissions:
   contents: read
 
@@ -145,4 +150,41 @@ jobs:
                   print(f"{page_path}: note = {note.text_content().strip()!r}")
                   print(f"  JS errors: {errors or 'none'}")
               b.close()
+          PY
+      - name: Real-browser picture test
+        if: inputs.pictures_test
+        run: |
+          pip install -q playwright==1.49.1 && python3 -m playwright install --with-deps chromium >/dev/null
+          python3 - <<'PY'
+          import sys
+          from playwright.sync_api import sync_playwright
+          PAGES = ("/", "/journeys.html", "/destinations.html", "/lines.html", "/luxury-yacht-cruises.html", "/about.html")
+          LOOK = """() => ({pictures: [...document.images].filter(i => i.offsetParent).length,
+            broken: [...document.images].filter(i => i.offsetParent && i.complete && !i.naturalWidth).map(i => i.src),
+            loading: [...document.images].filter(i => i.offsetParent && !i.complete).length,
+            oversized: [...document.images].filter(i => i.offsetHeight > innerHeight * 1.1).length,
+            height: document.body.scrollHeight})"""
+          bad = 0
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for w, h in ((1440, 900), (390, 844)):
+                  ctx = b.new_context(viewport={"width": w, "height": h})   # one store per screen: visit 2 returns
+                  for path in PAGES:
+                      for visit in (1, 2):
+                          pg = ctx.new_page()
+                          fails, plain = [], []
+                          pg.on("response", lambda r: r.status >= 400 and fails.append(f"{r.status} {r.url}"))
+                          pg.on("requestfailed", lambda r: "cruise24.me" in r.url and ".mp4" not in r.url and fails.append(f"{r.failure} {r.url}"))
+                          pg.on("request", lambda r: r.url.endswith(("/assets/site.css", "/assets/site.js")) and plain.append(r.url))
+                          pg.goto("https://cruise24.me" + path, wait_until="load", timeout=60000)
+                          for _ in range(min(pg.evaluate("document.body.scrollHeight"), 15000) // 700 + 1):
+                              pg.mouse.wheel(0, 700)
+                              pg.wait_for_timeout(150)
+                          pg.wait_for_timeout(1500)
+                          r = pg.evaluate(LOOK)
+                          bad += len(r["broken"]) + r["oversized"] + len(plain)
+                          print(f"PICTURES {w} {path} visit {visit}: {r} failed: {fails[:3]} without a version code: {len(plain)}")
+                          pg.close()
+              b.close()
+          sys.exit(1 if bad else 0)
           PY
