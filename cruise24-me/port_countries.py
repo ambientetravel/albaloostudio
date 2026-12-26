@@ -15,6 +15,7 @@ import re
 
 RULES = [
     # ── explicit country words first ──
+    (r"new york|statue of liberty|seattle", "US"), (r"cape york", "AU"),   # before York in England
     (r"\b(turkey|türkiye)\b|dardanelles|gallipoli peninsula", "TR"), (r"\bitaly\b", "IT"), (r"\bgreece\b", "GR"), (r"\bcroatia\b", "HR"),
     (r"\bmontenegro\b", "ME"), (r"\bmalta\b", "MT"), (r"\bdenmark\b", "DK"), (r"\bnorway\b", "NO"),
     (r"\bscotland\b|shetland|\bengland\b", "GB"), (r"nova scotia|newfoundland|prince edward island|british columbia|\bquebec\b|\(b\.c\.\)", "CA"),
@@ -77,7 +78,7 @@ RULES = [
     (r"ho chi minh|saigon|phu quoc|hanoi|ha ?long|hoi an|\bhue\b|da ?nang|nha trang|phu my|chan may|tan chau|sa dec|cai be", "VN"),
     (r"siem reap|phnom penh|angkor|kampong cham|oudong|silk island|sihanoukville", "KH"),
     (r"bangkok|laem chabang|phuket|ko samui|krabi", "TH"), (r"singapore", "SG"),
-    (r"port klang|kuala lumpur|malak+a|melaka|penang|langkawi|sandakan|sabah", "MY"), (r"benoa|bali|komodo|\btoba\b|semarang|java|lombok", "ID"), (r"manila", "PH"),
+    (r"port klang|kuala lumpur|malak+a|melaka|penang|langkawi|sandakan|sabah", "MY"), (r"benoa|\bbali\b|komodo|\btoba\b|semarang|java|lombok", "ID"), (r"manila", "PH"),
     (r"kochi|cochin|kolkata|calcutta|mumbai|bombay|delhi|jaipur|agra|ranthambore|mayapur|matiari|chandernagore|kalna|murshidab|serampore|khushbagh|plassey", "IN"),
     (r"colombo|hambantota", "LK"), (r"luang prabang|vang vieng|vientiane", "LA"), (r"port louis|mauritius", "MU"),
     (r"alexandria|cairo|giza|luxor|aswan|nile", "EG"), (r"\btunis\b", "TN"), (r"annaba", "DZ"),
@@ -86,7 +87,7 @@ RULES = [
     (r"milford sound|doubtful sound|dunedin|tauranga|auckland|napier|gisborne|wellington|stewart island|lyttle?ton", "NZ"),
     (r"lautoka|fiji", "FJ"), (r"tahuata|fatu hiva|atuona|hanavave|mangareva|nuku hiva", "PF"), (r"pitcairn", "PN"),
 ]
-NOT_A_PORT = re.compile(r"^(cruis(e|ing)\b|cruise ahead|crossing\b|border crossing|morning swim|solar eclipse|passage\b)|"
+NOT_A_PORT = re.compile(r"^(cruis(e|ing)\b|sea day$|new year.s fireworks$|cruise ahead|crossing\b|border crossing|morning swim|solar eclipse|passage\b)|"
                         r"\b(cruising in|crossing in|crossing the|border crossing|swim stop|solar eclipse|international date line)\b", re.I)
 _COMPILED = [(re.compile(p, re.I), c) for p, c in RULES]
 

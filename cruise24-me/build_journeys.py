@@ -35,6 +35,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import port_exact  # noqa: E402  (ports checked by hand; they win)
 import port_countries  # noqa: E402  (the wider port -> country rules)
 import jsonld  # noqa: E402
 import build_guides  # noqa: E402  (route and visa guides, built from the same inventory)
@@ -110,11 +111,11 @@ AT_SEA = {"Cruising Day", "At sea"}
 # When an exact spelling is not in PORT_COUNTRY, these word rules place it. Checked top to bottom,
 # so an explicit country in the name ("Kusadasi (Turkey)", "Naples, Italy") wins over a place word.
 KEYWORD_COUNTRY = [
-    (r"\b(turkey|türkiye)\b|kusadasi|kuşadası|istanbul|bodrum|marmaris|fethiye|göcek|gocek|antalya|çanakkale|canakkale|dikili|izmir|cesme|çeşme|bozcaada|kas\b|kaş\b|bartin|amasra|sinop|trabzon|alanya", "TR"),
-    (r"\bitaly\b|sicily|sardinia|sicilia|capri|amalfi|positano|sorrent|naples|napoli|salerno|lipari|stromboli|salina|taormina|catania|syracuse|siracusa|palermo|trapani|messina|civitavecchia|\brome\b|venice|venezia|fusina|trieste|ravenna|ancona|bari|brindisi|otranto|gallipoli|tropea|portofino|genoa|genova|la spezia|livorno|elba|portoferraio|porto santo stefano|monopoli|vieste|ortona|gaeta|ischia|procida|milazzo|crotone|giardini", "IT"),
+    (r"\b(turkey|türkiye)\b|kusadasi|kuşadası|istanbul|bodrum|marmaris|fethiye|göcek|gocek|antalya|çanakkale|canakkale|dikili|izmir|cesme|çeşme|bozcaada|\bkas\b|kaş\b|bartin|amasra|sinop|trabzon|alanya", "TR"),
+    (r"\bitaly\b|sicily|sardinia|sicilia|capri|amalfi|positano|sorrent|naples|napoli|salerno|lipari|stromboli|salina|taormina|catania|syracuse|siracusa|palermo|trapani|messina|civitavecchia|\brome\b|venice|venezia|fusina|trieste|ravenna|ancona|\bbari\b|brindisi|otranto|gallipoli|tropea|portofino|genoa|genova|la spezia|livorno|\belba\b|portoferraio|porto santo stefano|monopoli|vieste|ortona|gaeta|ischia|procida|milazzo|crotone|giardini", "IT"),
     (r"\bmalta\b|valletta|gozo", "MT"),
-    (r"\b(greece|crete)\b|athens|piraeus|\bzeas?\b|lavrio|poros|poliegos|polyaigos|folegandros|antiparos|paros|naxos|syros|mykonos|delos|santorini|thira|milos|sifnos|serifos|kythnos|\bkea\b|tinos|andros|ios\b|amorgos|koufonis|iraklia|levitha|ikaria|samos|patmos|lipsi|leros|kalymnos|kos\b|nisyros|tilos|symi|rhodes|rhodos|karpathos|heraklion|chania|souda|rethymn|agios nikolaos|kythira|monemvasia|gythio|nafplio|mycenae|katakolon|olympia|pylos|kalamata|itea|delphi|corinth|aegina|angistri|hydra|spetses|ermioni|sounion|kefalonia|cephalonia|argostoli|fiskardo|sami\b|ithaca|vathi|lefkada|meganisi|zakynthos|paxos|antipaxos|corfu|kerkyra|parga|preveza|nafpaktos|messolonghi|patras|volos|skiathos|skopelos|alonissos|skyros|evia|chalkida|karystos|thessaloniki|kavala|lesbos|mytilene|chios|limnos|thassos|syme|methoni|elafonisos|galaxidi", "GR"),
-    (r"croatia|dubrovnik|split\b|hvar|lastovo|elaphiti|korcula|korčula|sibenik|šibenik|zadar|rijeka|rovinj|trogir|opatija|mali losinj|vis\b|mljet|makarska|pula|krk\b|cres\b", "HR"),
+    (r"\b(greece|crete)\b|athens|piraeus|\bzeas?\b|lavrio|poros|poliegos|polyaigos|folegandros|antiparos|paros|naxos|syros|mykonos|delos|santorini|thira|milos|sifnos|serifos|kythnos|\bkea\b|tinos|andros|\bios\b|amorgos|koufonis|iraklia|levitha|ikaria|samos|patmos|lipsi|leros|kalymnos|\bkos\b|nisyros|tilos|symi|rhodes|rhodos|karpathos|heraklion|chania|souda|rethymn|agios nikolaos|kythira|monemvasia|gythio|nafplio|mycenae|katakolon|olympia|pylos|kalamata|itea|delphi|corinth|aegina|angistri|hydra|spetses|ermioni|sounion|kefalonia|cephalonia|argostoli|fiskardo|\bsami\b|ithaca|vathi|lefkada|meganisi|zakynthos|paxos|antipaxos|corfu|kerkyra|parga|preveza|nafpaktos|messolonghi|patras|volos|skiathos|skopelos|alonissos|skyros|evia|chalkida|karystos|thessaloniki|kavala|lesbos|mytilene|chios|limnos|thassos|syme|methoni|elafonisos|galaxidi", "GR"),
+    (r"croatia|dubrovnik|split\b|hvar|lastovo|elaphiti|korcula|korčula|sibenik|šibenik|zadar|rijeka|rovinj|trogir|opatija|mali losinj|\bvis\b|mljet|makarska|\bpula\b|\bkrk\b|\bcres\b", "HR"),
     (r"montenegro|kotor|budva|tivat", "ME"), (r"albania|sarand|durr[eë]s|vlor[eë]", "AL"), (r"sloven|koper|piran", "SI"),
     (r"society islands|tahiti|papeete|mo'?orea|bora bora|huahine|raiatea|taha'?a|maupiti|rangiroa|fakarava|anaa|marquesas|tuamotu|nuku hiva", "PF"),
     (r"gambia|banjul|kuntaur|janjanbureh|kunta kinteh|tendaba|\bkaur\b|bakau", "GM"), (r"senegal|dakar|djiffer|saloum", "SN"),
@@ -145,6 +146,7 @@ COUNTRY = {
     "MY": "Malaysia", "ID": "Indonesia", "PH": "the Philippines", "IN": "India", "LK": "Sri Lanka", "LA": "Laos",
     "MU": "Mauritius", "EG": "Egypt", "ZA": "South Africa", "GW": "Guinea-Bissau", "AU": "Australia", "NZ": "New Zealand",
     "FJ": "Fiji", "PN": "the Pitcairn Islands", "CR": "Costa Rica",
+    "GU": "Guam", "MP": "the Northern Mariana Islands", "PM": "Saint-Pierre et Miquelon", "KY": "the Cayman Islands", "GD": "Grenada", "SH": "St Helena, Ascension and Tristan da Cunha", "IM": "the Isle of Man", "JE": "Jersey", "IL": "Israel", "SL": "Sierra Leone", "CI": "Côte d'Ivoire", "GH": "Ghana", "TG": "Togo", "BJ": "Benin", "AO": "Angola", "NA": "Namibia", "RE": "Réunion", "MV": "the Maldives", "PG": "Papua New Guinea", "SB": "the Solomon Islands", "VU": "Vanuatu", "TO": "Tonga", "WS": "Samoa", "AS": "American Samoa", "NU": "Niue", "CK": "the Cook Islands", "FM": "Micronesia", "PW": "Palau",
 }
 # Schengen members as of 2026 (Romania and Bulgaria in full since 1 Jan 2025), plus Monaco in practice.
 # NOT Schengen: UK, Ireland, Cyprus, Serbia, Greenland, the Faroes, Svalbard, French overseas territories.
@@ -189,6 +191,14 @@ AREA_OF.update({"SJ": "polar", "GL": "polar", "AQ": "polar", "FK": "polar", "GS"
                 "ID": "asia-pacific", "PH": "asia-pacific", "LA": "asia-pacific", "AU": "asia-pacific", "NZ": "asia-pacific",
                 "FJ": "asia-pacific", "PN": "tahiti", "IN": "africa-arabia", "LK": "africa-arabia", "MU": "africa-arabia",
                 "EG": "africa-arabia", "ZA": "africa-arabia", "GW": "africa-arabia", "CR": "americas"})
+for c in ("GD", "KY", "PM"):
+    AREA_OF[c] = "americas"
+for c in ("IM", "JE"):
+    AREA_OF[c] = "northern-europe"
+for c in ("GU", "MP", "PG", "SB", "VU", "TO", "WS", "AS", "NU", "CK", "FM", "PW"):
+    AREA_OF[c] = "asia-pacific"
+for c in ("IL", "SL", "CI", "GH", "TG", "BJ", "AO", "NA", "RE", "MV", "SH"):
+    AREA_OF[c] = "africa-arabia"
 AREA_OF["CY"] = "greece"   # Cyprus sits with the eastern Mediterranean sailings
 
 EXPLORA_YEAR = {"Explora I": 2023, "Explora II": 2024, "Explora III": 2026, "Explora IV": 2027}
@@ -216,9 +226,23 @@ def esc(s) -> str:
     return html.escape(str(s), quote=True)
 
 
+def countries_of(port: str, route: list[str]) -> tuple[str, ...]:
+    """Every country a stop touches: "London-Amsterdam" is two."""
+    if port in AT_SEA or port_countries.is_scenery(port):
+        return ()
+    exact = port_exact.countries(port, route)
+    if exact:
+        return exact
+    one = country_of(port, route)
+    return (one,) if one else ()
+
+
 def country_of(port: str, route: list[str]) -> str | None:
     if port in AT_SEA or port_countries.is_scenery(port):
         return None
+    exact = port_exact.countries(port, route)
+    if exact:
+        return exact[0]
     if port in AMBIGUOUS:
         return AMBIGUOUS[port](route)
     if port in PORT_COUNTRY:
@@ -245,6 +269,8 @@ def pretty_port(p: str) -> str:
         return "At sea"
     if p in DISPLAY:
         return DISPLAY[p]
+    if p in port_exact.SPELLING:
+        return port_exact.SPELLING[p]
     return p.split(",")[0].strip() if "," in p else p
 
 
@@ -297,6 +323,11 @@ def month_label(ym: str) -> str:
             "October", "November", "December"][int(mo) - 1] + " " + y
 
 
+US_ENTRY = {"US", "PR", "VI", "GU", "MP"}
+# Countries a visa line of their own already covers (or where nobody needs one: Antarctica).
+_NAMED = SCHENGEN | US_ENTRY | {"TR", "GB", "GG", "IE", "RS", "CY", "GL", "FO", "SJ", "CA", "BL", "MQ", "GF", "PF", "GP", "MF", "PM", "RE", "AQ", "GS"}
+
+
 def visa_lines(codes: list[str]) -> list[str]:
     cs = set(codes)
     out = []
@@ -305,7 +336,7 @@ def visa_lines(codes: list[str]) -> list[str]:
         out.append("Schengen rules for the whole cruise: a Schengen visa, unless your passport is Schengen visa-exempt. Calls in " + ", ".join(dict.fromkeys(sch)) + ".")
     if "TR" in cs:
         out.append("Türkiye: visa-free or e-visa for many passports, not all.")
-    if cs & {"US", "PR", "VI"}:
+    if cs & US_ENTRY:
         out.append("United States: a US visa, or an ESTA if your passport is in the Visa Waiver Program.")
     if cs & {"GB", "GG"}:
         out.append("United Kingdom: its own entry rules (an ETA for many passports), separate from Schengen.")
@@ -319,10 +350,13 @@ def visa_lines(codes: list[str]) -> list[str]:
         out.append("Greenland, the Faroes and Svalbard are outside Schengen, with their own entry rules: ask us before booking what your visa has to allow.")
     if "CA" in cs:
         out.append("Canada: visa or eTA.")
-    if cs & {"BL", "MQ", "GF", "PF"}:
+    if cs & {"BL", "MQ", "GF", "PF", "GP", "MF", "PM", "RE"}:
         out.append("French overseas territories on this route are outside Schengen and have their own entry rules.")
     if cs == {"SC"}:
         out.append("Seychelles: visa-free on arrival for all nationalities.")
+    rest = [COUNTRY[c] for c in dict.fromkeys(codes) if c not in _NAMED and c in COUNTRY] if cs != {"SC"} else []
+    if rest:
+        out.append(("Also calls in " if out else "Calls in ") + and_list(rest) + (": each has its own entry rules." if len(rest) > 1 else ", which has its own entry rules."))
     out.append("We confirm the visa position for your passport before you pay anything.")
     return out
 
@@ -355,6 +389,8 @@ def load() -> list[dict]:
         if s.get("hidden"):
             continue
         route = [html.unescape(r) for r in s["route"]]   # CruiseHost sends "Barca d&#39;Alva"
+        if "Vienna" in route and {"Lyon", "Avignon", "Tournon", "Viviers"} & set(route):
+            route = ["Vienne" if r == "Vienna" else r for r in route]   # the town on the Rhône, not the capital
         sid = s["cruisehostId"]
         deps = [d for d in s["departures"] if d["date"] >= TODAY]
         if not deps:
@@ -404,7 +440,7 @@ def load() -> list[dict]:
             "image": "media/variety/" + v["image"], "flags": v.get("flags", []),
         })
     for s in sailings:
-        codes = [c for c in (country_of(p, s["route"]) for p in s["route"]) if c]
+        codes = [c for p in s["route"] for c in countries_of(p, s["route"])]
         unknown = [p for p in s["route"] if p not in AT_SEA and not port_countries.is_scenery(p) and not country_of(p, s["route"])]
         for u in unknown:
             UNKNOWN_PORTS[u] = UNKNOWN_PORTS.get(u, 0) + 1
