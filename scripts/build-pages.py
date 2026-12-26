@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261226a"
+V = "20261226b"
 SITE = "https://albaloostudio.com"
 LASTMOD = "2026-12-26"
 
@@ -439,48 +439,46 @@ worlds = re.sub(r'(<a class="world" href=")[^"]+(")', lambda m: m.group(0), worl
 studio_home = fix_links(section("studio")).replace('</header>', '</header>', 1)
 studio_home = studio_home.replace('<div class="pillars">', '<p class="fine-c" data-reveal><a class="chap-link" href="/about/">About the studio <span aria-hidden="true">→</span></a></p>\n      <div class="pillars">', 1)
 order = section("order").replace('<a class="chap-link order-link" href="#order"', '<a class="chap-link order-link" href="#order"')
-def poster(kind, href, name, line, status, pill, inner, shape="tall"):
+def poster(kind, href, name, line, status, pill, inner):
+    """One frame for every work: same shape, picture edge to edge, no lettering on it. The name stands once, below."""
     return f"""          <article class="work" data-reveal>
-            <a class="poster poster-{shape} p-{kind}" href="{href}" data-pill="{pill}" aria-label="{name}: {pill.lower()}">
+            <a class="poster p-{kind}" href="{href}" data-pill="{pill}" aria-label="{name}: {pill.lower()}">
               <span class="p-art" aria-hidden="true">{inner}</span>
               <span class="p-go" aria-hidden="true">→</span>
             </a>
             <div class="work-cap"><h3>{name}</h3><span>{status}</span><p>{line}</p></div>
           </article>"""
 
-def screen(img, h, word):
-    return f'<b class="p-word wm">{word}</b><span class="p-win"><img data-move="screen" src="/assets/img/{img}" alt="" loading="lazy" width="1000" height="{h}"></span>'
+def art(img, w, h, move):
+    return f'<img class="a-{move}" data-move="{move}" src="/assets/img/{img}" alt="" loading="lazy" decoding="async" width="{w}" height="{h}">'
 
-UNITS = "".join(f'<img src="/assets/img/paw-unit-{u}.webp" alt="" loading="lazy" width="480" height="650">' for u in ("immortal", "parthian", "sasanian", "safavid"))
-STRINGS = '<svg class="p-strings" data-strings viewBox="0 0 700 700" preserveAspectRatio="none">' + "".join('<path/>' for _ in range(7)) + '</svg>'
+UNITS = "".join(f'<img src="/assets/img/paw-unit-{u}.webp" alt="" loading="lazy" decoding="async" width="480" height="650">' for u in ("immortal", "parthian", "sasanian", "safavid"))
 col1 = "\n".join([
     poster("paw", "/games/", "Persia at War", "A draft-and-fight battler on 37 real battles, with sources.", "In closed testing", "See the game",
-           f'<b class="p-word">Persia<br>at War</b><span class="p-frieze" data-move="frieze">{UNITS}</span>'),
+           f'<span class="a-frieze" data-move="frieze">{UNITS}</span>'),
     poster("c24", "/travel/", "Cruise24.me", "A cruise site whose sailings refresh from a daily inventory run.", "Live", "See the samples",
-           screen("screen-cruise24-me.webp", 1688, "cruise24.me"), "square"),
+           art("screen-cruise24-me.webp", 1000, 1688, "screen")),
     poster("fal", "/education/", "FAlingua", "Learn Persian, Turkish or Italian by travelling a painted city.", "In closed testing", "See the map",
-           '<img class="p-map" data-move="map" src="/assets/img/map-kusadasi-long.webp" alt="" loading="lazy" width="840" height="3360"><img class="p-logo" src="/assets/img/logo-falingua.svg" alt="" loading="lazy" width="440" height="150">'),
+           art("map-kusadasi-long.webp", 840, 3360, "map")),
     poster("seda", "/sound/", "Karvan-e Seda", "ARAM’s album follows seven Persian instruments along the Silk Road.", "Album in production", "Hear the tracks",
-           f'<span class="p-arch"><img data-move="drift" src="/assets/img/face-aram.webp" alt="" loading="lazy" width="420" height="420"></span>{STRINGS}<b class="p-word" lang="fa" dir="rtl">کاروان صدا</b>', "square"),
+           art("face-aram.webp", 420, 420, "drift")),
 ])
 col2 = "\n".join([
     poster("eo", "/travel/", "ExploreOrient.com", "Request-based journeys through the Orient, on a quiet editorial site.", "Live", "See the samples",
-           screen("screen-exploreorient.webp", 2000, "exploreorient.com"), "square"),
+           art("screen-exploreorient.webp", 1000, 2000, "screen")),
     poster("davan", "/motion/", "DAVAN", "War drums at running pace, with a short film, The Runner.", "Short film to watch", "Watch the films",
-           '<video muted loop playsinline preload="none" data-lazy="/assets/film/davan-card-motion-m.mp4" poster="/assets/img/davan-portrait.webp"></video><b class="p-word" data-move="word">DAVAN</b>'),
+           '<video muted loop playsinline preload="none" data-lazy="/assets/film/davan-card-motion-m.mp4" poster="/assets/img/davan-portrait.webp"></video>'),
     poster("kv", "/games/", "Karvansara", "A trading game where your family’s house survives 700 years.", "In closed testing", "See the game",
-           '<img class="p-pan" data-move="pan" src="/assets/img/kv-han-l.webp" alt="" loading="lazy" width="1600" height="893"><b class="p-word">Karvansara</b>', "square"),
+           art("kv-han-l.webp", 1600, 893, "pan")),
     poster("at", "/travel/", "AmbienteTravel.com", "Four travel houses under one roof, for groups and the trade.", "Live", "See the samples",
-           screen("screen-ambientetravel.webp", 1984, "ambientetravel.com"), "square"),
+           art("screen-ambientetravel.webp", 1000, 1984, "screen")),
 ])
 tease = f"""  <section class="sec works" id="products">
     <div class="wrap">
-      <header class="works-head">
-        <h2 class="title title-xl">Selected <em>works</em></h2>
-        <div class="works-side" data-reveal>
-          <p class="sub">Live travel sites, a language app, two games, an album and a film, each with its honest status.</p>
-          <a class="chap-link" href="/products/">All products <span aria-hidden="true">→</span></a>
-        </div>
+      <header class="sec-head" data-reveal>
+        <p class="tag">Products</p>
+        <h2 class="title">Selected <em>works.</em></h2>
+        <p class="sub">Live travel sites, a language app, two games, an album and a film, each with its honest status. <a class="inline" href="/products/">All products</a></p>
       </header>
       <div class="wall">
         <div class="wall-col">
@@ -506,7 +504,8 @@ statement = f"""  <section class="make" id="make" aria-label="What we build">
     </div>
   </section>
 """
-studio_home = retag(studio_home, 'class="sub sub-c"', 'class="sub sub-c ink" data-ink')
+studio_home = retag(studio_home, 'class="sub sub-c"', 'class="sub ink" data-ink')
+studio_home = retag(studio_home, 'class="sec-head sec-head-c"', 'class="sec-head"')
 worlds = retag(worlds, '<div class="worlds">', '<div class="worlds" data-fly>')
 home_meta = re.search(r'<meta name="description" content="(.*?)">', SRC).group(1)
 p = {"path": "/", "title": "alBaloo Studio — Travel software, music, games and learning",

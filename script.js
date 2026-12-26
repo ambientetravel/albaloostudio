@@ -247,12 +247,11 @@
 
     const through = (r, vh) => clamp((vh - r.top) / (vh + r.height));     // 0 enters below, 1 leaves above
     const move = {
-      screen: (el, v, box) => `translate3d(0,${(-smooth(clamp((v - .22) / .66)) * Math.max(0, el.offsetHeight - box.h * .76)).toFixed(1)}px,0)`,
+      screen: (el, v, box) => `translate3d(0,${(-smooth(clamp((v - .22) / .66)) * Math.max(0, el.offsetHeight - box.h)).toFixed(1)}px,0)`,
       map: (el, v, box) => `translate3d(0,${(-(.04 + v * .92) * (el.offsetHeight - box.h)).toFixed(1)}px,0)`,
-      frieze: (el, v, box) => `translate3d(${(box.w * .3 - v * (el.offsetWidth - box.w * .5)).toFixed(1)}px,0,0)`,
+      frieze: (el, v, box) => `translate3d(${(-clamp((v - .1) / .8) * (el.offsetWidth - box.w - 34)).toFixed(1)}px,0,0)`,
       pan: (el, v, box) => `translate3d(${(-clamp((v - .1) / .8) * (el.offsetWidth - box.w)).toFixed(1)}px,0,0)`,
-      drift: (el, v) => `translate3d(0,${(-v * 13).toFixed(2)}%,0)`,
-      word: (el, v) => `translate3d(0,${((.5 - v) * 70).toFixed(1)}px,0)`
+      drift: (el, v) => `translate3d(0,${(-v * 10.5).toFixed(2)}%,0)`
     };
     $$('.poster').forEach(p => {
       const parts = $$('[data-move]', p), box = { w: 0, h: 0 };
@@ -260,21 +259,11 @@
         v => { parts.map(el => move[el.dataset.move](el, v, box)).forEach((t, i) => { parts[i].style.transform = t; }); });
     });
 
-    // seven strings: scrolling plucks them, and so does the pointer
-    $$('[data-strings]').forEach(svg => {
-      const ps = $$('path', svg), host = svg.closest('.poster'); let amp = 0, ph = 0;
-      const draw = () => ps.forEach((p, i) => {
-        const x = 110 + i * 80, a = amp * Math.sin(ph * (1 + i * .13) + i);
-        p.setAttribute('d', `M${x} -10Q${(x + a).toFixed(1)} ${300 + i * 20} ${x} 710`);
-      });
-      draw();
-      host.addEventListener('pointermove', e => { amp = Math.min(34, amp + Math.abs(e.movementX || 0) * .5); wake(); });
-      scene(host, through, (v, d) => {
-        amp = Math.min(34, amp + Math.abs(d) * 40) * .95; ph += .55;
-        if (amp < .15) amp = 0;
-        draw(); return amp > 0;
-      });
-    });
+    // without a mouse, the poster in the middle of the screen is the one in colour
+    if (matchMedia('(hover:none)').matches) {
+      const nio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' });
+      $$('.poster').forEach(p => nio.observe(p));
+    }
 
     // the pill that follows the pointer over a poster
     if (matchMedia('(hover:hover) and (pointer:fine)').matches && $('.poster')) {
