@@ -84,6 +84,26 @@ jobs:
           # The report is the deliverable, so it goes where it is read without a
           # download rather than only into the artifact.
           cat "reports/index-coverage-$STAMP.md" >> "$GITHUB_STEP_SUMMARY"
+          # The summary page and the artifact cannot be read through the API from a cloud
+          # session; the log can. So the counts go there too.
+          python3 - "reports/index-coverage-$STAMP.json" <<'PY'
+          import collections, json, sys
+          from urllib.parse import urlsplit
+          for r in json.load(open(sys.argv[1], encoding="utf-8")):
+              ins = r.get("inspection") or {}
+              res = ins.get("results") or []
+              print(f"INDEX {r['domain']}: declared {r.get('declared')}, surfaced {r.get('declared_surfaced')}, "
+                    f"never {r.get('declared_never_surfaced')}, inspected {len(res)}, permitted {ins.get('permitted')} {ins.get('reason') or ''}")
+              by = collections.defaultdict(collections.Counter)
+              for x in res:
+                  path = urlsplit(x["url"]).path.strip("/")
+                  by[path.split("/")[0] + "/" if "/" in path else "top level"][x.get("coverage_state") or "?"] += 1
+              for kind, c in sorted(by.items()):
+                  print(f"  {kind}: " + "; ".join(f"{k} {n}" for k, n in c.most_common()))
+              for x in res:
+                  if urlsplit(x["url"]).path.count("/") == 1:
+                      print(f"  - {x['url']} | {x.get('coverage_state')} | crawled {(x.get('last_crawl') or '-')[:10]}")
+          PY
 
       - name: Page speed — Google PageSpeed / Chrome UX Report (mobile)
         # Real-visitor LCP / INP / CLS where Google has them, plus the Lighthouse
