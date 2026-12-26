@@ -178,6 +178,7 @@ def build_stories(collections, data, articles, depts, sections=(), photos=None):
                         "visa": (it.get("facts") or {}).get("visa", "")})
     for x in out:  # photos.json wins over a `hero:` line: that is how a real photograph replaced the generated ones
         if x["key"] in (photos or {}): x["image"] = photo(photos[x["key"]])
+        elif x["kind"] == "article": x["image"] = art(x["slug"]) or x["image"]
     return out
 
 def load_places() -> dict:
@@ -186,9 +187,30 @@ def load_places() -> dict:
 def load_photos() -> dict:
     return {k: v for k, v in json.loads((HERE/"photos.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 
-# No photographer or licence, no picture: an entry tools/photo.py has not filled in yet is left out, and --check says so.
+# No photographer or licence, no picture: an entry tools/photo.py has not filled in yet is left out.
 PHOTOS = {k: v for k, v in load_photos().items() if v.get("license") and v.get("artist") and v.get("file")}
 OPEN_LICENCE = {"Public domain": "مالکیت عمومی", "No restrictions": "بدون محدودیت"}
+
+# House illustrations (tools/art.mjs), shown until the article has a photograph: slug -> what the picture shows.
+ART = {
+    "avalin-safar-1891": "تصویرسازی: کشتی بخار سه‌دودکشه با دو دکل، جلو خورشید پایین زمستان",
+    "pol-va-kashti": "تصویرسازی: کشتی رودخانه‌ای درازی که از زیر طاق سنگی پل رد می‌شود",
+    "bist-ruz-ta-aswan": "تصویرسازی: قایق بادبانی نیل میان نخل‌ها و تپه‌های شنی",
+    "mary-tharp": "تصویرسازی: برش اقیانوس؛ کشتی بالا، رشته‌کوه زیر آب و دره‌ای در میان قله‌اش",
+    "darya-yani-rud": "تصویرسازی: رودی که از کوه به شن می‌رسد، و قایقی به گل نشسته",
+    "khalij-fars-kamoq": "تصویرسازی: لنجی روی دریایی کم‌عمق با مرجان و ماهی",
+    "panj-oqyanus": "تصویرسازی: موجی بلند پیش از شکستن",
+    "do-qotb": "تصویرسازی: کوه یخ با بخش بزرگ زیر آبش، و کشتی سرخ کوچکی در کنار",
+    "karun-arvand": "تصویرسازی: پل سفید اهواز با دو طاق، روی کارون",
+    "kusadasi-bandar-shahr": "تصویرسازی: قلعهٔ جزیرهٔ کبوتر، شهر روی تپه و کشتی کروزی در اسکله",
+    "dubai-zemestan": "تصویرسازی: لنج چوبی باری جلو برج‌های دبی",
+    "amudarya-aral": "تصویرسازی: کشتی زنگ‌زده‌ای روی شن",
+}
+
+def art(slug: str):
+    if slug not in ART or not (STATIC/"img"/"art"/f"{slug}.webp").exists(): return None
+    return {"src": f"/img/art/{slug}.webp", "small": f"/img/art/{slug}-800.webp", "w": 1600, "h": 1067, "alt": ART[slug],
+            "caption": "", "credit": "تصویرسازی: دریانامه", "pos": "50% 50%", "real": True, "art": True}
 
 def photo(p: dict) -> dict:
     """A photograph as the templates want it. The credit names the photographer and the licence and links
@@ -287,13 +309,15 @@ def build_front(issue: dict, articles: list[dict], sections: list[dict]) -> dict
     return {"lead": lead, "side": side, "rows": rows}
 
 def check_photos(real: set) -> int:
-    bad = 0
+    bad, waiting = 0, 0
     for k, p in load_photos().items():
         if k not in real and not k.startswith("inline/"): print("PHOTO: photos.json names a page that does not exist:", k); bad += 1
+        if not p.get("license"): waiting += 1; continue  # chosen, not fetched: the page shows its illustration or map meanwhile
         for f in (f"img/ph/{p.get('file')}.webp", f"img/ph/{p.get('file')}-800.webp"):
             if not (STATIC/f).exists(): print("PHOTO: file missing:", f); bad += 1
         for need in ("alt", "artist", "license", "page"):
             if not p.get(need, "").strip(): print(f"PHOTO: no {need} for", k, "in photos.json"); bad += 1
+    if waiting: print(f"  {waiting} photographs are chosen but not fetched yet (python3 tools/photo.py)")
     return bad
 
 def check_issue(issue: dict, real: set, terms: set) -> int:
@@ -735,7 +759,7 @@ def check():
     arts = load_articles(); used = set()
     for a in arts:
         for n in re.findall(r"photo:([\w-]+)", a["raw"]):
-            if "inline/" + n not in PHOTOS: print("PHOTO: no such photograph:", n, "in content/articles/" + a["slug"] + ".md"); bad += 1
+            if "inline/" + n not in load_photos(): print("PHOTO: no such photograph:", n, "in content/articles/" + a["slug"] + ".md"); bad += 1
         sec = a.get("section") or SECTION_OF_KICKER.get(a.get("kicker", ""), "features")
         used.add(sec)
         if sec not in secs: print("SECTION: unknown section", repr(sec), "in content/articles/" + a["slug"] + ".md"); bad += 1

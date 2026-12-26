@@ -10,167 +10,191 @@
   "kind": "photo",
   "title": "دریا",
   "small": "اقیانوس‌ها، دریاها و آنچه زیر آن‌هاست: جغرافیا، تاریخ، و آنچه در حال تغییر است.",
-  "bg": "img/w-sea.webp"
+  "bg": "img/art/mary-tharp.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "section-polar",
   "kind": "photo",
   "title": "قطب‌ها",
   "small": "اقیانوسی یخ‌زده در شمال و قاره‌ای زیر یخ در جنوب.",
-  "bg": "img/w-ice.webp"
+  "bg": "img/art/do-qotb.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "section-rivers-stories",
   "kind": "photo",
   "title": "رودها",
   "small": "از کارون تا آمازون؛ رودهایی که شهرها و تمدن‌ها را ساختند و رودهایی که دیگر به دریا نمی‌رسند.",
-  "bg": "img/w-river.webp"
+  "bg": "img/art/darya-yani-rud.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "section-voyages",
   "kind": "photo",
   "title": "کروز",
   "small": "کشتی‌ها، بندرها و تاریخ سفر دریایی؛ از ۱۸۹۱ تا دعوای امروز ونیز و سانتورینی.",
-  "bg": "img/ph/journal-bandar-haye-naraazi.webp"
+  "bg": "img/ph/journal-bandar-haye-naraazi.webp",
+  "credit": "عکس: Wolfgang Moroder، CC BY-SA 3.0"
  },
  {
   "key": "section-river-cruise",
   "kind": "photo",
   "title": "کروز رودخانه‌ای",
   "small": "دانوب، راین، نیل و کشتی‌هایی که پل و حوضچه شکلشان را تعیین می‌کند.",
-  "bg": "img/ph/journal-tabestan-e-kam-ab.webp"
+  "bg": "img/ph/journal-tabestan-e-kam-ab.webp",
+  "credit": "عکس: Jörg Braukmann، CC BY-SA 4.0"
  },
  {
   "key": "section-notes",
   "kind": "photo",
   "title": "یادداشت",
   "small": "سرمقاله و ستون‌ها؛ نظر تحریریه.",
-  "bg": "img/w-porthole.webp"
+  "bg": "img/w-porthole.webp",
+  "credit": ""
  },
  {
   "key": "section-school",
   "kind": "photo",
   "title": "مدرسهٔ کروز",
   "small": "آنچه پیش از نخستین سفر دریایی باید روشن باشد: ویزا، پرواز، سوارشدن.",
-  "bg": "img/w-porthole.webp"
+  "bg": "img/w-porthole.webp",
+  "credit": ""
  },
  {
   "key": "avalin-safar-1891",
-  "kind": "plain",
+  "kind": "photo",
   "title": "کشتی‌ای که زمستان بیکار بود",
   "small": "کروز",
-  "bg": ""
+  "bg": "img/art/avalin-safar-1891.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "bandar-haye-naraazi",
   "kind": "photo",
   "title": "بندرهایی که کشتی نمی‌خواهند",
   "small": "کروز",
-  "bg": "img/ph/journal-bandar-haye-naraazi.webp"
+  "bg": "img/ph/journal-bandar-haye-naraazi.webp",
+  "credit": "عکس: Wolfgang Moroder، CC BY-SA 3.0"
  },
  {
   "key": "bist-ruz-ta-aswan",
-  "kind": "plain",
+  "kind": "photo",
   "title": "بیست روز تا اسوان",
   "small": "کروز رودخانه‌ای",
-  "bg": ""
+  "bg": "img/art/bist-ruz-ta-aswan.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "darya-yani-rud",
-  "kind": "plain",
+  "kind": "photo",
   "title": "دریا یعنی رود",
   "small": "رودها",
-  "bg": ""
+  "bg": "img/art/darya-yani-rud.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "mary-tharp",
-  "kind": "plain",
+  "kind": "photo",
   "title": "زنی که دره‌ای زیر اقیانوس کشید",
   "small": "دریا",
-  "bg": ""
+  "bg": "img/art/mary-tharp.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "pol-va-kashti",
-  "kind": "plain",
+  "kind": "photo",
   "title": "قدِ کشتی را پل تعیین می‌کند",
   "small": "کروز رودخانه‌ای",
-  "bg": ""
+  "bg": "img/art/pol-va-kashti.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "tabestan-e-kam-ab",
   "kind": "photo",
   "title": "تابستانی که راین کم آورد",
   "small": "کروز رودخانه‌ای",
-  "bg": "img/ph/journal-tabestan-e-kam-ab.webp"
+  "bg": "img/ph/journal-tabestan-e-kam-ab.webp",
+  "credit": "عکس: Jörg Braukmann، CC BY-SA 4.0"
  },
  {
   "key": "amudarya-aral",
-  "kind": "map",
+  "kind": "photo",
   "title": "آمودریا؛ رودی که دیگر به دریا نمی‌رسد",
   "small": "رودها",
-  "bg": "img/at/journal-amudarya-aral.svg"
+  "bg": "img/art/amudarya-aral.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "do-qotb",
-  "kind": "map",
+  "kind": "photo",
   "title": "دو قطب، دو جهان",
   "small": "قطب‌ها",
-  "bg": "img/at/journal-do-qotb.svg"
+  "bg": "img/art/do-qotb.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "dubai-zemestan",
-  "kind": "map",
+  "kind": "photo",
   "title": "زمستانِ خلیج فارس از دبی شروع می‌شود",
   "small": "کروز",
-  "bg": "img/at/journal-dubai-zemestan.svg"
+  "bg": "img/art/dubai-zemestan.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "istanbul-az-eskele-ta-kabin",
   "kind": "photo",
   "title": "از اسکلهٔ گالاتاپورت تا بالکن کابین",
   "small": "کروز",
-  "bg": "img/scene-quay.webp"
+  "bg": "img/scene-quay.webp",
+  "credit": "تصویر تولیدشده با هوش مصنوعی (Higgsfield)"
  },
  {
   "key": "karun-arvand",
-  "kind": "map",
+  "kind": "photo",
   "title": "کارون؛ تنها رودی که کشتی را می‌برد",
   "small": "رودها",
-  "bg": "img/at/journal-karun-arvand.svg"
+  "bg": "img/art/karun-arvand.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "khalij-fars-kamoq",
-  "kind": "map",
+  "kind": "photo",
   "title": "خلیج فارس، دریای کم‌عمقِ ما",
   "small": "دریا",
-  "bg": "img/at/journal-khalij-fars-kamoq.svg"
+  "bg": "img/art/khalij-fars-kamoq.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "kusadasi-bandar-shahr",
-  "kind": "map",
+  "kind": "photo",
   "title": "کوش‌آداسی؛ بندری که شهر را رها نمی‌کند",
   "small": "کروز",
-  "bg": "img/at/journal-kusadasi-bandar-shahr.svg"
+  "bg": "img/art/kusadasi-bandar-shahr.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "panj-oqyanus",
-  "kind": "map",
+  "kind": "photo",
   "title": "پنج اقیانوس، یک آب",
   "small": "دریا",
-  "bg": "img/at/journal-panj-oqyanus.svg"
+  "bg": "img/art/panj-oqyanus.webp",
+  "credit": "تصویرسازی: دریانامه"
  },
  {
   "key": "avalin-cruise-visa",
   "kind": "photo",
   "title": "پیش از اولین کروز، سه چیز را روشن کنید",
   "small": "مدرسهٔ کروز",
-  "bg": "img/scene-galataport.webp"
+  "bg": "img/scene-galataport.webp",
+  "credit": "تصویر تولیدشده با هوش مصنوعی (Higgsfield)"
  },
  {
   "key": "chera-daryanameh",
   "kind": "photo",
   "title": "چرا دریانامه",
   "small": "یادداشت",
-  "bg": "img/scene-balcony.webp"
+  "bg": "img/scene-balcony.webp",
+  "credit": "تصویر تولیدشده با هوش مصنوعی (Higgsfield)"
  }
 ]

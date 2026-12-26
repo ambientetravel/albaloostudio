@@ -1,27 +1,32 @@
 #!/usr/bin/env python3
 """Fetch the photographs named in photos.json from Wikimedia Commons, with their credit.
 
-    python3 tools/photo.py            # fetch whatever is new, then: python3 build.py
+    COMMONS_CONTACT="you@example.com" python3 tools/photo.py     # then: python3 build.py
+
+Wikimedia refuses automated downloads that do not say who to write to (https://w.wiki/4wJS), so
+COMMONS_CONTACT is required: an e-mail address or a web page. It goes to Wikimedia and nowhere else.
 
 To add one, write an entry in photos.json with `title` (the Commons file name), `alt`, and if
 useful `caption` and `pos`. This fills in the photographer, licence, page and size from Commons and
 saves two sizes in static/img/ph/. The photographer and licence always come from the file's own
 page, never from memory. Commons limits fast callers, so files are fetched one at a time.
 """
-import html, io, json, re, sys, time, urllib.parse, urllib.request
+import html, io, json, os, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image
 HERE = Path(__file__).resolve().parent.parent; OUT = HERE/"static/img/ph"; SRC = HERE/"photos.json"
+CONTACT = os.environ.get("COMMONS_CONTACT", "").strip()
 OPEN = re.compile(r"^(CC0|CC BY(-SA)? \d|Public domain|No restrictions)", re.I)  # nothing else is used
 
 def get(u: str) -> bytes:
     for k in range(60):
-        try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "commons-photo-fetch/1.0"}), timeout=60).read()
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": f"commons-photo-fetch/1.0 ({CONTACT})"}), timeout=60).read()
         except Exception as e:
             if k == 59 or getattr(e, 'code', 0) == 404: raise
             ra = (getattr(e, "headers", None) or {}).get("Retry-After"); time.sleep(max(int(ra) if ra and ra.isdigit() else 0, min(60, 15 + 10*k)))
 
 def main():
+    if not CONTACT: sys.exit("Set COMMONS_CONTACT first: Wikimedia asks for an address it can write to.")
     d = json.loads(SRC.read_text(encoding="utf-8")); OUT.mkdir(parents=True, exist_ok=True)
     save = lambda: SRC.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     todo = [k for k, p in d.items() if not k.startswith("_") and not (p.get("license") and (OUT/f"{p['file']}-800.webp").exists())]

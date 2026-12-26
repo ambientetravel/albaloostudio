@@ -14,6 +14,7 @@ Blocked until the domain is registered and points at the server.
 > 5. Check, and report each status code you actually saw:
 >    - `https://daryanameh.com/` → 200, and `http://` and `www.` → 301 to it
 >    - `/ports/kusadasi/`, `/news/feed.json`, `/manifest.webmanifest`, `/sw.js`, `/img/og/home.jpg` → 200
+>    - `/deep/`, `/river-cruise/`, `/credits/`, `/journal/bandar-haye-naraazi/` → 200; `/offers/` → 404 (removed on purpose)
 >    - `/no-such-page` → 404 showing «اینجا فقط آب است»
 >    - `/news/feed.json` carries `Access-Control-Allow-Origin: *`
 > 6. If any page gives a 500, rename `.htaccess` to `htaccess.off`, tell me, and stop.

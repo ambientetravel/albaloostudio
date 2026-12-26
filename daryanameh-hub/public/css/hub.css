@@ -626,7 +626,7 @@ html:not(.js) .chips,html:not(.js) [data-more]{display:none}
 .ax__fig{margin:clamp(1.8rem,4vw,3.2rem) auto 0;max-width:1320px;padding-inline:clamp(0rem,3vw,2.5rem)} .ax__fig img{width:100%;height:auto;max-height:min(88svh,860px);object-fit:cover} .ax__fig figcaption{padding:.7rem clamp(1.1rem,3vw,0rem) 0;font-size:.88rem;line-height:1.8;color:var(--muted)} .ax__fig small{font-size:.76rem} .ax__fig figcaption a,.ghead__photo figcaption a,.crl p a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.25em}
 .ax__fig--map{max-width:900px;aspect-ratio:16/10;padding:0} .ax__fig--map img{height:100%} .ax--plain .ax__in{border-bottom:1px solid var(--line);padding-bottom:2.4rem}
 .crl{list-style:none;margin:0 0 3rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:2rem} .crl img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover} .crl p{margin:.6rem 0 0;font-size:.86rem;line-height:1.9;color:var(--muted);overflow-wrap:anywhere} .crl strong{color:var(--text)} .crl__f{font-size:.74rem}
-.foot__ads{margin:1.2rem 0 0;font-size:.78rem;color:rgba(241,235,223,.6)} .foot__ads a{border-bottom:1px solid var(--line-light)}
+.foot__ads{margin:1.2rem 0 0;font-size:.78rem;color:rgba(241,235,223,.6)} .foot__ads .tag{opacity:1;color:rgba(241,235,223,.8);margin-inline:0 .4em} .foot__ads a{border-bottom:1px solid var(--line-light)}
 
 /* the end of a story: pass it on */
 .share{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;font-size:.92rem;margin:0} .share a,.share button{background:none;border:0;border-bottom:1px solid var(--champagne);padding:.35rem 0;font:inherit;color:inherit;cursor:pointer} .share a:hover,.share button:hover{color:var(--bronze)}

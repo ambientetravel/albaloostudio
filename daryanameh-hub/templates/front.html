@@ -29,7 +29,7 @@
  {% set l = front.lead %}
  <article class="lead"><a href="{{ l.href }}">
   {{ S.pic(l, '(max-width:899px) 100vw, 62vw', eager=True) }}
-  <div class="lead__b">{{ kick(l) }}<h2 class="lead__h">{{ l.title }}</h2><p class="lead__d">{{ l.dek }}</p>{{ by(l) }}</div>
+  <div class="lead__b">{{ kick(l) }}<h2 class="lead__h">{{ l.title }}</h2><div class="lead__c"><p class="lead__d">{{ l.dek }}</p>{{ by(l) }}{% if l.lead_html %}<p class="lead__x">{{ l.lead_html.split('</p>')[0]|striptags }}</p><span class="more lead__m">ادامه</span>{% endif %}</div></div>
  </a>{% if l.image and l.image.credit_html %}<p class="cr">{{ l.image.credit_html }}</p>{% endif %}</article>
  <div class="side">{% for x in front.side %}{{ tile(x, 't--side', dek=False, sizes='(max-width:899px) 40vw, 14vw') }}{% endfor %}</div>
 </section>

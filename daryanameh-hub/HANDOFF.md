@@ -78,9 +78,9 @@ travel agency and cruise seller websites". So:
   `globe.js`, `home.js`). The front page links to it and loads none of it.
 - **Photographs**: `photos.json` maps a page (`journal/<slug>`, `ports/<slug>`, `atlas/<slug>`, …) to a file on
   Wikimedia Commons. `python3 tools/photo.py` fetches the file and copies photographer and licence from its own
-  page; only public domain, CC0, CC BY and CC BY-SA are accepted. Inside an article write `![](photo:NAME)` with an
-  `inline/NAME` entry. Credits print under the picture and on `/credits/`. An entry with no photographer or licence
-  is not shown, and `--check` fails.
+  page (Wikimedia asks for a contact address: `COMMONS_CONTACT=… python3 tools/photo.py`); only public domain, CC0, CC BY and CC BY-SA are accepted. Inside an article write `![](photo:NAME)` with an
+  `inline/NAME` entry. Credits print under the picture and on `/credits/`. An entry not fetched yet is not shown:
+  the page keeps its illustration (`tools/art.mjs`, list `ART` in `build.py`) or its map.
 - A photo of your own: put `NAME.webp` (1600 px) and `NAME-800.webp` in `static/img/ph/` and write the entry by hand
   with `file`, `w`, `h`, `alt`, `artist`, `license`, `page`.
 
@@ -147,21 +147,21 @@ floors and will shift dates by a whole year), and the previous-year branch uses 
 flag of the year being *left*, not entered. Both were live bugs during the build. It is
 verified against nine reference dates and a day-by-day scan from 1990 to 2050.
 
-## The front page (26 Dec 2026)
+## The interactive feature, `/deep/` (was the front page until 26 Dec 2026)
 
 Alireza asked for the idea of the Aerive template (an aircraft window you scroll through) carried over to a
 ship. The template's terms give no right to reuse its code or pictures, so **only the idea and the
 choreography were taken; every line of code, picture and word here is ours.**
 
-Order: porthole → through the glass → half under water → down to the deepest point of each sea → contents →
-editorial → the globe with the dossier → the ship passing under the voyage stories → sections → news → letter.
+Order: porthole → through the glass → half under water → down to the deepest point of each sea → the globe with
+the dossier → a list of further reading.
 
 | File | What it does |
 |---|---|
 | `static/js/home.js` | the scroll film: one loop, all timings at the top |
 | `static/js/sea.js` | the moving sea, drawn live (WebGL); a still picture where that is missing |
 | `static/js/globe.js`, `static/data/land.json` | the globe; coastlines from Natural Earth (public domain), made by `tools/land.mjs` |
-| `static/css/home.css` | the front page only; everything shared is in `hub.css` |
+| `static/css/home.css` | this page only; everything shared is in `hub.css` |
 | `locator.py`, `places.json` | the map at the head of every place. **A new port, city or sea needs a line in `places.json`**: `"ports/slug": [longitude, latitude, zoom]`; `--check` lists what is missing |
 | `tools/render/` | the 3D scenes behind the pictures (Blender). Credit: «تصویرسازی سه‌بعدی: دریانامه» |
 | `tools/og.mjs` | the card a link shows in Telegram and WhatsApp |
@@ -257,8 +257,8 @@ Home Screen; Android prompts. Store wrappers (Capacitor, Cafe Bazaar, Myket) are
 
 A fresh reviewer's verdict: the design is ahead of the writing. What changed on the build side, and the rules it left:
 
-- **«بدون ویزا» now asks which line, not only which ports.** `visa_level()` in `build.py`, mirrored in
-  `static/js/offers.js`: free only for Seychelles-only routes or AROYA's Türkiye/Egypt routes; the same ports
+- **«بدون ویزا» now asks which line, not only which ports.** The offers page that needed it is gone; the rule stays for
+  anything that ever labels a sailing: free only for Seychelles-only routes or AROYA's Türkiye/Egypt routes; the same ports
   on any other line are «نیازمند بررسی». The shared `cruise24-ir/_visa.py` is untouched and still answers
   «free» from ports alone, so cruise24.ir may have the same gap. That is its own session's call.
 - **`/visa/` is grouped by country** from `PORT_COUNTRY`. A port added to the shared list and not to that map

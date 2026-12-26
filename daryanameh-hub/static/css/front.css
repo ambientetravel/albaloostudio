@@ -1,6 +1,6 @@
 /* دریانامه — front.css: the front page. Paper, ink, rules and photographs. Tokens and the shared
    parts live in hub.css; the interactive feature at /deep/ has home.css. */
-.front{background:var(--ivory)}
+body.front{background:var(--ivory);padding:0}
 .front .wrap{max-width:1360px}
 /* the small bar waits until the masthead has gone; without script it never comes, and the masthead has its own menu */
 .front .nav{transform:translateY(-105%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s} .front .nav.is-up,.front .nav.is-open,.front .nav:focus-within{transform:none;visibility:visible}
@@ -21,7 +21,7 @@
 /* the lead, and the three beside it */
 .top{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:clamp(1.6rem,3vw,3rem);padding-block:clamp(1.4rem,2.6vw,2.4rem) clamp(3rem,6vw,5.5rem)}
 .lead .ph{aspect-ratio:16/10} .lead__b{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.2rem clamp(1.4rem,3vw,3rem);padding-top:1.2rem;align-items:start}
-.lead__b .kk{grid-column:1/-1} .lead__h{margin:.1rem 0 0;font-family:var(--display);font-weight:600;font-size:clamp(2.7rem,5.3vw,5.2rem);line-height:1.06;text-wrap:balance;grid-row:2/span 2} .lead__d{margin:.5rem 0 0;font-size:1.08rem;line-height:1.95} .lead .by{margin-top:0}
+.lead__b .kk{grid-column:1/-1} .lead__h{margin:.1rem 0 0;font-family:var(--display);font-weight:600;font-size:clamp(2.7rem,5.3vw,5.2rem);line-height:1.06;text-wrap:balance;} .lead__d{margin:.5rem 0 0;font-size:1.08rem;line-height:1.95} .lead .by{margin-top:.6rem} .lead__x{margin:1.1rem 0 .8rem;padding-top:1.1rem;border-top:1px solid var(--line);line-height:2.05;color:var(--muted)}
 .lead .cr{margin-top:1rem}
 .side{display:flex;flex-direction:column;border-inline-start:1px solid var(--line);padding-inline-start:clamp(1.2rem,2.2vw,2.2rem)}
 .t__h{margin:.25rem 0 0;font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,2vw,1.95rem);line-height:1.25;text-wrap:balance} .t__d{margin:.5rem 0 0;color:var(--muted);line-height:1.9;font-size:.98rem} .t__b{padding-top:.9rem}
@@ -57,7 +57,7 @@
 @media (max-width:899px){
  .mast__in{grid-template-columns:1fr 1fr;gap:0 1rem} .mast__t{grid-column:1/-1;grid-row:1;font-size:clamp(5.4rem,29vw,9rem);line-height:1.36} .mast__side{margin-bottom:.9rem;font-size:.78rem}
  .top,.mix,.desk__in,.letter__in{grid-template-columns:minmax(0,1fr)} .top{padding-top:0}
- .lead .ph{margin-inline:calc(clamp(1.1rem,4vw,2.5rem)*-1);aspect-ratio:4/3} .lead__b{display:block} .lead__h{font-size:clamp(2.7rem,11.5vw,4.4rem)} .lead .by{margin-top:.7rem}
+ .lead .ph{margin-inline:calc(clamp(1.1rem,4vw,2.5rem)*-1);aspect-ratio:4/3} .lead__b{display:block} .lead__x,.lead__m{display:none} .lead__h{font-size:clamp(2.7rem,11.5vw,4.4rem)} .lead .by{margin-top:.7rem}
  .side{border:0;padding:0;border-top:1px solid var(--line)} .t--side,.t--side:first-child{padding-block:1.1rem} .t--side a{display:grid;grid-template-columns:7.4rem minmax(0,1fr);gap:1.1rem;align-items:center} .t--side .ph{aspect-ratio:1} .t--side .t__b{padding:0} .t--side .t__h{font-size:1.5rem} .t--text.t--side a{display:block}
 }
 @media (max-width:699px){
