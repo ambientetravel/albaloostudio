@@ -30,10 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      # Playwright's greenlet has no wheel for the runner's own (3.14); the checks below need 3.12 or newer.
+      # Playwright's greenlet has no wheel for the runner's own (3.14).
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.13"
+          python-version: "3.11"
       - name: Check the live form path
         env:
           LEADS_SIGNING_SECRET: ${{ secrets.LEADS_SIGNING_SECRET }}
@@ -60,7 +60,8 @@ jobs:
               extra = ""
               if p.endswith(".html"):
                   t = body.decode("utf-8", "replace")
-                  extra = f" | form→api/enquiry.php: {'action=\"api/enquiry.php\"' in t} | data-enquiry: {'data-enquiry' in t}"
+                  posts = 'action="api/enquiry.php"' in t
+                  extra = f" | form→api/enquiry.php: {posts} | data-enquiry: {'data-enquiry' in t}"
               if p.endswith(".js"):
                   extra = f" | posts to form action: {b'data-enquiry' in body}"
               print(f"{p}: HTTP {st}, {len(body)} bytes, {same}{extra}")
