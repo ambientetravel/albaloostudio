@@ -32,16 +32,16 @@
     const v = e.target;
     if (e.isIntersecting) load(v).then(() => v.play().catch(()=>{})); else if (v.dataset.loaded) v.pause();
   }), {rootMargin:'200px'});
-  document.querySelectorAll('video[data-media]:not(.hero-video):not(.dest video):not(.region video)').forEach(v => near.observe(v));
+  document.querySelectorAll('video[data-media]:not(.hero-video):not(.region video)').forEach(v => near.observe(v));
   // destination cards: cover image when near, the film only when someone hovers
   const posters = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const v = e.target; posters.unobserve(v);
     resolve(v.dataset.poster).then(p => { if (p && !v.poster) v.poster = p; });
   }), {rootMargin:'300px'});
-  document.querySelectorAll('.dest video, .region video').forEach(v => {
+  document.querySelectorAll('.region video').forEach(v => {
     posters.observe(v);
-    const card = v.closest('.dest, .region');
+    const card = v.closest('.region');
     card.addEventListener('mouseenter', () => load(v).then(() => v.play().catch(()=>{})));
     card.addEventListener('mouseleave', () => v.pause());
   });
@@ -52,7 +52,7 @@
   const nav = document.getElementById('nav'), burger = document.getElementById('burger');
   if (!nav || !burger) return;
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('open')));
-  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40); addEventListener('scroll', onScroll, {passive:true}); onScroll();
   const here = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('#menu a').forEach(a => { if ((a.getAttribute('href') || '').split('#')[0] === here) a.setAttribute('aria-current', 'page'); });
@@ -167,5 +167,84 @@ window.C24Today = (function () {
   // Month menus (journeys filter, home search): no month that is already over.
   document.querySelectorAll('select option').forEach(function (o) {
     if (/^\d{4}-\d{2}$/.test(o.value) && o.value < month) o.remove();
+    else if (o.dataset.date && o.dataset.date < today) o.remove();     // departures in a sailing page's form
   });
+})();
+
+/* Fares in the visitor's own currency, and the shortlist. Both live on this device only
+   (localStorage), nothing is sent anywhere, and the page works the same without them.
+   Rates are our own file, data/fx.json, refreshed nightly from the European Central Bank. */
+window.C24 = (function () {
+  var CURS = ['EUR', 'USD', 'AED', 'SAR', 'QAR', 'BHD', 'OMR'];
+  var ZONE = { 'Asia/Dubai': 'AED', 'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Bahrain': 'BHD', 'Asia/Muscat': 'OMR', 'Asia/Kuwait': 'USD' };
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var put = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var cur = get('c24.cur');
+  if (CURS.indexOf(cur) < 0) { try { cur = ZONE[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'EUR'; } catch (e) { cur = 'EUR'; } }
+  var fx = null, asked = null;
+  function rates() {
+    return asked || (asked = fetch('data/fx.json').then(function (r) { return r.json(); }).then(function (j) {
+      // A stale rate is worse than none: after ten days without a refresh only euros are shown.
+      if ((Date.now() - Date.parse(j.date)) / 864e5 < 10) fx = j;
+    }).catch(function () {}));
+  }
+  function paintMoney(root) {
+    var draw = function () {
+      (root || document).querySelectorAll('[data-eur]').forEach(function (el) {
+        var was = el.nextElementSibling; if (was && was.classList.contains('fx')) was.remove();
+        if (cur === 'EUR' || !fx || !fx.rates[cur]) return;
+        var n = +el.dataset.eur * fx.rates[cur], s = document.createElement('span');
+        s.className = 'fx'; s.title = 'Approximate, at the European Central Bank rate of ' + fx.date + '. You pay in euros.';
+        s.textContent = '≈ ' + cur + ' ' + (n < 1000 ? Math.round(n) : Math.round(n / 10) * 10).toLocaleString('en-GB');
+        el.after(s);
+      });
+    };
+    if (cur === 'EUR' || fx) draw(); else rates().then(draw);
+  }
+
+  var saved = []; try { saved = JSON.parse(get('c24.saved') || '[]').filter(function (x) { return typeof x === 'string'; }); } catch (e) { saved = []; }
+  function paintSaved(root) {
+    (root || document).querySelectorAll('[data-save]').forEach(function (b) {
+      var on = saved.indexOf(b.dataset.save) > -1; b.setAttribute('aria-pressed', on);
+      var t = b.querySelector('span'); if (t) t.textContent = on ? 'Saved' : 'Save to shortlist';
+    });
+    document.querySelectorAll('.nav-saved').forEach(function (a) {
+      a.querySelector('b').textContent = saved.length || ''; a.setAttribute('aria-label', 'Your shortlist, ' + saved.length + ' saved');
+    });
+  }
+  function setSaved(list) { saved = list; put('c24.saved', JSON.stringify(saved)); paintSaved(); dispatchEvent(new Event('c24:saved')); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-save]');
+    if (b) {
+      var id = b.dataset.save, i = saved.indexOf(id);
+      setSaved(i > -1 ? saved.filter(function (x) { return x !== id; }) : saved.concat(id)); return;
+    }
+    var sh = e.target.closest && e.target.closest('[data-share]');
+    if (sh) {
+      var url = location.href.split('#')[0], text = sh.dataset.share;
+      if (navigator.share) navigator.share({ title: text, text: text, url: url }).catch(function () {});
+      else open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank', 'noopener');
+    }
+  });
+  addEventListener('storage', function (e) { if (e.key === 'c24.saved') { try { saved = JSON.parse(e.newValue || '[]'); } catch (x) { saved = []; } paintSaved(); dispatchEvent(new Event('c24:saved')); } });
+
+  // Nav: currency and shortlist. Added here because neither does anything without JavaScript.
+  var bar = document.querySelector('.nav .wrap'), burger = document.getElementById('burger');
+  if (bar && burger) {
+    var t = document.createElement('div'); t.className = 'nav-tools';
+    t.innerHTML = '<label><span class="sr">Show fares in</span><select class="cur">' + CURS.map(function (c) { return '<option' + (c === cur ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label>' +
+      '<a class="nav-saved" href="shortlist.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20.3 4.6 13a4.8 4.8 0 0 1 0-6.8 4.8 4.8 0 0 1 6.8 0l.6.6.6-.6a4.8 4.8 0 0 1 6.8 6.8z"/></svg><b></b></a>';
+    bar.insertBefore(t, bar.querySelector('.btn') || burger);
+    t.querySelector('select').addEventListener('change', function () { cur = this.value; put('c24.cur', cur); paintMoney(); dispatchEvent(new Event('c24:cur')); });
+  }
+  paintSaved(); paintMoney();
+
+  // Sailing page on a phone: the fare and "Ask" stay in reach until the form itself is on screen.
+  var sticky = document.getElementById('stickybar'), ask = document.getElementById('ask');
+  if (sticky && ask && 'IntersectionObserver' in window) {
+    var past = false, inForm = false, show = function () { sticky.classList.toggle('on', past && !inForm); };
+    new IntersectionObserver(function (es) { past = !es[0].isIntersecting; show(); }).observe(document.querySelector('.page-hero'));
+    new IntersectionObserver(function (es) { inForm = es[0].isIntersecting || es[0].boundingClientRect.top < 0; show(); }).observe(ask);
+  }
+  return { paintMoney: paintMoney, paintSaved: paintSaved, saved: function () { return saved.slice(); }, setSaved: setSaved };
 })();

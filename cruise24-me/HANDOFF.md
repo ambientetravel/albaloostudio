@@ -282,6 +282,52 @@ three-line summaries in v1 and nowhere else; `journal.html` lists them under
 "In the notebook · publishing next" without links rather than pretending
 they are articles. The Kuşadası guide is the only full piece.
 
+## The site rebuilt around one question (26 Dec 2026)
+
+**Why:** by 25 October the site had never received a real enquiry, and the home page showed no
+sailing and no fare. The idea now is one sentence: *which cruise can I take with the visa I have,
+and what does it cost.*
+
+- **Home** (`index.html`, filled by `build_home.py` between `<!--gen:NAME-->` marks): search by
+  place, month and visa; the lowest fare per night in six regions; three visa doors with live
+  counts; tiles, lines and routes. Everything numeric is computed at each build.
+- **Port countries** (`port_exact.py`): every port in the inventory placed by a hand-checked table.
+  The visa line, the visa filter and the counts all rest on it. A port that is not in the table falls
+  back to the old rules and shows in `data/data-checks.json`: add it to `EXACT`.
+- **journeys.html**: text search, visa, ocean/river, budget, length, line, sort by price per night.
+  The filter lives in the address: `#<area>.<month>[.<line>][.v-x][.t-river][.b-5000][.n-..][.s-..][.q-..]`.
+  Old links keep working. Visa groups: `o` Schengen only, `s` Schengen plus others, `u` US, `su` both,
+  `n` neither, `v` Seychelles only.
+- **Sailing pages**: fact bar, visa section, the form on the page itself (departure as a menu),
+  three similar sailings, a fare bar at the foot of the screen on phones.
+- **Shortlist** (`shortlist.html`, `assets/shortlist.js`): hearts, side-by-side table, a link to
+  send on. Kept in the browser only. noindex, not in the sitemap.
+- **Currency**: `data/fx.json`, refreshed nightly by `sync/fx_sync.py` (ECB for USD, official pegs
+  for AED, SAR, QAR, BHD, OMR). Shown as "≈" beside the euro fare, never instead of it. Hidden when
+  the rate is more than ten days old. KWD is left out: it is not pegged and the ECB does not list it.
+- **Form**: optional `phone` and `passport`; `api/enquiry.php` writes them into the message text, so
+  the desk and the store need no change. `privacy.html` covers both, and the browser storage.
+- **Removed, unproven:** the Monaco 2027 Grand Prix line, "twelve years", "ships we have walked".
+
+**Not done:** no WhatsApp number exists for cruise24.me, so the WhatsApp button only shares a list.
+No sailing in the inventory calls at a Persian Gulf port; AROYA, MSC and Celestyal are on request.
+
+## Repositioned as high-end (26 Dec 2026, same day)
+
+Alireza: *visa is not an issue in this brand, it is more high end.* So the ship leads and visa is a
+footnote. This overrides the visa-first and lowest-fare parts of the section above.
+
+- **Home**: styles of travel, six selected voyages, what the Explora fare holds, destinations,
+  lines, private voyages, the planner. No "lowest fare", no visa section.
+- **Styles** (`build_styles.py`): all-suite, yacht, sail, expedition, river. `style_of()` places every
+  sailing in one. Each has a search page (`all-suite-cruises.html`, `luxury-yacht-cruises.html`,
+  `sailing-ship-cruises.html`, `luxury-expedition-cruises.html`, `luxury-river-cruises.html`).
+- **Selected voyages** leave out any fare above twice what the same ship usually costs per night.
+- **Visa**: last filter on journeys.html ("Entry rules"), "Entry formalities" at the end of a sailing
+  page, the two guides, one footer link. The rules themselves did not change and must stay right.
+- **Form**: the passport field is gone everywhere. Phone stays, optional.
+- **Footer**: the mark without the "excellent cruise deals" line, which argues against the brand.
+
 ## Session routing
 
 `.claude/session-routing.json` now routes **cruise24.me** to this session
