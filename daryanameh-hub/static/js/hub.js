@@ -52,6 +52,7 @@
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const openSearch = on => { if (!panel) return; panel.hidden = !on; sbtn && sbtn.setAttribute('aria-expanded', on); if (on) { loadIdx(); setTimeout(() => input.focus(), 30); } };
   sbtn && sbtn.addEventListener('click', () => openSearch(panel.hidden));
+  $$('[data-open-search]').forEach(b => b.addEventListener('click', () => openSearch(true)));
   panel && $('[data-close-search]', panel).addEventListener('click', () => openSearch(false));
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel && !panel.hidden) openSearch(false); });
   // Title first, then name in Latin or kicker, then the summary.

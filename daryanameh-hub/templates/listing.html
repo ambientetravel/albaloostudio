@@ -9,11 +9,10 @@
   <p class="lede">{{ coll.lede }}</p>
   <input class="filter" type="search" placeholder="فیلتر…" data-filter="#list" aria-label="فیلتر">
 </div></header>
-{% macro pill(x) %}{% if x.visa %}<span class="pill pill--{{ 'free' if 'بدون ویزا' in x.visa else ('schengen' if 'شینگن' in x.visa else 'easy') }}">{{ x.visa }}</span>{% endif %}{% endmacro %}
 {% set full = stories|rejectattr('stub')|list %}{% set rows = stories|selectattr('stub')|list %}
 <section class="sec sec--tight"><div class="wrap" id="list">
 {% if full %}<h2 class="vh">مدخل‌ها</h2><div class="sgrid">
-{% for x in full %}<div class="sgrid__cell" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">{{ S.card(x, 'std', loop.index0 % 3) }}{{ pill(x) }}</div>{% endfor %}
+{% for x in full %}<div class="sgrid__cell" data-text="{{ x.title }} {{ x.latin }} {{ x.kicker }} {{ x.dek }}">{{ S.card(x, 'std', loop.index0 % 3) }}</div>{% endfor %}
 </div>{% endif %}
 {% if rows %}{#- facts only, nothing written yet: a row here, not a page of its own -#}
 <h2 class="{{ 'rows__h' if full else 'vh' }}">در یک نگاه</h2><div class="rows">

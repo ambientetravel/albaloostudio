@@ -3,13 +3,13 @@
   "key": "home",
   "kind": "home",
   "title": "دریانامه",
-  "small": "مجلهٔ فارسیِ دریاها، اقیانوس‌ها و رودها"
+  "small": "مجلهٔ فارسیِ دریا، کروز و رودها"
  },
  {
   "key": "section-oceans",
   "kind": "photo",
-  "title": "اقیانوس‌ها و دریاها",
-  "small": "پنج اقیانوس و دریاهای همسایه: جغرافیا، تاریخ، و آنچه در حال تغییر است.",
+  "title": "دریا",
+  "small": "اقیانوس‌ها، دریاها و آنچه زیر آن‌هاست: جغرافیا، تاریخ، و آنچه در حال تغییر است.",
   "bg": "img/w-sea.webp"
  },
  {
@@ -29,9 +29,16 @@
  {
   "key": "section-voyages",
   "kind": "photo",
-  "title": "سفر دریایی",
-  "small": "سوارشدن، بندرها و قاعده‌هایی که مسافر ایرانی باید بداند.",
-  "bg": "img/w-ship.webp"
+  "title": "کروز",
+  "small": "کشتی‌ها، بندرها و تاریخ سفر دریایی؛ از ۱۸۹۱ تا دعوای امروز ونیز و سانتورینی.",
+  "bg": "img/ph/journal-bandar-haye-naraazi.webp"
+ },
+ {
+  "key": "section-river-cruise",
+  "kind": "photo",
+  "title": "کروز رودخانه‌ای",
+  "small": "دانوب، راین، نیل و کشتی‌هایی که پل و حوضچه شکلشان را تعیین می‌کند.",
+  "bg": "img/ph/journal-tabestan-e-kam-ab.webp"
  },
  {
   "key": "section-notes",
@@ -46,6 +53,55 @@
   "title": "مدرسهٔ کروز",
   "small": "آنچه پیش از نخستین سفر دریایی باید روشن باشد: ویزا، پرواز، سوارشدن.",
   "bg": "img/w-porthole.webp"
+ },
+ {
+  "key": "avalin-safar-1891",
+  "kind": "plain",
+  "title": "کشتی‌ای که زمستان بیکار بود",
+  "small": "کروز",
+  "bg": ""
+ },
+ {
+  "key": "bandar-haye-naraazi",
+  "kind": "photo",
+  "title": "بندرهایی که کشتی نمی‌خواهند",
+  "small": "کروز",
+  "bg": "img/ph/journal-bandar-haye-naraazi.webp"
+ },
+ {
+  "key": "bist-ruz-ta-aswan",
+  "kind": "plain",
+  "title": "بیست روز تا اسوان",
+  "small": "کروز رودخانه‌ای",
+  "bg": ""
+ },
+ {
+  "key": "darya-yani-rud",
+  "kind": "plain",
+  "title": "دریا یعنی رود",
+  "small": "رودها",
+  "bg": ""
+ },
+ {
+  "key": "mary-tharp",
+  "kind": "plain",
+  "title": "زنی که دره‌ای زیر اقیانوس کشید",
+  "small": "دریا",
+  "bg": ""
+ },
+ {
+  "key": "pol-va-kashti",
+  "kind": "plain",
+  "title": "قدِ کشتی را پل تعیین می‌کند",
+  "small": "کروز رودخانه‌ای",
+  "bg": ""
+ },
+ {
+  "key": "tabestan-e-kam-ab",
+  "kind": "photo",
+  "title": "تابستانی که راین کم آورد",
+  "small": "کروز رودخانه‌ای",
+  "bg": "img/ph/journal-tabestan-e-kam-ab.webp"
  },
  {
   "key": "amudarya-aral",
@@ -65,14 +121,14 @@
   "key": "dubai-zemestan",
   "kind": "map",
   "title": "زمستانِ خلیج فارس از دبی شروع می‌شود",
-  "small": "سفر دریایی",
+  "small": "کروز",
   "bg": "img/at/journal-dubai-zemestan.svg"
  },
  {
   "key": "istanbul-az-eskele-ta-kabin",
   "kind": "photo",
   "title": "از اسکلهٔ گالاتاپورت تا بالکن کابین",
-  "small": "سفر دریایی",
+  "small": "کروز",
   "bg": "img/scene-quay.webp"
  },
  {
@@ -86,21 +142,21 @@
   "key": "khalij-fars-kamoq",
   "kind": "map",
   "title": "خلیج فارس، دریای کم‌عمقِ ما",
-  "small": "اقیانوس‌ها و دریاها",
+  "small": "دریا",
   "bg": "img/at/journal-khalij-fars-kamoq.svg"
  },
  {
   "key": "kusadasi-bandar-shahr",
   "kind": "map",
   "title": "کوش‌آداسی؛ بندری که شهر را رها نمی‌کند",
-  "small": "سفر دریایی",
+  "small": "کروز",
   "bg": "img/at/journal-kusadasi-bandar-shahr.svg"
  },
  {
   "key": "panj-oqyanus",
   "kind": "map",
   "title": "پنج اقیانوس، یک آب",
-  "small": "اقیانوس‌ها و دریاها",
+  "small": "دریا",
   "bg": "img/at/journal-panj-oqyanus.svg"
  },
  {

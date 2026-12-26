@@ -40,7 +40,7 @@ try {
   await shoot({ width: 1440, height: 900 }, 'port', '/ports/kusadasi/', [['top', 0], ['body', 0.9]]);
   await shoot({ width: 1440, height: 900 }, 'list', '/ports/', [['top', 0]]);
   await shoot({ width: 1440, height: 900 }, 'visa', '/visa/', [['top', 0]]);
-  await shoot({ width: 1440, height: 900 }, 'offers', '/offers/', [['top', 0]]);
+  await shoot({ width: 1440, height: 900 }, 'river-cruise', '/river-cruise/', [['top', 0]]);
   await shoot({ width: 390, height: 844 }, 'mport', '/ports/istanbul-galataport/', [['top', 0], ['facts', 1.4]]);
   // full page of home below the hero for a layout sanity pass
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } });

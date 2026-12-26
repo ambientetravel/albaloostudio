@@ -4,26 +4,18 @@
 {% block description %}{{ sec.desc }}{% endblock %}
 {% block bodyclass %}page section{% endblock %}
 {% block content %}
-<header class="dhead{% if sec.image %} dhead--pic{% endif %}">{% if sec.image %}<img class="dhead__pic" src="/{{ sec.image.src }}" alt="{{ sec.image.alt }}" width="1600" height="1200" fetchpriority="high"><p class="dhead__cr">{{ sec.image.credit }}</p>{% endif %}<div class="wrap">
-  <p class="kicker"><a href="/">{{ site.brand.fa }}</a> · بخش</p>
+<header class="dhead"><div class="wrap">
   <h1 class="dhead__t">{{ sec.label }}</h1>
   <p class="lede">{{ sec.desc }}</p>
 </div></header>
-<section class="sec sec--tight"><div class="wrap">
-  <div class="also">
-  {% for x in stories %}
-  <article class="also__item"><a href="{{ x.href }}">
-   {% if x.kicker %}<p class="dos__s">{{ x.kicker }}</p>{% endif %}
-   <h2 class="also__h">{{ x.title }}</h2>
-   <p class="also__d">{{ x.dek }}</p>
-   <p class="dos__m">{{ x.byline }}{% if x.minutes %} · {{ x.minutes|fa }} دقیقه خواندن{% endif %}{% if x.date %} · {% with d=x.date, compact=True %}{% include "_date.html" %}{% endwith %}{% endif %}</p>
-  </a></article>
-  {% endfor %}
-  </div>
+<section class="sec sec--first"><div class="wrap">
+  {% set f = stories[0] %}
+  <article class="sl1"><a href="{{ f.href }}">{{ S.pic(f, '(max-width:899px) 92vw, 60vw', eager=True) }}<div class="sl1__b">{% if f.kicker %}<p class="kicker">{{ f.kicker }}</p>{% endif %}<h2 class="sl1__h">{{ f.title }}</h2><p class="sl1__d">{{ f.dek }}</p><p class="sc__foot"><span>{{ f.byline }}</span>{% if f.minutes %}<span>{{ f.minutes|fa }} دقیقه خواندن</span>{% endif %}{% if f.date %}{% with d=f.date, compact=True %}{% include "_date.html" %}{% endwith %}{% endif %}</p></div></a></article>
+  {% if stories|length > 1 %}<div class="sgrid sgrid--rest">{% for x in stories[1:] %}{{ S.card(x, 'std', loop.index0 % 3) }}{% endfor %}</div>{% endif %}
 </div></section>
 {% if sec.shelf or sec.slug == 'school' %}
 <section class="sec sec--sand"><div class="wrap">
-  <h2 class="shelfs__h">{% if sec.slug == 'school' %}ابزار کار{% elif sec.slug == 'voyages' %}از بندرنامه{% else %}از اطلس آب‌ها{% endif %}</h2>
+  <h2 class="shelfs__h">{% if sec.slug == 'school' %}ابزار کار{% elif sec.slug == 'voyages' %}از بندرنامه{% elif sec.slug == 'river-cruise' %}رودها و شهرهایشان{% else %}از اطلس آب‌ها{% endif %}</h2>
   <div class="shelfs">
   {% if sec.slug == 'school' %}<a href="/visa/"><strong>ویزانامه</strong><span>قاعدهٔ ویزا، بندر به بندر</span></a><a href="/glossary/"><strong>واژه‌نامهٔ کروز</strong><span>اصطلاح‌های بروشور و قرارداد، به فارسی</span></a><a href="/ports/"><strong>بندرنامه</strong><span>آنچه در چند ساعت می‌توان دید</span></a>{% endif %}
   {% for x in sec.shelf %}<a href="{{ x.href }}"><strong>{{ x.title }}</strong><span>{{ x.dek }}</span></a>{% endfor %}

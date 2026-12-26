@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://daryanameh.com/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="دریانامه · نوشته‌ها" href="/journal/feed.xml"><link rel="alternate" type="application/rss+xml" title="دریانامه · اخبار" href="/news/feed.xml">
-<meta name="theme-color" content="#060b10">
+<meta name="theme-color" content="#f1ebdf">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-ar.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/markazi-ar.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/gulzar-brand.woff2" crossorigin>
 <script>/* motion only when the reader allows it; without this class every page rests fully visible */
 document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-story')</script>
-<link rel="stylesheet" href="/css/hub.css?v=b4b090c77a">
+<link rel="stylesheet" href="/css/hub.css?v=2e949e9210">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "دریانامه", "item": "https://daryanameh.com/"}, {"@type": "ListItem", "position": 2, "name": "خطوط کروز", "item": "https://daryanameh.com/lines/"}, {"@type": "ListItem", "position": 3, "name": "Viking", "item": "https://daryanameh.com/lines/viking/"}]}</script>
 
 </head>
@@ -32,7 +32,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
   <div class="nav__in">
     <a class="brand" href="/"><span class="brand__fa">دریانامه</span><span class="brand__latin">DARYANAMEH</span></a>
     <nav class="nav__links" aria-label="بخش‌ها">
-      <a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
+      <a href="/oceans/">دریا</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/rivers-stories/">رودها</a><a href="/polar/">قطب‌ها</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
     </nav>
     <div class="nav__tools">
       <button class="nav__search" id="searchBtn" type="button" aria-label="جست‌وجو" aria-controls="searchPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -41,14 +41,14 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     </div>
   </div>
   <div class="nav__sheet" id="sheet">
-    <a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
-    <a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامه</a><a href="/policy/">سیاست تحریریه</a><a href="/work-with-us/">همکاری با ما</a>
+    <a href="/oceans/">دریا</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/rivers-stories/">رودها</a><a href="/polar/">قطب‌ها</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
+    <a href="/deep/">تا ته اقیانوس</a><a href="/glossary/">واژه‌نامه</a><a href="/policy/">سیاست تحریریه</a><a href="/work-with-us/">همکاری با ما</a>
   </div>
 </header>
 <div class="search" id="searchPanel" role="dialog" aria-label="جست‌وجو در دریانامه" hidden>
   <div class="wrap search__in">
     <form class="search__form" action="/journal/" role="search" onsubmit="return window.hubSearch && hubSearch(this)">
-      <input type="search" name="q" placeholder="بندر، کشتی، رودخانه، داستان…" aria-label="جست‌وجو" autocomplete="off">
+      <input type="search" name="q" placeholder="دریا، رود، بندر، کشتی…" aria-label="جست‌وجو" autocomplete="off">
       <button type="submit">جست‌وجو</button>
     </form>
     <div class="search__results" id="searchResults"></div>
@@ -97,26 +97,26 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
 </main>
 <footer class="foot">
   <div class="wrap foot__in">
-    <p class="foot__back"><a href="/"><i aria-hidden="true"></i>بازگشت به پنجره</a></p>
     <div class="foot__brand">
       <div class="brand__fa">دریانامه</div>
       <p class="foot__tag">از خلیج فارس تا قطب شمال؛ آب‌های جهان به روایت فارسی</p>
       <p class="foot__policy">آگهی‌های خانگی با برچسب «آگهی» و راهنماهای حمایت‌شده با برچسب «با حمایت» مشخص می‌شوند. نقد و امتیازِ خوانندگان هرگز فروخته نمی‌شود.</p>
     </div>
     <div class="foot__cols">
-      <div><h2>مجله</h2><a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها و دریاها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/notes/">یادداشت</a><a href="/school/">مدرسهٔ کروز</a><a href="/news/">خبر</a><a href="/journal/">آرشیو</a></div>
-      <div><h2>راهنما</h2><a href="/atlas/">اطلس آب‌ها</a><a href="/ports/">بندرنامه</a><a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامهٔ کروز</a><a href="/guides/">همهٔ راهنماها</a><a href="/policy/">سیاست تحریریه و آگهی</a></div>
-      <div><h2>همراهان تجاری <span class="tag">آگهی</span></h2><a href="https://cruise24.ir" rel="sponsored noopener" target="_blank">کروز۲۴ <small>· قیمت و رزرو، داخل ایران</small></a><a href="https://cruisebaz.com" rel="sponsored noopener" target="_blank">CruiseBaz <small>· ایرانیان خارج از کشور</small></a><a href="https://boutimar.ir" rel="sponsored noopener" target="_blank">بوتیمار <small>· آژانس‌ها و همکاران</small></a><a href="/work-with-us/">همکاری با ما <small>نرخ‌ها و همراهان بنیان‌گذار</small></a></div>
+      <div><h2>مجله</h2><a href="/">صفحهٔ اول</a><a href="/oceans/">دریا</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/notes/">یادداشت</a><a href="/school/">مدرسهٔ کروز</a><a href="/news/">خبر</a><a href="/journal/">آرشیو</a><a href="/deep/">تا ته اقیانوس</a></div>
+      <div><h2>مرجع</h2><a href="/atlas/">اطلس آب‌ها</a><a href="/ports/">بندرنامه</a><a href="/glossary/">واژه‌نامه</a><a href="/visa/">ویزانامه</a><a href="/guides/">کتابخانه</a></div>
+      <div><h2>دربارهٔ ما</h2><a href="/journal/chera-daryanameh/">چرا دریانامه</a><a href="/policy/">سیاست تحریریه</a><a href="/credits/">عکس‌ها و پدیدآورندگان</a><a href="/work-with-us/">همکاری و آگهی</a><a href="/journal/feed.xml">RSS</a></div>
     </div>
     <div class="foot__kunye">
       <span>دریانامه یک نشریهٔ Ambiente Turizm Seyahat Acentası است · Kuşadası, Türkiye</span>
       
       <span>© ۲۰۲۶</span>
     </div>
+    <p class="foot__ads"><span class="tag">آگهی</span> همراهان تجاری: <a href="https://cruise24.ir" rel="sponsored noopener" target="_blank">کروز۲۴</a>، <a href="https://cruisebaz.com" rel="sponsored noopener" target="_blank">CruiseBaz</a>، <a href="https://boutimar.ir" rel="sponsored noopener" target="_blank">بوتیمار</a></p>
   </div>
 </footer>
-<script src="/js/hub.js?v=b4b090c77a" defer></script>
-<script src="/js/pwa.js?v=b4b090c77a" defer></script>
+<script src="/js/hub.js?v=2e949e9210" defer></script>
+<script src="/js/pwa.js?v=2e949e9210" defer></script>
 
 </body>
 </html>

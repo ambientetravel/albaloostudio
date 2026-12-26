@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}عکس‌ها و پدیدآورندگان · {{ site.brand.fa }}{% endblock %}
+{% block description %}نام عکاس، پروانه و نشانی اصلی همهٔ عکس‌های دریانامه.{% endblock %}
+{% block content %}
+<header class="dhead"><div class="wrap">
+  <h1 class="dhead__t">عکس‌ها</h1>
+  <p class="lede">این عکس‌ها را عکاسانشان با پروانهٔ آزاد منتشر کرده‌اند. از آن‌ها سپاسگزاریم. تنها اندازه و کادر عوض شده است.</p>
+</div></header>
+<section class="sec sec--first"><div class="wrap"><ul class="crl">
+{% for c in credits %}<li><a href="{{ c.story.href }}"><img src="{{ c.img.small }}" alt="{{ c.img.alt }}" loading="lazy" decoding="async" width="{{ c.img.w }}" height="{{ c.img.h }}"></a><p><strong>{{ c.story.title }}</strong><br>{{ c.img.credit_html }}{% if c.p.title %}<br><bdi dir="ltr" class="crl__f">{{ c.p.title }}</bdi>{% endif %}</p></li>{% endfor %}
+</ul>
+<p class="tiny">تصویرسازی‌های سه‌بعدی و نقشه‌ها: دریانامه. خط ساحلی: Natural Earth.</p></div></section>
+{% endblock %}

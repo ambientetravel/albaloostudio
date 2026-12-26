@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مجله · دریانامه</title>
-<meta name="description" content="مجلهٔ دریانامه: مقصدها، سفرها، کشتی‌ها و یادداشت‌ها، به فارسی.">
+<meta name="description" content="همهٔ نوشته‌های دریانامه دربارهٔ دریا، کروز، رودها و قطب‌ها.">
 <link rel="canonical" href="https://daryanameh.com/journal/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
 <meta property="og:site_name" content="دریانامه">
-<meta property="og:title" content="مجله · دریانامه"><meta property="og:description" content="مجلهٔ دریانامه: مقصدها، سفرها، کشتی‌ها و یادداشت‌ها، به فارسی.">
+<meta property="og:title" content="مجله · دریانامه"><meta property="og:description" content="همهٔ نوشته‌های دریانامه دربارهٔ دریا، کروز، رودها و قطب‌ها.">
 <meta property="og:url" content="https://daryanameh.com/journal/">
 <meta property="og:image" content="https://daryanameh.com/img/og/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="دریانامه · نوشته‌ها" href="/journal/feed.xml"><link rel="alternate" type="application/rss+xml" title="دریانامه · اخبار" href="/news/feed.xml">
-<meta name="theme-color" content="#060b10">
+<meta name="theme-color" content="#f1ebdf">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-192.png">
@@ -22,7 +22,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-ar.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/markazi-ar.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/fonts/gulzar-brand.woff2" crossorigin>
 <script>/* motion only when the reader allows it; without this class every page rests fully visible */
 document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-story')</script>
-<link rel="stylesheet" href="/css/hub.css?v=b4b090c77a">
+<link rel="stylesheet" href="/css/hub.css?v=2e949e9210">
 
 </head>
 <body class="page journal">
@@ -31,7 +31,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
   <div class="nav__in">
     <a class="brand" href="/"><span class="brand__fa">دریانامه</span><span class="brand__latin">DARYANAMEH</span></a>
     <nav class="nav__links" aria-label="بخش‌ها">
-      <a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
+      <a href="/oceans/">دریا</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/rivers-stories/">رودها</a><a href="/polar/">قطب‌ها</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
     </nav>
     <div class="nav__tools">
       <button class="nav__search" id="searchBtn" type="button" aria-label="جست‌وجو" aria-controls="searchPanel" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
@@ -40,14 +40,14 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     </div>
   </div>
   <div class="nav__sheet" id="sheet">
-    <a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
-    <a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامه</a><a href="/policy/">سیاست تحریریه</a><a href="/work-with-us/">همکاری با ما</a>
+    <a href="/oceans/">دریا</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/rivers-stories/">رودها</a><a href="/polar/">قطب‌ها</a><a href="/news/">خبر</a><a href="/atlas/">اطلس</a><a href="/journal/">آرشیو</a>
+    <a href="/deep/">تا ته اقیانوس</a><a href="/glossary/">واژه‌نامه</a><a href="/policy/">سیاست تحریریه</a><a href="/work-with-us/">همکاری با ما</a>
   </div>
 </header>
 <div class="search" id="searchPanel" role="dialog" aria-label="جست‌وجو در دریانامه" hidden>
   <div class="wrap search__in">
     <form class="search__form" action="/journal/" role="search" onsubmit="return window.hubSearch && hubSearch(this)">
-      <input type="search" name="q" placeholder="بندر، کشتی، رودخانه، داستان…" aria-label="جست‌وجو" autocomplete="off">
+      <input type="search" name="q" placeholder="دریا، رود، بندر، کشتی…" aria-label="جست‌وجو" autocomplete="off">
       <button type="submit">جست‌وجو</button>
     </form>
     <div class="search__results" id="searchResults"></div>
@@ -57,18 +57,100 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
 <main id="main">
 
 <header class="jhead"><div class="wrap">
-  <p class="kicker">مجلهٔ فارسیِ دریاها، اقیانوس‌ها و رودها</p>
-  <h1 class="jhead__t">آرشیو دریانامه</h1>
-  <p class="lede">دریا به روایت فارسی: هر بندر، هر کشتی و هر مسیر، با یک پرسش ثابت — برای گذرنامهٔ ایرانی چه معنایی دارد؟</p>
+  <h1 class="jhead__t">آرشیو</h1>
+  <p class="lede">همهٔ نوشته‌های دریانامه، تازه‌ترین در آغاز.</p>
 </div></header>
 
 <section class="sec sec--tight" id="all"><div class="wrap">
   <div class="chips" role="tablist" aria-label="بخش‌ها" data-chips="#stories">
-    <button class="chip2 is-on" data-f="" role="tab" aria-selected="true">همه <small>۱۰</small></button>
+    <button class="chip2 is-on" data-f="" role="tab" aria-selected="true">همه <small>۱۷</small></button>
     <button class="chip2 chip2--pick" data-f="picks" role="tab" aria-selected="false">برگزیدهٔ سردبیر <small>۲</small></button>
-    <button class="chip2" data-f="oceans" role="tab" aria-selected="false">اقیانوس‌ها و دریاها <small>۲</small></button><button class="chip2" data-f="polar" role="tab" aria-selected="false">قطب‌ها <small>۱</small></button><button class="chip2" data-f="rivers-stories" role="tab" aria-selected="false">رودها <small>۲</small></button><button class="chip2" data-f="voyages" role="tab" aria-selected="false">سفر دریایی <small>۳</small></button><button class="chip2" data-f="notes" role="tab" aria-selected="false">یادداشت <small>۱</small></button><button class="chip2" data-f="school" role="tab" aria-selected="false">مدرسهٔ کروز <small>۱</small></button>
+    <button class="chip2" data-f="oceans" role="tab" aria-selected="false">دریا <small>۳</small></button><button class="chip2" data-f="polar" role="tab" aria-selected="false">قطب‌ها <small>۱</small></button><button class="chip2" data-f="rivers-stories" role="tab" aria-selected="false">رودها <small>۳</small></button><button class="chip2" data-f="voyages" role="tab" aria-selected="false">کروز <small>۵</small></button><button class="chip2" data-f="river-cruise" role="tab" aria-selected="false">کروز رودخانه‌ای <small>۳</small></button><button class="chip2" data-f="notes" role="tab" aria-selected="false">یادداشت <small>۱</small></button><button class="chip2" data-f="school" role="tab" aria-selected="false">مدرسهٔ کروز <small>۱</small></button>
   </div>
-  <div class="sgrid" id="stories"><a class="sc sc--std st st--card" data-i="0" data-dept="rivers-stories" href="/journal/amudarya-aral/">
+  <div class="sgrid" id="stories"><a class="sc sc--std st st--card" data-i="0" data-dept="voyages" href="/journal/avalin-safar-1891/">
+  <div class="sc__cover cover cover--voyages" aria-hidden="true">
+  <span class="cover__coll">مجله</span>
+  <span class="cover__fa">کشتی‌ای که زمستان بیکار بود</span>
+  
+</div>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">کروز</span><span class="sc__kick">تاریخ</span></p>
+    <h3 class="sc__title">کشتی‌ای که زمستان بیکار بود</h3>
+    <p class="sc__dek">ژانویهٔ ۱۸۹۱، مدیر جوان یک شرکت کشتیرانی آلمانی ۲۴۱ نفر را سوار کرد تا به جایی نروند. سفری که قرار بود یک زمستان را پر کند، کروز را ساخت.</p>
+    
+    <p class="sc__foot"><span>۳ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="1" data-dept="voyages" href="/journal/bandar-haye-naraazi/">
+  <figure class="sc__img"><img src="/img/ph/journal-bandar-haye-naraazi-800.webp" alt="کشتی کروز بزرگی از جلو ونیز می‌گذرد و مردم روی اسکله ایستاده‌اند" loading="lazy" decoding="async" width="1600" height="898" style="object-position:50% 50%"></figure>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">کروز</span><span class="sc__kick">گزارش</span></p>
+    <h3 class="sc__title">بندرهایی که کشتی نمی‌خواهند</h3>
+    <p class="sc__dek">ونیز کشتی‌های بزرگ را از کانال بیرون کرد، سانتورینی مسافر می‌شمارد، کن سقف گذاشته و آمستردام تاریخ تعیین کرده. و در آن سوی اژه، بندری که هر سال شلوغ‌تر می‌شود.</p>
+    
+    <p class="sc__foot"><span>۳ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="2" data-dept="river-cruise" href="/journal/bist-ruz-ta-aswan/">
+  <div class="sc__cover cover cover--river-cruise" aria-hidden="true">
+  <span class="cover__coll">مجله</span>
+  <span class="cover__fa">بیست روز تا اسوان</span>
+  
+</div>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">کروز رودخانه‌ای</span><span class="sc__kick">تاریخ · نیل</span></p>
+    <h3 class="sc__title">بیست روز تا اسوان</h3>
+    <p class="sc__dek">پیش از توماس کوک، سفر روی نیل با غرق‌کردن قایق شروع می‌شد. بعد کشتی بخار آمد، و صدای لیوان و چنگال، و آگاتا کریستی.</p>
+    
+    <p class="sc__foot"><span>۳ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="0" data-dept="rivers-stories" href="/journal/darya-yani-rud/">
+  <div class="sc__cover cover cover--rivers-stories" aria-hidden="true">
+  <span class="cover__coll">مجله</span>
+  <span class="cover__fa">دریا یعنی رود</span>
+  
+</div>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">رودها</span><span class="sc__kick">رودها · آسیای میانه</span></p>
+    <h3 class="sc__title">دریا یعنی رود</h3>
+    <p class="sc__dek">فردوسی جیحون را «ژرف دریا» خواند. ما هنوز به آن می‌گوییم آمودریا، هرچند دیگر به هیچ دریایی نمی‌رسد.</p>
+    
+    <p class="sc__foot"><span>۶ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="1" data-dept="oceans" href="/journal/mary-tharp/">
+  <div class="sc__cover cover cover--oceans" aria-hidden="true">
+  <span class="cover__coll">مجله</span>
+  <span class="cover__fa">زنی که دره‌ای زیر اقیانوس کشید</span>
+  
+</div>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">دریا</span><span class="sc__kick">چهره · ماری تارپ</span></p>
+    <h3 class="sc__title">زنی که دره‌ای زیر اقیانوس کشید</h3>
+    <p class="sc__dek">ماری تارپ را سوار کشتی نمی‌کردند. پشت میز نشست، عددها را خط کرد، و شکافی پیدا کرد که زمین‌شناسی را عوض کرد. هفتاد سال بعد، بیش از دوسوم کف دریا هنوز نقشهٔ دقیق ندارد.</p>
+    
+    <p class="sc__foot"><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="2" data-dept="river-cruise" href="/journal/pol-va-kashti/">
+  <div class="sc__cover cover cover--river-cruise" aria-hidden="true">
+  <span class="cover__coll">مجله</span>
+  <span class="cover__fa">قدِ کشتی را پل تعیین می‌کند</span>
+  
+</div>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">کروز رودخانه‌ای</span><span class="sc__kick">کشتی‌ها</span></p>
+    <h3 class="sc__title">قدِ کشتی را پل تعیین می‌کند</h3>
+    <p class="sc__dek">چرا کشتی‌های رودخانه‌ای اروپا همه یک شکل‌اند؟ جواب روی نقشه است: پل‌های کوتاه، حوضچه‌های باریک، و کانالی که کشتی را ۴۰۶ متر بالای دریا می‌برد.</p>
+    
+    <p class="sc__foot"><span>۳ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="0" data-dept="river-cruise" href="/journal/tabestan-e-kam-ab/">
+  <figure class="sc__img"><img src="/img/ph/journal-tabestan-e-kam-ab-800.webp" alt="قلعهٔ سفید فالتس‌گرافنشتاین میان راین و سنگ‌های پیدای کف رود" loading="lazy" decoding="async" width="1600" height="1152" style="object-position:50% 50%"></figure>
+  <div class="sc__body">
+    <p class="sc__meta"><span class="sc__dept">کروز رودخانه‌ای</span><span class="sc__kick">گزارش</span></p>
+    <h3 class="sc__title">تابستانی که راین کم آورد</h3>
+    <p class="sc__dek">اوت ۲۰۲۶، سنجهٔ آب در کائوب روی شش سانتی‌متر ایستاد. کشتی‌ها ماندند، مسافران با اتوبوس رفتند، و در دانوب ناوهای جنگ جهانی از آب بیرون آمدند.</p>
+    
+    <p class="sc__foot"><span>۳ دقیقه خواندن</span><time class="dt dt--c" datetime="2026-12-26"><span class="dt__j">۵ دی ۱۴۰۵</span><span class="dt__g">۲۶ دسامبر ۲۰۲۶</span></time></p>
+  </div>
+</a><a class="sc sc--std st st--card" data-i="1" data-dept="rivers-stories" href="/journal/amudarya-aral/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-amudarya-aral.svg" alt="" loading="lazy" decoding="async" width="800" height="600"></div>
   <div class="sc__body">
     <p class="sc__meta"><span class="sc__dept">رودها</span><span class="sc__kick">رودها · آسیای میانه</span></p>
@@ -77,7 +159,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="1" data-dept="polar" href="/journal/do-qotb/">
+</a><a class="sc sc--std st st--card" data-i="2" data-dept="polar" href="/journal/do-qotb/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-do-qotb.svg" alt="" loading="lazy" decoding="async" width="800" height="600"><p class="map__n">جنوبگان</p></div>
   <div class="sc__body">
     <p class="sc__meta"><span class="sc__dept">قطب‌ها</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
@@ -86,25 +168,25 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="2" data-dept="voyages" href="/journal/dubai-zemestan/">
+</a><a class="sc sc--std st st--card" data-i="0" data-dept="voyages" href="/journal/dubai-zemestan/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-dubai-zemestan.svg" alt="" loading="lazy" decoding="async" width="800" height="600"></div>
   <div class="sc__body">
-    <p class="sc__meta"><span class="sc__dept">سفر دریایی</span><span class="sc__kick">پرونده · از کجا سوار شویم؟</span></p>
+    <p class="sc__meta"><span class="sc__dept">کروز</span><span class="sc__kick">پرونده · از کجا سوار شویم؟</span></p>
     <h3 class="sc__title">زمستانِ خلیج فارس از دبی شروع می‌شود</h3>
     <p class="sc__dek">کوتاه‌ترین پرواز، بندری نزدیک، و ویزایی که آسان است اما هست. چرا بسیاری از نخستین کروزهای ایرانی از دبی آغاز می‌شوند، و چه چیزی را نباید با «بدون ویزا» یکی گرفت.</p>
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="0" data-dept="voyages" href="/journal/istanbul-az-eskele-ta-kabin/">
+</a><a class="sc sc--std st st--card" data-i="1" data-dept="voyages" href="/journal/istanbul-az-eskele-ta-kabin/">
   <figure class="sc__img"><img src="/img/scene-quay.webp" alt="مسافران روی اسکلهٔ گالاتاپورت، زیر بدنهٔ کشتی" loading="lazy" decoding="async" width="1600" height="900"></figure>
   <div class="sc__body">
-    <p class="sc__meta"><span class="sc__dept">سفر دریایی</span><span class="sc__kick">پرونده · از کجا سوار شویم؟</span></p>
+    <p class="sc__meta"><span class="sc__dept">کروز</span><span class="sc__kick">پرونده · از کجا سوار شویم؟</span></p>
     <h3 class="sc__title">از اسکلهٔ گالاتاپورت تا بالکن کابین</h3>
     <p class="sc__dek">در استانبول بی‌ویزا سوار می‌شوید. اما کشتی هنوز نگفته به کجا می‌رود، و همان مقصد است که تعیین می‌کند گذرنامه‌تان چه می‌خواهد.</p>
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="1" data-dept="rivers-stories" href="/journal/karun-arvand/">
+</a><a class="sc sc--std st st--card" data-i="2" data-dept="rivers-stories" href="/journal/karun-arvand/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-karun-arvand.svg" alt="" loading="lazy" decoding="async" width="800" height="600"><p class="map__n">کارون و اروندرود</p></div>
   <div class="sc__body">
     <p class="sc__meta"><span class="sc__dept">رودها</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
@@ -113,34 +195,34 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="2" data-dept="oceans" href="/journal/khalij-fars-kamoq/">
+</a><a class="sc sc--std st st--card" data-i="0" data-dept="oceans" href="/journal/khalij-fars-kamoq/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-khalij-fars-kamoq.svg" alt="" loading="lazy" decoding="async" width="800" height="600"><p class="map__n">خلیج فارس</p></div>
   <div class="sc__body">
-    <p class="sc__meta"><span class="sc__dept">اقیانوس‌ها و دریاها</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
+    <p class="sc__meta"><span class="sc__dept">دریا</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
     <h3 class="sc__title">خلیج فارس، دریای کم‌عمقِ ما</h3>
     <p class="sc__dek">ژرف‌ترین نقطه‌اش تنها نود متر است و آبش از اقیانوس شورتر. دریایی که روزگاری مروارید داشت و هنوز خانهٔ گاو دریایی است.</p>
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="0" data-dept="voyages" href="/journal/kusadasi-bandar-shahr/">
+</a><a class="sc sc--std st st--card" data-i="1" data-dept="voyages" href="/journal/kusadasi-bandar-shahr/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-kusadasi-bandar-shahr.svg" alt="" loading="lazy" decoding="async" width="800" height="600"></div>
   <div class="sc__body">
-    <p class="sc__meta"><span class="sc__dept">سفر دریایی</span><span class="sc__kick">گزارش · از اسکله</span></p>
+    <p class="sc__meta"><span class="sc__dept">کروز</span><span class="sc__kick">گزارش · از اسکله</span></p>
     <h3 class="sc__title">کوش‌آداسی؛ بندری که شهر را رها نمی‌کند</h3>
     <p class="sc__dek">پرترددترین بندر کروز ترکیه، ترمینالی در دل شهر، و بیست کیلومتر تا افسوس. و اینکه چرا دریانامه از همین‌جا نوشته می‌شود.</p>
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card" data-i="1" data-dept="oceans" href="/journal/panj-oqyanus/">
+</a><a class="sc sc--std st st--card" data-i="2" data-dept="oceans" href="/journal/panj-oqyanus/">
   <div class="sc__img map" aria-hidden="true"><img src="/img/at/journal-panj-oqyanus.svg" alt="" loading="lazy" decoding="async" width="800" height="600"><p class="map__n">اقیانوس آرام</p></div>
   <div class="sc__body">
-    <p class="sc__meta"><span class="sc__dept">اقیانوس‌ها و دریاها</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
+    <p class="sc__meta"><span class="sc__dept">دریا</span><span class="sc__kick">پرونده · آب‌های جهان</span></p>
     <h3 class="sc__title">پنج اقیانوس، یک آب</h3>
     <p class="sc__dek">هفتاد درصد زمین را آب پوشانده، و ما آن را به پنج اقیانوس تقسیم می‌کنیم. اما این شمارش تازه در قرن بیست‌ویکم جا افتاد، و مرز اقیانوس‌ها بیشتر قرارداد است تا واقعیت.</p>
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-10-08"><span class="dt__j">۱۶ مهر ۱۴۰۵</span><span class="dt__g">۸ اکتبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card sc--pick" data-i="2" data-dept="school" data-pick="1" href="/journal/avalin-cruise-visa/">
+</a><a class="sc sc--std st st--card sc--pick" data-i="0" data-dept="school" data-pick="1" href="/journal/avalin-cruise-visa/">
   <figure class="sc__img"><img src="/img/scene-galataport.webp" alt="گالاتاپورت، استانبول" loading="lazy" decoding="async" width="1600" height="900"></figure>
   <div class="sc__body">
     <p class="sc__meta"><span class="sc__pick">برگزیدهٔ سردبیر</span><span class="sc__dept">مدرسهٔ کروز</span><span class="sc__kick">مدرسهٔ کروز</span></p>
@@ -149,7 +231,7 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-09-06"><span class="dt__j">۱۵ شهریور ۱۴۰۵</span><span class="dt__g">۶ سپتامبر ۲۰۲۶</span></time></p>
   </div>
-</a><a class="sc sc--std st st--card sc--pick" data-i="0" data-dept="notes" data-pick="3" href="/journal/chera-daryanameh/">
+</a><a class="sc sc--std st st--card sc--pick" data-i="1" data-dept="notes" data-pick="3" href="/journal/chera-daryanameh/">
   <figure class="sc__img"><img src="/img/scene-balcony.webp" alt="بالکن کابین، رو به دریا" loading="lazy" decoding="async" width="1600" height="900"></figure>
   <div class="sc__body">
     <p class="sc__meta"><span class="sc__pick">برگزیدهٔ سردبیر</span><span class="sc__dept">یادداشت</span><span class="sc__kick">سرمقاله</span></p>
@@ -159,32 +241,32 @@ document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-mo
     <p class="sc__foot"><time class="dt dt--c" datetime="2026-09-06"><span class="dt__j">۱۵ شهریور ۱۴۰۵</span><span class="dt__g">۶ سپتامبر ۲۰۲۶</span></time></p>
   </div>
 </a></div>
-  <p class="sgrid__more"><button class="btn btn--ghost" hidden data-more="#stories">داستان‌های بیشتر</button></p>
+  <p class="sgrid__more"><button class="btn btn--ghost" hidden data-more="#stories">نوشته‌های بیشتر</button></p>
 </div></section>
 
 </main>
 <footer class="foot">
   <div class="wrap foot__in">
-    <p class="foot__back"><a href="/"><i aria-hidden="true"></i>بازگشت به پنجره</a></p>
     <div class="foot__brand">
       <div class="brand__fa">دریانامه</div>
       <p class="foot__tag">از خلیج فارس تا قطب شمال؛ آب‌های جهان به روایت فارسی</p>
       <p class="foot__policy">آگهی‌های خانگی با برچسب «آگهی» و راهنماهای حمایت‌شده با برچسب «با حمایت» مشخص می‌شوند. نقد و امتیازِ خوانندگان هرگز فروخته نمی‌شود.</p>
     </div>
     <div class="foot__cols">
-      <div><h2>مجله</h2><a href="/">این شماره</a><a href="/oceans/">اقیانوس‌ها و دریاها</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">سفر دریایی</a><a href="/notes/">یادداشت</a><a href="/school/">مدرسهٔ کروز</a><a href="/news/">خبر</a><a href="/journal/">آرشیو</a></div>
-      <div><h2>راهنما</h2><a href="/atlas/">اطلس آب‌ها</a><a href="/ports/">بندرنامه</a><a href="/visa/">ویزانامه</a><a href="/glossary/">واژه‌نامهٔ کروز</a><a href="/guides/">همهٔ راهنماها</a><a href="/policy/">سیاست تحریریه و آگهی</a></div>
-      <div><h2>همراهان تجاری <span class="tag">آگهی</span></h2><a href="https://cruise24.ir" rel="sponsored noopener" target="_blank">کروز۲۴ <small>· قیمت و رزرو، داخل ایران</small></a><a href="https://cruisebaz.com" rel="sponsored noopener" target="_blank">CruiseBaz <small>· ایرانیان خارج از کشور</small></a><a href="https://boutimar.ir" rel="sponsored noopener" target="_blank">بوتیمار <small>· آژانس‌ها و همکاران</small></a><a href="/work-with-us/">همکاری با ما <small>نرخ‌ها و همراهان بنیان‌گذار</small></a></div>
+      <div><h2>مجله</h2><a href="/">صفحهٔ اول</a><a href="/oceans/">دریا</a><a href="/polar/">قطب‌ها</a><a href="/rivers-stories/">رودها</a><a href="/voyages/">کروز</a><a href="/river-cruise/">کروز رودخانه‌ای</a><a href="/notes/">یادداشت</a><a href="/school/">مدرسهٔ کروز</a><a href="/news/">خبر</a><a href="/journal/">آرشیو</a><a href="/deep/">تا ته اقیانوس</a></div>
+      <div><h2>مرجع</h2><a href="/atlas/">اطلس آب‌ها</a><a href="/ports/">بندرنامه</a><a href="/glossary/">واژه‌نامه</a><a href="/visa/">ویزانامه</a><a href="/guides/">کتابخانه</a></div>
+      <div><h2>دربارهٔ ما</h2><a href="/journal/chera-daryanameh/">چرا دریانامه</a><a href="/policy/">سیاست تحریریه</a><a href="/credits/">عکس‌ها و پدیدآورندگان</a><a href="/work-with-us/">همکاری و آگهی</a><a href="/journal/feed.xml">RSS</a></div>
     </div>
     <div class="foot__kunye">
       <span>دریانامه یک نشریهٔ Ambiente Turizm Seyahat Acentası است · Kuşadası, Türkiye</span>
       
       <span>© ۲۰۲۶</span>
     </div>
+    <p class="foot__ads"><span class="tag">آگهی</span> همراهان تجاری: <a href="https://cruise24.ir" rel="sponsored noopener" target="_blank">کروز۲۴</a>، <a href="https://cruisebaz.com" rel="sponsored noopener" target="_blank">CruiseBaz</a>، <a href="https://boutimar.ir" rel="sponsored noopener" target="_blank">بوتیمار</a></p>
   </div>
 </footer>
-<script src="/js/hub.js?v=b4b090c77a" defer></script>
-<script src="/js/pwa.js?v=b4b090c77a" defer></script>
+<script src="/js/hub.js?v=2e949e9210" defer></script>
+<script src="/js/pwa.js?v=2e949e9210" defer></script>
 
 </body>
 </html>

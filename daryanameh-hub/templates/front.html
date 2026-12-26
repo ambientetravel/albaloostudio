@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import "_story.html" as S with context %}
+{% block title %}{{ site.brand.fa }} · {{ site.brand.descriptor_fa }}{% endblock %}
+{% block description %}{{ site.brand.tagline_fa }}. در {{ issue.label }}: {{ front.lead.title }}.{% endblock %}
+{% block bodyclass %}front{% endblock %}
+{% block head %}{% if front.lead.image and front.lead.image.real %}<link rel="preload" as="image" href="{{ front.lead.image.src }}" imagesrcset="{{ front.lead.image.small }} 800w, {{ front.lead.image.src }} {{ front.lead.image.w }}w" imagesizes="(max-width:899px) 100vw, 62vw" fetchpriority="high">{% endif %}<link rel="stylesheet" href="/css/front.css?v={{ v }}">{% endblock %}
+{% macro by(x) %}<p class="by">{% if x.minutes %}{{ x.minutes|fa }} دقیقه خواندن{% endif %}{% if x.minutes and x.date %}<i aria-hidden="true">/</i>{% endif %}{% if x.date %}<time datetime="{{ x.date }}">{{ x.date|jdate }}</time>{% endif %}</p>{% endmacro %}
+{% macro kick(x) %}<p class="kk"><span>{{ x.dept_label }}</span>{% if x.kicker and x.kicker != x.dept_label %} {{ x.kicker }}{% endif %}</p>{% endmacro %}
+{% macro tile(x, cls='', dek=True, sizes='(max-width:699px) 92vw, 30vw', h='h3') %}
+<article class="t {{ cls }}{% if not (x.image or x.map) %} t--text{% endif %}"><a href="{{ x.href }}">
+ {{ S.pic(x, sizes) }}
+ <div class="t__b">{{ kick(x) }}<{{ h }} class="t__h">{{ x.title }}</{{ h }}>{% if dek %}<p class="t__d">{{ x.dek }}</p>{% endif %}{{ by(x) }}</div>
+</a></article>
+{% endmacro %}
+{% macro head(sec, id) %}<header class="rh"><h2 class="rh__t" id="{{ id }}"><a href="/{{ sec.slug }}/">{{ sec.label }}</a></h2><p class="rh__d">{{ sec.desc }}</p><a class="more" href="/{{ sec.slug }}/">همهٔ {{ sec.label }}</a></header>{% endmacro %}
+{% block content %}
+{#- The front page: a masthead, a lead story, then one row for each subject, each set its own way.
+    What leads is chosen in content/issue.json («front»); the rows fill themselves. No prices, no ships for hire. -#}
+<div class="mast" id="cover">
+ <div class="wrap mast__in">
+  <p class="mast__side">{{ issue.label }}<br>{{ issue.season }}</p>
+  <h1 class="mast__t">{{ site.brand.fa }}</h1>
+  <p class="mast__side mast__side--e">{{ site.brand.descriptor_fa }}<br><time datetime="{{ built }}">{{ built|jdate }}</time><br><button class="mast__q" type="button" data-open-search>جست‌وجو</button></p>
+ </div>
+ <nav class="mast__nav" aria-label="بخش‌های مجله"><div class="wrap">{% for n in nav %}<a href="/{{ n.href }}">{{ n.label }}</a>{% endfor %}</div></nav>
+</div>
+
+<section class="wrap top" aria-label="نوشته‌های برگزیده">
+ {% set l = front.lead %}
+ <article class="lead"><a href="{{ l.href }}">
+  {{ S.pic(l, '(max-width:899px) 100vw, 62vw', eager=True) }}
+  <div class="lead__b">{{ kick(l) }}<h2 class="lead__h">{{ l.title }}</h2><p class="lead__d">{{ l.dek }}</p>{{ by(l) }}</div>
+ </a>{% if l.image and l.image.credit_html %}<p class="cr">{{ l.image.credit_html }}</p>{% endif %}</article>
+ <div class="side">{% for x in front.side %}{{ tile(x, 't--side', dek=False, sizes='(max-width:899px) 40vw, 14vw') }}{% endfor %}</div>
+</section>
+
+{% set r = front.rows %}
+{% if r['river-cruise'] and r['river-cruise'].stories %}
+<section class="row1" aria-labelledby="r-river"><div class="wrap">{{ head(r['river-cruise'].sec, 'r-river') }}
+ <div class="duo">{% for x in r['river-cruise'].stories[:2] %}{{ tile(x, 't--big', sizes='(max-width:699px) 92vw, 46vw') }}{% endfor %}</div>
+</div></section>
+{% endif %}
+
+{% if r['voyages'] and r['voyages'].stories %}{% set vs = r['voyages'].stories %}
+<section class="row2" aria-labelledby="r-voy"><div class="wrap">{{ head(r['voyages'].sec, 'r-voy') }}
+ <div class="mix">{{ tile(vs[0], 't--wide', sizes='(max-width:899px) 92vw, 50vw') }}
+  <ol class="ls">{% for x in vs[1:6] %}<li><a href="{{ x.href }}">{{ S.pic(x, '7rem') }}<div>{{ kick(x) }}<h3 class="ls__h">{{ x.title }}</h3>{{ by(x) }}</div></a></li>{% endfor %}</ol></div>
+</div></section>
+{% endif %}
+
+<section class="dive" aria-labelledby="diveh"><a class="dive__a" href="/deep/">
+ <img src="/img/sea-dusk.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+ <div class="wrap dive__b"><p class="kk">داستان تعاملی</p><h2 class="dive__h" id="diveh">تا ته اقیانوس</h2><p class="dive__d">از پنجرهٔ گرد یک کابین بیرون بروید، زیر آب فرو بروید و ژرفای خلیج فارس را با گودال ماریانا بسنجید. با پایین رفتنِ شما پیش می‌رود.</p><span class="more">شروع</span></div>
+</a></section>
+
+{% if r['oceans'] and r['oceans'].stories %}
+<section class="row3" aria-labelledby="r-sea"><div class="wrap">{{ head(r['oceans'].sec, 'r-sea') }}
+ <div class="tri">{% for x in (r['oceans'].stories + (r['polar'].stories if r['polar'] else []))[:3] %}{{ tile(x, 't--tall') }}{% endfor %}</div>
+</div></section>
+{% endif %}
+
+{% if r['rivers-stories'] and r['rivers-stories'].stories %}
+<section class="row4" aria-labelledby="r-rud"><div class="wrap">{{ head(r['rivers-stories'].sec, 'r-rud') }}
+ {% for x in r['rivers-stories'].stories[:3] %}<article class="band"><a href="{{ x.href }}">{{ S.pic(x, '(max-width:699px) 92vw, 44vw') }}<div>{{ kick(x) }}<h3 class="band__h">{{ x.title }}</h3><p class="t__d">{{ x.dek }}</p>{{ by(x) }}</div></a></article>{% endfor %}
+</div></section>
+{% endif %}
+
+<section class="desk" aria-labelledby="deskh"><div class="wrap desk__in">
+ <div class="desk__news"><h2 class="desk__t" id="deskh"><a href="/news/">خبر</a></h2>
+  {% for n in news %}<a class="wi" href="/news/{{ n.slug }}/"><span class="wi__t">{{ n.title }}</span><span class="wi__s"><time datetime="{{ n.date }}">{{ n.date|jdate }}</time>، منبع: {{ n.source }}</span></a>{% endfor %}
+  <a class="more" href="/news/">همهٔ خبرها</a></div>
+ {% if issue.editorial %}<div class="desk__ed"><h2 class="desk__t"><a href="{{ issue.editorial.href }}">دربارهٔ این مجله</a></h2>{% if issue.note %}<p class="desk__q">{{ issue.note.title }}</p><div class="desk__p">{% for t in issue.note.text %}<p>{{ t }}</p>{% endfor %}</div>{% else %}<p class="desk__q">{{ issue.editorial.title }}</p><div class="desk__p">{{ issue.editorial.lead_html|safe }}</div>{% endif %}<a class="more" href="{{ issue.editorial.href }}">سرمقاله: {{ issue.editorial.title }}</a></div>{% endif %}
+ <div class="desk__s">
+  {% if issue.word %}<div><h2 class="desk__t">واژه</h2><p class="col__term">{{ issue.word.term|term }}</p><p class="col__def">{{ issue.word.def }}</p><a class="more" href="/glossary/">واژه‌نامه</a></div>{% endif %}
+  <div id="dyk"><h2 class="desk__t desk__t--s">می‌دانستید؟</h2><div class="dyk__slider" id="dyk-slider">{% for d in didyouknow %}<a class="dyk__item{% if loop.first %} is-on{% endif %}" href="/{{ d.link }}">{{ d.text }}</a>{% endfor %}</div><div class="dyk__dots" id="dyk-dots"></div></div>
+ </div>
+</div></section>
+
+<section class="letter" id="newsletter" aria-labelledby="letterh"><div class="wrap letter__in">
+ <h2 class="letter__t" id="letterh">هر پنجشنبه، نامه‌ای از دریا</h2>
+ <div class="letter__f"><p>یک نوشتهٔ تازه و خبرهای هفته. رایگان.</p>{% include "_letter-form.html" %}{% if site.channels.telegram_live %}<p class="tiny"><a class="link" href="{{ site.channels.telegram }}" target="_blank" rel="noopener">کانال تلگرام</a></p>{% endif %}</div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="/js/front.js?v={{ v }}" defer></script>{% endblock %}

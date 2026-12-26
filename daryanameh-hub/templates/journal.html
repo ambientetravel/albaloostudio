@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 {% import "_story.html" as S with context %}
 {% block title %}مجله · {{ site.brand.fa }}{% endblock %}
-{% block description %}مجلهٔ دریانامه: مقصدها، سفرها، کشتی‌ها و یادداشت‌ها، به فارسی.{% endblock %}
+{% block description %}همهٔ نوشته‌های دریانامه دربارهٔ دریا، کروز، رودها و قطب‌ها.{% endblock %}
 {% block bodyclass %}page journal{% endblock %}
 {% block content %}
 <header class="jhead"><div class="wrap">
-  <p class="kicker">{{ site.brand.descriptor_fa }}</p>
-  <h1 class="jhead__t">آرشیو دریانامه</h1>
-  <p class="lede">دریا به روایت فارسی: هر بندر، هر کشتی و هر مسیر، با یک پرسش ثابت — برای گذرنامهٔ ایرانی چه معنایی دارد؟</p>
+  <h1 class="jhead__t">آرشیو</h1>
+  <p class="lede">همهٔ نوشته‌های دریانامه، تازه‌ترین در آغاز.</p>
 </div></header>
 
 <section class="sec sec--tight" id="all"><div class="wrap">
@@ -16,7 +15,8 @@
     {% if picks %}<button class="chip2 chip2--pick" data-f="picks" role="tab" aria-selected="false">برگزیدهٔ سردبیر <small>{{ picks|length|fa }}</small></button>{% endif %}
     {% for d in sections %}<button class="chip2" data-f="{{ d.slug }}" role="tab" aria-selected="false">{{ d.label }} <small>{{ stories|selectattr('dept','equalto',d.slug)|list|length|fa }}</small></button>{% endfor %}
   </div>
+  <h2 class="vh">نوشته‌ها</h2>
   <div class="sgrid" id="stories">{% for x in stories %}{{ S.card(x, 'std', loop.index0 % 3) }}{% endfor %}</div>
-  <p class="sgrid__more"><button class="btn btn--ghost" hidden data-more="#stories">داستان‌های بیشتر</button></p>
+  <p class="sgrid__more"><button class="btn btn--ghost" hidden data-more="#stories">نوشته‌های بیشتر</button></p>
 </div></section>
 {% endblock %}

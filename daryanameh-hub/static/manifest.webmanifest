@@ -1,10 +1,10 @@
 {
-  "name": "دریانامه — رسانهٔ فارسی‌زبان کروز",
+  "name": "دریانامه، مجلهٔ دریا، کروز و رودها",
   "short_name": "دریانامه",
-  "description": "بندرها، کشتی‌ها، رودخانه‌ها و ویزا برای مسافر ایرانی؛ راهنمای بندرها بدون اینترنت روی کشتی.",
+  "description": "نوشته‌هایی دربارهٔ دریاها، کشتی‌ها و رودهای جهان، به فارسی. بدون اینترنت هم خوانده می‌شود.",
   "lang": "fa", "dir": "rtl",
   "start_url": "/?source=pwa", "scope": "/", "display": "standalone",
-  "background_color": "#0b1220", "theme_color": "#0b1220",
+  "background_color": "#f1ebdf", "theme_color": "#f1ebdf",
   "icons": [
     {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -13,6 +13,6 @@
   "shortcuts": [
     {"name": "بندرنامه", "url": "/ports/"},
     {"name": "ویزانامه", "url": "/visa/"},
-    {"name": "پیشنهادها", "url": "/offers/"}
+    {"name": "آرشیو", "url": "/journal/"}
   ]
 }

@@ -17,7 +17,7 @@
 .win__wall::before,.win__wall::after{content:"";position:absolute;inset-block:-60%;width:60%;background:var(--wall)} .win__wall::before{right:99.8%} .win__wall::after{left:99.8%}
 .win__shade{position:absolute;inset:0;height:100svh;pointer-events:none;background:linear-gradient(to bottom,rgba(6,11,16,.62),transparent 24%,transparent 58%,rgba(6,11,16,.82)),radial-gradient(ellipse 74% 90% at 50% 50%,transparent 42%,rgba(6,11,16,.80))}
 .win__face{position:absolute;inset:0;height:100svh;z-index:2}
-.win__mast{position:absolute;top:7svh;inset-inline-start:4.4vw;margin:0;font-family:var(--brand);font-weight:400;font-size:clamp(5.4rem,min(17vw,33svh),20rem);line-height:1.3;text-shadow:0 2px 40px rgba(6,11,16,.45)}
+.win__mast{position:absolute;top:7svh;inset-inline-start:4.4vw;margin:0;font-family:var(--brand);font-weight:400;font-size:clamp(5rem,min(12vw,25svh),14rem);line-height:1.3;text-shadow:0 2px 40px rgba(6,11,16,.45)}
 .win__line{position:absolute;bottom:13svh;inset-inline-end:5vw;margin:0;text-align:start;font-family:var(--display);font-weight:400;font-size:clamp(3.1rem,8.6vw,9.4rem);line-height:1;text-shadow:0 2px 40px rgba(6,11,16,.6)}
 .win__line small{display:block;font-family:var(--fa);font-size:clamp(.82rem,1vw,1rem);color:#f0d2a4;margin-bottom:.7em;line-height:1.6;text-align:end;text-shadow:0 1px 10px rgba(6,11,16,.9)}
 .win__note{position:absolute;bottom:10svh;inset-inline-start:5vw;max-width:15.5rem}
@@ -110,7 +110,7 @@
 
 @media (max-width:899px){
  .win{--port:min(46svh,82vw)} .win__wall,.win__shade{top:46svh} .win__shade{top:0}
- .win__mast{top:7svh;inset-inline-start:1rem;font-size:clamp(5rem,29vw,9rem)} .win__line{bottom:20svh;inset-inline-end:1.25rem;font-size:clamp(2.9rem,14.5vw,5rem)} .win__note{bottom:4svh;inset-inline-start:1.25rem;max-width:11.5rem} .win__desc{font-size:.88rem} .win__note .rule{margin:.6rem 0} .win__issue{font-size:.8rem} .win__go{inset-inline-end:1.25rem;bottom:4svh;font-size:.76rem;max-width:9.5rem} .win__credit{display:none}
+ .win__mast{top:7svh;inset-inline-start:1rem;font-size:clamp(4.4rem,23vw,7rem)} .win__line{bottom:20svh;inset-inline-end:1.25rem;font-size:clamp(2.9rem,14.5vw,5rem)} .win__note{bottom:4svh;inset-inline-start:1.25rem;max-width:11.5rem} .win__desc{font-size:.88rem} .win__note .rule{margin:.6rem 0} .win__issue{font-size:.8rem} .win__go{inset-inline-end:1.25rem;bottom:4svh;font-size:.76rem;max-width:9.5rem} .win__credit{display:none}
  .js-story .win{height:420vh} .js-story .deep__h{inset-inline-start:1.25rem;top:9svh;max-width:11ch} .js-story .deep__now{inset-inline-start:1.25rem;bottom:13svh} .js-story .deep__list{inset-inline-end:1.25rem;inset-block:10svh 34svh;width:58vw} .js-story .deep__src{inset-inline:1.25rem;font-size:.72rem} .js-story .deep__spot{display:none}
  .toc__in,.ed__in,.desk__in,.letter__in,.shelf__in{grid-template-columns:minmax(0,1fr)} .toc__head{position:static}
  .js-story .globe__ghost{top:auto;bottom:calc(100svh - 9.6rem);padding-inline:1.25rem;font-size:2.4rem;max-width:none} .globe__ghost small{margin-bottom:.2rem;font-size:.8rem} .js-story .globe__cards{inset-inline:1.25rem;width:auto;top:61svh} .js-story .gcard__d{font-size:.92rem;line-height:1.85;margin:.6rem 0} .globe__src{inset-inline-end:1.25rem}

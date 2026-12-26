@@ -3,9 +3,18 @@
     department's colour — never a stock picture standing in for a place it is not. -#}
 {% macro short(s) %}{{ s.title.split(' ·')[0].split(' (')[0] }}{% endmacro %}
 
+{#- The picture of a story at the size it is shown: photograph, or locator map, or nothing. -#}
+{% macro pic(s, sizes='30vw', eager=False) -%}
+{% if s.image -%}
+<figure class="ph"><img src="{{ s.image.src }}"{% if s.image.real %} srcset="{{ s.image.small }} 800w, {{ s.image.src }} {{ s.image.w }}w" sizes="{{ sizes }}" width="{{ s.image.w }}" height="{{ s.image.h }}" style="object-position:{{ s.image.pos }}"{% else %} width="1600" height="900"{% endif %} alt="{{ s.image.alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async"></figure>
+{%- elif s.map -%}
+<div class="ph ph--map" aria-hidden="true"><img src="{{ s.map }}" alt="" loading="lazy" decoding="async" width="800" height="600">{% if s.map_name %}<p class="map__n">{{ s.map_name }}</p>{% endif %}</div>
+{%- endif %}
+{%- endmacro %}
+
 {% macro visual(s) -%}
 {% if s.image -%}
-<figure class="sc__img"><img src="{{ s.image.src }}" alt="{{ s.image.alt }}" loading="lazy" decoding="async" width="1600" height="900"></figure>
+<figure class="sc__img"><img src="{{ s.image.small or s.image.src }}" alt="{{ s.image.alt }}" loading="lazy" decoding="async" width="{{ s.image.w or 1600 }}" height="{{ s.image.h or 900 }}"{% if s.image.pos %} style="object-position:{{ s.image.pos }}"{% endif %}></figure>
 {%- elif s.map -%}
 <div class="sc__img map" aria-hidden="true"><img src="{{ s.map }}" alt="" loading="lazy" decoding="async" width="800" height="600">{% set n = s.map_name or (short(s) if s.kind == 'guide') %}{% if n %}<p class="map__n">{{ n }}</p>{% endif %}</div>
 {%- else -%}

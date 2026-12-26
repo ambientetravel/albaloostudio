@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_story.html" as S with context %}
 {% block title %}{{ article.title }} · {{ site.brand.fa }}{% endblock %}
 {% block description %}{{ article.summary }}{% endblock %}
 {% block bodyclass %}page longform{% endblock %}
@@ -8,21 +9,14 @@
 
 <article class="lf{% if film %} lf--film{% endif %}">
   {% if film %}{% include "_film.html" %}{% else %}
-  <header class="lf__open{% if not article.hero %} {{ "lf__open--map" if story.map else "lf__open--plain" }}{% endif %}">
-    {% if article.hero %}
-    <div class="lf__media" data-hero>
-      <img src="/{{ article.hero }}" alt="{{ article.hero_alt|default(article.title, true) }}" fetchpriority="high" decoding="async">
-    </div>
-    {% endif %}
-    {% if not article.hero and story.map %}<div class="map" aria-hidden="true"><img src="{{ story.map }}" alt="" width="800" height="600">{% if story.map_name %}<p class="map__n">{{ story.map_name }}</p>{% endif %}</div>{% endif %}
-    <div class="lf__openin wrap">
-      <p class="kicker"><a href="/{{ article.section }}/">{{ article.section_label }}</a>{% if article.kicker %} · {{ article.kicker }}{% endif %}{% if in_issue %} · <a href="/">{{ issue.label }}</a>{% endif %}</p>
-      <h1 class="display lf__title">{{ article.title }}</h1>
-      <p class="lf__lede">{{ article.summary }}</p>
-      <p class="lf__by">{{ article.byline }}{% if story.minutes %} · {{ story.minutes|fa }} دقیقه خواندن{% endif %} · {% with d=article.date, compact=True %}{% include "_date.html" %}{% endwith %}</p>
-      {% if article.hero_credit %}<p class="lf__credit">{{ article.hero_credit }}</p>{% endif %}
-    </div>
-    {% if article.hero %}<div class="lf__scroll" aria-hidden="true"><span></span></div>{% endif %}
+  <header class="ax{% if not (story.image or story.map) %} ax--plain{% endif %}"><div class="wrap ax__in">
+    <p class="kicker"><a href="/{{ article.section }}/">{{ article.section_label }}</a>{% if article.kicker and article.kicker != article.section_label %} · {{ article.kicker }}{% endif %}</p>
+    <h1 class="ax__t">{{ article.title }}</h1>
+    <p class="ax__d">{{ article.summary }}</p>
+    <p class="ax__by"><span>{{ article.byline }}</span>{% if story.minutes %}<span>{{ story.minutes|fa }} دقیقه خواندن</span>{% endif %}{% with d=article.date, compact=True %}{% include "_date.html" %}{% endwith %}</p>
+  </div>
+  {% if story.image %}<figure class="ax__fig"><img src="{{ story.image.src }}"{% if story.image.real %} srcset="{{ story.image.small }} 800w, {{ story.image.src }} {{ story.image.w }}w" sizes="(max-width:1300px) 100vw, 1240px" width="{{ story.image.w }}" height="{{ story.image.h }}" style="object-position:{{ story.image.pos }}"{% else %} width="1600" height="900"{% endif %} alt="{{ story.image.alt }}" fetchpriority="high" decoding="async"><figcaption>{% if story.image.caption %}<span>{{ story.image.caption }}</span> {% endif %}<small>{{ story.image.credit_html or story.image.credit }}</small></figcaption></figure>
+  {% elif story.map %}<div class="ax__fig ax__fig--map map" aria-hidden="true"><img src="{{ story.map }}" alt="" width="800" height="600">{% if story.map_name %}<p class="map__n">{{ story.map_name }}</p>{% endif %}</div>{% endif %}
   </header>
   {% endif %}
 
@@ -35,7 +29,7 @@
     {% include "_share.html" %}
     <aside class="lf__letter" aria-label="نامهٔ پنجشنبه">
       <p class="lf__letter-t">نامهٔ پنجشنبهٔ دریانامه</p>
-      <p class="lf__letter-d">هر هفته یک نوشته، خبرهای هفته و یک نکتهٔ ویزا. رایگان.</p>
+      <p class="lf__letter-d">هر هفته یک نوشته و خبرهای هفته. رایگان.</p>
       {% include "_letter-form.html" %}
     </aside>
     {% if next_in_issue %}
@@ -46,8 +40,8 @@
     </a>
     {% endif %}
     <p class="lf__back">{% if in_issue %}<a class="more" href="/">فهرست {{ issue.label }}</a>{% endif %}<a class="more" href="/journal/">آرشیو</a></p>
-    <p class="tiny">{{ site.editorial_policy }}</p>
   </footer>
 </article>
+{% if near %}<section class="sec sec--sand sec--near" aria-labelledby="nearh"><div class="wrap"><h2 class="shelfs__h" id="nearh">بیشتر بخوانید</h2><div class="sgrid sgrid--rest">{% for x in near %}{{ S.card(x, 'std', loop.index0 % 3) }}{% endfor %}</div></div></section>{% endif %}
 {% endblock %}
 {% block scripts %}{% if film %}<script src="/js/story.js?v={{ v }}" defer></script>{% endif %}{% endblock %}

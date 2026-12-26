@@ -50,7 +50,6 @@ Every collection is one file in `content/`. Add an object, rebuild, deploy.
 | glossary.json      | واژه‌نامه                      | term, def                                                       |
 | articles/*.md      | مجله                           | front matter: title, date, kicker, summary                      |
 | news/*.md          | اخبار                          | front matter: title, date, category, summary, **source**        |
-| offers.json        | پیشنهادها (manual part)        | see below                                                       |
 
 Item shape (all collections):
 
@@ -64,19 +63,26 @@ Item shape (all collections):
 no known credit does not go up. `offline: true` adds the "ذخیره برای خواندن روی کشتی" button (ports have it).
 New collection: add a row to `content/collections.json` and a file with the same slug; nav is in `site.json`.
 
-## Offers, prices, itineraries
+## The front page, the photographs, the film (changed 26 Dec 2026)
 
-Two sources, merged at build and refreshed in the browser:
+The owner's note: "more like a magazine and online articles about sea and cruise and river cruises, not like
+travel agency and cruise seller websites". So:
 
-1. The live sailing feed `https://boutimar.ir/api/cruises.php` (same feed cruise24 builds from). Fields used:
-   line, ship, region, nights, ports, dates, priceFrom, currency. Visa per sailing is computed from its real
-   ports with `cruise24-ir/_visa.py`, the shared classifier. Build-time fetch is attempted; if the feed is
-   unreachable the section says so and `static/js/offers.js` retries in the browser. It was unreachable from
-   the build sandbox on 6 Sep 2026 (egress policy), so the committed `public/` has zero feed offers.
-2. `content/offers.json` → `manual`: hand-entered offers. Each needs `verified_on`; without it the entry is
-   ignored, on purpose.
-
-Booking links go to cruise24.ir (`site.json` → `feed.book_url`) and are labelled «آگهی».
+- **No prices, no sailings.** `/offers/`, `content/offers.json`, `static/js/offers.js` and the live feed are gone.
+  The house partners are one labelled «آگهی» line in the footer. `/visa/` stays, as reference, out of the menu.
+- **Front page** = `templates/front.html` + `static/css/front.css`. What leads is `content/issue.json` → `front`
+  (`lead`, `side`); every other row fills itself from its section, and no story appears twice.
+  `note` is the short "about this magazine" box.
+- **River cruise** (`/river-cruise/`) is a section like the others: put `section: river-cruise` in an article.
+- **The porthole film, the dive and the globe** moved to `/deep/` (`templates/deep.html`, `home.css`, `sea.js`,
+  `globe.js`, `home.js`). The front page links to it and loads none of it.
+- **Photographs**: `photos.json` maps a page (`journal/<slug>`, `ports/<slug>`, `atlas/<slug>`, …) to a file on
+  Wikimedia Commons. `python3 tools/photo.py` fetches the file and copies photographer and licence from its own
+  page; only public domain, CC0, CC BY and CC BY-SA are accepted. Inside an article write `![](photo:NAME)` with an
+  `inline/NAME` entry. Credits print under the picture and on `/credits/`. An entry with no photographer or licence
+  is not shown, and `--check` fails.
+- A photo of your own: put `NAME.webp` (1600 px) and `NAME-800.webp` in `static/img/ph/` and write the entry by hand
+  with `file`, `w`, `h`, `alt`, `artist`, `license`, `page`.
 
 ## The news desk
 

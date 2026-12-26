@@ -5,7 +5,7 @@
 <article class="detail" data-offline="{{ 'yes' if item.offline else 'no' }}">
   <header class="ghead">
     {% set short = item.title.split(' ·')[0].split(' (')[0] %}
-    <div class="ghead__two{% if not (story.map or (item.image and item.image.src)) %} ghead__two--solo{% endif %}">
+    <div class="ghead__two{% if not (story.map or story.image) %} ghead__two--solo{% endif %}">
     <div class="ghead__in">
       <p class="kicker"><a href="/{{ coll.slug }}/">{{ coll.title }}</a>{% if item.kicker %} · {{ item.kicker }}{% endif %}</p>
       <h1 class="display ghead__t">{{ item.title }}</h1>
@@ -14,7 +14,7 @@
       <p class="byline">تحریریهٔ دریانامه{% if story.minutes %} · {{ story.minutes|fa }} دقیقه خواندن{% else %} · راهنمای کوتاه{% endif %}</p>
       {% if item.offline %}<button class="btn btn--ghost btn--sm" data-save-offline>ذخیره برای خواندن روی کشتی</button>{% endif %}
     </div>
-    {% if item.image and item.image.src %}<figure class="ghead__photo"><img src="{{ item.image.src }}" alt="{{ item.image.alt or item.title }}">{% if item.image.credit %}<figcaption>عکس: {{ item.image.credit }}</figcaption>{% endif %}</figure>
+    {% if story.image %}<figure class="ghead__photo"><img src="{{ story.image.src }}"{% if story.image.real %} srcset="{{ story.image.small }} 800w, {{ story.image.src }} {{ story.image.w }}w" sizes="(max-width:820px) 100vw, 52vw" width="{{ story.image.w }}" height="{{ story.image.h }}" style="object-position:{{ story.image.pos }}"{% endif %} alt="{{ story.image.alt or item.title }}"><figcaption>{{ story.image.credit_html or story.image.credit }}</figcaption></figure>
     {% elif story.map %}<figure class="map"><img src="{{ story.map }}" alt="جای {{ short }} روی نقشه" width="800" height="600" fetchpriority="high"><p class="map__n" aria-hidden="true">{{ short }}</p></figure>{% endif %}
     </div>
   </header>
@@ -29,7 +29,7 @@
     <aside class="facts">
       <h2 class="facts__h">در یک نگاه</h2>
       <dl>{% for k in coll.facts %}{% if item.facts.get(k) %}<div><dt>{{ labels.get(k, k) }}</dt><dd>{{ item.facts[k] }}</dd></div>{% endif %}{% endfor %}</dl>
-      {% if item.facts.visa %}<p class="tiny">وضعیت ویزا طبق قاعدهٔ خانهٔ دریانامه؛ پیش از رزرو با آژانس بررسی کنید. <a href="/visa/">ویزانامه</a></p>{% endif %}
+      {% if item.facts.visa %}<p class="tiny">وضعیت ویزا طبق قاعدهٔ خانهٔ دریانامه؛ پیش از سفر از کنسولگری بپرسید. <a href="/visa/">ویزانامه</a></p>{% endif %}
     </aside>
   </div>
   {% if related %}

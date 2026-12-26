@@ -1,0 +1,204 @@
+{
+ "_comment": "Every photograph in the magazine: which page it opens, its Commons file, photographer and licence. Write title, alt, caption; tools/photo.py fills in the rest. Keys starting inline/ are used inside an article as ![](photo:NAME).",
+ "journal/bandar-haye-naraazi": {
+  "title": "Cruiseship passing Venice.JPG",
+  "alt": "کشتی کروز بزرگی از جلو ونیز می‌گذرد و مردم روی اسکله ایستاده‌اند",
+  "caption": "کشتی ام‌اس‌سی فانتازیا در آب‌های سن‌مارکو، ونیز، بهار ۲۰۱۳؛ هشت سال پیش از ممنوعیت.",
+  "artist": "Wolfgang Moroder",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cruiseship_passing_Venice.JPG",
+  "file": "journal-bandar-haye-naraazi",
+  "w": 1600,
+  "h": 898
+ },
+ "journal/tabestan-e-kam-ab": {
+  "title": "Burg Pfalzgrafenstein 2017.jpg",
+  "alt": "قلعهٔ سفید فالتس‌گرافنشتاین میان راین و سنگ‌های پیدای کف رود",
+  "caption": "قلعهٔ فالتس‌گرافنشتاین در کائوب، در کم‌آبیِ ۲۰۱۷.",
+  "artist": "Jörg Braukmann",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Burg_Pfalzgrafenstein_2017.jpg",
+  "file": "journal-tabestan-e-kam-ab",
+  "w": 1600,
+  "h": 1152
+ },
+ "inline/kaub-gauge": {
+  "title": "PegelKaubRhein.JPG",
+  "alt": "برجک کوچک سنجهٔ آب در کائوب، کنار راین",
+  "caption": "سنجهٔ آب کائوب. عددش را ناخداها از بازل تا روتردام می‌خوانند."
+ },
+ "journal/mary-tharp": {
+  "title": "(Manuscript painting of Heezen-Tharp World ocean floor map by Berann).jpg",
+  "alt": "نقشهٔ نقاشی‌شدهٔ کف اقیانوس‌ها با پشته‌ها و دره‌ها",
+  "caption": "نقشهٔ کف اقیانوس‌های تارپ و هیزن، نقاشی هاینریش بران، ۱۹۷۷. کتابخانهٔ کنگره.",
+  "artist": "Heinrich C. Berann, Bruce C. Heezen, Marie Tharp"
+ },
+ "inline/tharp-kane": {
+  "title": "Don Blomquist and Marie Tharp at drafting table.jpg",
+  "alt": "ماری تارپ و همکارش سر میز نقشه‌کشی زیر عرشهٔ کشتی",
+  "caption": "۱۹۶۸، زیر عرشهٔ کشتی کِین: ماری تارپ بالاخره روی دریا.",
+  "artist": "AIP Emilio Segrè Visual Archives, USNS Kane Collection"
+ },
+ "journal/darya-yani-rud": {
+  "title": "Afghanistan seen from Tajikistan (28955648697).jpg",
+  "alt": "رود پنج میان کوه‌های تاجیکستان و افغانستان",
+  "caption": "رود پنج، سرشاخهٔ آمودریا، میان تاجیکستان و افغانستان؛ ۲۰۱۸.",
+  "artist": "Ninara"
+ },
+ "journal/avalin-safar-1891": {
+  "title": "Prinzessin Victoria Luise LOC det.4a15439.jpg",
+  "alt": "عکس سیاه‌وسفید کشتی پرنتسسین ویکتوریا لوئیزه با پرچم‌های آذین",
+  "caption": "پرنتسسین ویکتوریا لوئیزه، نخستین کشتی‌ای که از پایه برای کروز ساخته شد."
+ },
+ "journal/pol-va-kashti": {
+  "title": "River cruise ships on the Danube in Budapest.jpg",
+  "alt": "کشتی‌های دراز و کم‌ارتفاع رودخانه‌ای در کنارهٔ دانوب، بوداپست",
+  "caption": "کشتی‌های رودخانه‌ای کنار هم در بوداپست."
+ },
+ "inline/altmuhl": {
+  "title": "Panorama altmuehltal6.jpg",
+  "alt": "درهٔ سبز آلتمول و کانال راین‌ماین‌دانوب در میان آن",
+  "caption": "کانال راین‌ماین‌دانوب در درهٔ آلتمول، باواریا."
+ },
+ "journal/bist-ruz-ta-aswan": {
+  "title": "Aswan Nile 6b.jpg",
+  "alt": "کشتی بخار چوبی سودان روی نیل، اسوان",
+  "caption": "کشتی بخار سودان در اسوان، ۲۰۱۰."
+ },
+ "inline/cook-dahabeah": {
+  "title": "\"One of the dahabeahs of Thomas Cook & Son, (Egypt) Ltd.\".jpg",
+  "alt": "عکس قدیمی یک دهبیه با بادبان بسته روی نیل",
+  "caption": "یکی از دهبیه‌های شرکت توماس کوک و پسر. موزهٔ بروکلین.",
+  "artist": "R. M. Junghaendel"
+ },
+ "journal/panj-oqyanus": {
+  "title": "Waves in pacifica 1.jpg",
+  "alt": "موجی که در اقیانوس آرام می‌شکند",
+  "caption": "موج اقیانوس آرام در پاسیفیکا، کالیفرنیا."
+ },
+ "journal/do-qotb": {
+  "title": "Walruses on ice floes.jpg",
+  "alt": "چند شیرماهی روی تکه‌های یخ شناور",
+  "caption": "شیرماهی‌ها روی یخ شناور، اقیانوس منجمد شمالی."
+ },
+ "journal/khalij-fars-kamoq": {
+  "title": "Strait of Hormuz (MODIS 2020-12-04).jpg",
+  "alt": "تصویر ماهواره‌ای خلیج فارس، تنگهٔ هرمز و دریای عمان",
+  "caption": "تنگهٔ هرمز میان خلیج فارس و دریای عمان، از ماهوارهٔ ناسا، ۲ دسامبر ۲۰۲۰.",
+  "artist": "MODIS Land Rapid Response Team, NASA GSFC"
+ },
+ "journal/karun-arvand": {
+  "title": "20210106 162208 HDR.jpg",
+  "alt": "پل سفید اهواز روی کارون هنگام غروب",
+  "caption": "پل سفید اهواز روی کارون، دی ۱۳۹۹."
+ },
+ "journal/amudarya-aral": {
+  "title": "Moynaq, Aral Sea (6226807306).jpg",
+  "alt": "کشتی‌های زنگ‌زده روی شن در مویناق",
+  "caption": "گورستان کشتی‌ها در مویناق، جایی که زمانی کف دریاچهٔ آرال بود؛ ۲۰۰۸."
+ },
+ "journal/istanbul-az-eskele-ta-kabin": {
+  "title": "Galataport 2026.jpg",
+  "alt": "گالاتاپورت و خط ساحل استانبول از روی بسفر",
+  "caption": "گالاتاپورت از روی بسفر، اوت ۲۰۲۶."
+ },
+ "journal/kusadasi-bandar-shahr": {
+  "title": "Gemiler - panoramio.jpg",
+  "alt": "کشتی‌های کروز در بندر کوش‌آداسی، از بالای تپه",
+  "caption": "کشتی‌ها در بندر کوش‌آداسی.",
+  "artist": "Sadık Yurtman"
+ },
+ "journal/dubai-zemestan": {
+  "title": "Dubai skyline unsplash.jpg",
+  "alt": "آسمان‌خراش‌های دبی",
+  "caption": "دبی."
+ },
+ "journal/avalin-cruise-visa": {
+  "title": "Passport stamps 18-19.jpg",
+  "alt": "دو صفحهٔ گذرنامه پر از مُهر ورود و خروج",
+  "caption": "مُهرهای ورود و خروج در یک گذرنامه."
+ },
+ "journal/chera-daryanameh": {
+  "title": "Kuşadası Marina 02.jpg",
+  "alt": "بندر کوش‌آداسی پس از غروب",
+  "caption": "کوش‌آداسی، جایی که این مجله نوشته می‌شود؛ بهمن ۱۳۹۴."
+ },
+ "atlas/persian-gulf": {
+  "title": "PersianGulf vue satellite du golfe persique.jpg",
+  "alt": "تصویر ماهواره‌ای خلیج فارس"
+ },
+ "atlas/pacific": {
+  "title": "Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench, 23 January 1960 (NH 96797).jpg",
+  "alt": "زیردریایی پژوهشی تریسته و یک ناو، بالای گودال ماریانا، ژانویهٔ ۱۹۶۰"
+ },
+ "atlas/arctic": {
+  "title": "Arctic ice.jpg",
+  "alt": "یخ شکستهٔ اقیانوس منجمد شمالی زیر نور کم"
+ },
+ "atlas/antarctica": {
+  "title": "M S Expedition in Pléneau Bay, Antarctica (6059331464).jpg",
+  "alt": "کشتی سرخ کوچکی جلو یخچال‌های جنوبگان",
+  "artist": "Liam Quinn"
+ },
+ "atlas/southern": {
+  "title": "Iceberg-ant-viii3-05 hg.jpg",
+  "alt": "کوه یخ در اقیانوس جنوبی"
+ },
+ "atlas/amu-darya": {
+  "title": "Amu Darya River near the border Uzbekistan 01.jpg",
+  "alt": "آمودریا نزدیک مرز ازبکستان"
+ },
+ "atlas/nile": {
+  "title": "Dahabeah R04.jpg",
+  "alt": "کشتی چرخ‌پره‌ای روی نیل"
+ },
+ "rivers/nile": {
+  "title": "Dahabeah on the Nile.jpg",
+  "alt": "عکس قدیمی یک دهبیه کنار ساحل نیل",
+  "artist": "Alexine Tinne"
+ },
+ "rivers/danube": {
+  "title": "Danube near Iron Gate 2006.JPG",
+  "alt": "دانوب میان دیواره‌های دروازهٔ آهنین"
+ },
+ "rivers/rhine": {
+  "title": "Kaub, Castle Gutenfels, Castle Pfalzgrafenstein - 2.jpg",
+  "alt": "راین، تاکستان‌ها و قلعه‌ها در کائوب"
+ },
+ "river-ports/budapest": {
+  "title": "20190503 Hungarian Parliament Building 1814 2263 DxO.jpg",
+  "alt": "ساختمان پارلمان مجارستان کنار دانوب"
+ },
+ "ports/kusadasi": {
+  "title": "Kuşadası Marina 02.jpg",
+  "alt": "بندر کوش‌آداسی پس از غروب",
+  "file": "journal-chera-daryanameh",
+  "same": "journal/chera-daryanameh"
+ },
+ "ports/istanbul-galataport": {
+  "title": "Galataport 2026.jpg",
+  "alt": "گالاتاپورت از روی بسفر",
+  "file": "journal-istanbul-az-eskele-ta-kabin",
+  "same": "journal/istanbul-az-eskele-ta-kabin"
+ },
+ "ports/dubai": {
+  "title": "Dubai skyline unsplash.jpg",
+  "alt": "آسمان‌خراش‌های دبی",
+  "file": "journal-dubai-zemestan",
+  "same": "journal/dubai-zemestan"
+ },
+ "ports/santorini": {
+  "title": "Santorini cruise ships in caldera.jpg",
+  "alt": "کشتی‌های کروز در دهانهٔ آتشفشان سانتورینی"
+ },
+ "unesco/ephesus": {
+  "title": "Celcius library.jpg",
+  "alt": "نمای کتابخانهٔ سلسوس در افسوس"
+ },
+ "landmarks/celsus-library": {
+  "title": "Biblioteca de Celso - 02.jpg",
+  "alt": "کتابخانهٔ سلسوس، افسوس"
+ }
+}

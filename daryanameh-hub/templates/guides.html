@@ -3,12 +3,12 @@
 {% block description %}کتابخانهٔ مرجع دریانامه: بندرها، کشتی‌ها، خطوط، رودخانه‌ها، میراث جهانی، ویزا و واژه‌ها.{% endblock %}
 {% block content %}
 <header class="dhead"><div class="wrap">
-  <p class="kicker"><a href="/journal/">مجلهٔ دریانامه</a> · مرجع</p>
-  <h1 class="dhead__t">کتابخانهٔ راهنما</h1>
+  <p class="kicker">مرجع</p>
+  <h1 class="dhead__t">کتابخانه</h1>
   <p class="lede">مدخل‌های مرجع دریانامه: آب‌ها، بندرها، کشتی‌ها، رودخانه‌ها. بعضی هنوز فقط چند رقم‌اند و کم‌کم نوشته می‌شوند.</p>
 </div></header>
 <section class="sec sec--tight"><div class="wrap">
-  {% for d in depts %}{% set gs = guides|selectattr('dept','equalto',d.slug)|list %}{% if gs %}
+  {% for d in depts %}{% set gs = guides|selectattr('dept','equalto',d.slug)|rejectattr('slug','in',['hotels','excursions','gatherings'])|list %}{% if gs %}
   <div class="gsec"><h2 class="gsec__h">{{ d.label }}</h2>
     <div class="library__list">{% for g in gs %}<a class="lib" href="/{{ g.slug }}/"><span class="lib__t">{{ g.title }}</span><span class="lib__n">{% if g.full %}{{ g.full|fa }} راهنما{% endif %}{% if g.full and g.n > g.full %}، {% endif %}{% if g.n > g.full %}{{ (g.n - g.full)|fa }} یادداشت کوتاه{% endif %}</span></a>{% endfor %}</div></div>
   {% endif %}{% endfor %}
@@ -16,7 +16,6 @@
     <div class="library__list">
       <a class="lib" href="/visa/"><span class="lib__t">ویزانامه</span><span class="lib__n">قاعدهٔ ویزا، بندر به بندر</span></a>
       <a class="lib" href="/glossary/"><span class="lib__t">واژه‌نامهٔ کروز</span><span class="lib__n">اصطلاح‌ها به فارسی</span></a>
-      <a class="lib" href="/offers/"><span class="lib__t">پیشنهادهای همراهان <span class="tag">آگهی</span></span><span class="lib__n">از همراهان تجاری</span></a>
     </div></div>
 </div></section>
 {% endblock %}
