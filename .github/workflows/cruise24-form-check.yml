@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # Playwright's greenlet has no wheel for the runner's own (3.14); the checks below need 3.12 or newer.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
       - name: Check the live form path
         env:
           LEADS_SIGNING_SECRET: ${{ secrets.LEADS_SIGNING_SECRET }}
@@ -98,7 +102,7 @@ jobs:
           if os.environ.get("SUBMIT_TEST") == "true":
               print("\n## 4. Test submission")
               form = urllib.parse.urlencode({"name": "PIPELINE TEST", "email": "pipeline-test@cruise24.me",
-                  "pax": "2", "where": "test", "when": "test", "notes": "Automated form check. Ignore.",
+                  "pax": "2", "where": "test", "when": "test", "notes": "Automated form check. Ignore.", "phone": "+00 000 TEST",
                   "page": "/embed/enquiry.html", "partner": "pipeline-test"}).encode()
               st, body = get("/api/enquiry.php", {"Content-Type": "application/x-www-form-urlencoded",
                   "Accept": "application/json"}, method="POST", data=form)
@@ -107,11 +111,14 @@ jobs:
               print(f"leads.php total after: {j2.get('total')} (before: {j.get('total')})")
               mine = [l for l in j2.get("leads", []) if l.get("partner_id") == "pipeline-test"]
               print(f"stored with partner_id=pipeline-test: {len(mine)} (0 = enquiry.php on the server is the old one)")
+              kept = any("+00 000 TEST" in (l.get("message") or "") for l in mine)
+              print(f"phone number stored with the enquiry: {kept}")
+              if not kept: raise SystemExit("the phone field is on the page but the server drops it")
           PY
       - name: Real-browser form test
         if: inputs.browser_test
         run: |
-          pip install -q playwright==1.48.0 && python3 -m playwright install --with-deps chromium >/dev/null
+          pip install -q playwright==1.49.1 && python3 -m playwright install --with-deps chromium >/dev/null
           python3 - <<'PY'
           from playwright.sync_api import sync_playwright
           with sync_playwright() as p:
@@ -123,7 +130,7 @@ jobs:
                   pg.on("pageerror", lambda e: errors.append(str(e)))
                   pg.on("console", lambda m: m.type == "error" and errors.append(m.text))
                   pg.goto("https://cruise24.me" + page_path, wait_until="load", timeout=60000)
-                  f = pg.locator("form[data-enquiry]").first
+                  f = pg.locator("form[data-enquiry], form#f").first
                   f.locator("[name=name]").fill("PIPELINE TEST (browser)")
                   f.locator("[name=email]").fill("pipeline-test@cruise24.me")
                   f.locator("[name=notes]").fill("Automated browser check. Ignore.")

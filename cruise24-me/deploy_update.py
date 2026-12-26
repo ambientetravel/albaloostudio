@@ -18,8 +18,10 @@ snippet GoDaddy appends to every page it serves); a file whose built hash matche
 anything else is fetched from cruise24.me and compared. So after a manual upload the next run
 notices by itself, and the very first run reads the whole site once to fill the record.
 
-Scope: what the build generates and the media it uses. Never .htaccess or PHP: Apache does
-not serve those as files, so they cannot be read back, and they change by hand, not by a sync.
+Scope: what the build generates and the media it uses. Never .htaccess or api/config.php: they
+change by hand. The two form scripts (SCRIPTS) cannot be read back over the web, so --ssh compares
+their checksum on the server instead. Until 26 Dec 2026 they were left out altogether, and a new
+"phone" field went live in front of a script that threw the number away.
 
 Sailing pages the build no longer makes (every departure sailed, or the line dropped it)
 are MOVED on the server to ~/retired/<date>/, never deleted.
@@ -181,6 +183,38 @@ def ssh(target: str, key: str, command: str, stdin: bytes | None = None) -> None
                     "-o", "ConnectTimeout=20", target, command], input=stdin, check=True)
 
 
+SCRIPTS = ("api/enquiry.php", "api/leads.php")
+
+
+def ship_scripts(target: str, key: str, today: str) -> bool:
+    """Bring the form scripts on the server level with the repository. The old file is copied to
+    ~/retired/<date>/replaced/, the new one is syntax-checked outside public_html, then moved into
+    place in one step, so a visitor never meets half a script. True when both match."""
+    def remote() -> dict[str, str]:
+        r = subprocess.run(["ssh", "-i", key, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+                            "-o", f"UserKnownHostsFile={pinned_known_hosts(target)}", "-o", "ConnectTimeout=20",
+                            target, f"cd {DOCROOT} && sha256sum -- {' '.join(SCRIPTS)} 2>/dev/null; true"],
+                           capture_output=True, text=True, check=True)
+        return {l.split()[1]: l.split()[0] for l in r.stdout.splitlines() if len(l.split()) == 2}
+
+    want = {r: sha((HERE / r).read_bytes()) for r in SCRIPTS}
+    have = remote()
+    stale = [r for r in SCRIPTS if have.get(r) != want[r]]
+    keep, stage = f"retired/{today}/replaced/api", ".cruise24-stage"
+    for r in stale:
+        name = r.rsplit("/", 1)[-1]
+        ssh(target, key,
+            f"set -e; mkdir -p {keep} {stage}; cat > {stage}/{name}; "
+            f"if command -v php >/dev/null; then php -l {stage}/{name} >/dev/null; fi; "
+            f"if [ -f {DOCROOT}/{r} ]; then cp -p {DOCROOT}/{r} {keep}/{name}.$(date +%H%M%S); fi; "
+            f"chmod 644 {stage}/{name}; mv -f {stage}/{name} {DOCROOT}/{r}", (HERE / r).read_bytes())
+    after = remote() if stale else have
+    good = [r for r in SCRIPTS if after.get(r) == want[r]]
+    print(f"form scripts: {len(stale)} replaced, {len(good)}/{len(SCRIPTS)} match the repository"
+          + (f"; the old ones are in ~/{keep}/" if stale else ""))
+    return len(good) == len(SCRIPTS)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ssh", action="store_true", help="upload the changed files and confirm them live")
@@ -235,11 +269,15 @@ def main() -> int:
                + "".join(f"  {r}\n" for r in retire) if retire else ""), encoding="utf-8")
         print(f"wrote {zpath.relative_to(HERE)}")
 
-    if args.ssh and (changed or retire):
+    scripts_ok = True
+    if args.ssh:
         key = os.environ.get("CRUISE24_SSH_KEY_FILE", "")
         target = os.environ.get("CRUISE24_SSH_TARGET", "ekrd2r2976p9@92.205.251.216")
         if not key:
             print("--ssh: CRUISE24_SSH_KEY_FILE is not set"); return 1
+        # Before the pages: a form field must never go live ahead of the script that stores it.
+        scripts_ok = ship_scripts(target, key, today)
+    if args.ssh and (changed or retire):
         if foreign:
             dest = f"retired/{today}/replaced"
             ssh(target, key, f"mkdir -p {dest} && cd {DOCROOT} && tar cf - -- "
@@ -276,10 +314,10 @@ def main() -> int:
         if bad:
             print("NOT live after upload: " + ", ".join(bad[:10]))
             return 1
-        return 0
+        return 0 if scripts_ok else 1
 
     save_manifest(known)
-    return 0
+    return 0 if scripts_ok else 1
 
 
 if __name__ == "__main__":
