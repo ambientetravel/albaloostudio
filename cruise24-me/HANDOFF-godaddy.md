@@ -606,7 +606,8 @@ Their report, not re-checked here:
   - the only brand word in the file is the iframe URL inside the HTML comment, which visitors do not see.
 - **Keep:** `embed/` stays out of the sitemap and the nav. Never add a frame-blocking header for that path.
 - **Deploy:**
-  - `enquiry.php` is PHP, so it is a manual upload (`deploy_update.py` never ships PHP).
+  - Since 26 Dec 2026 `deploy_update.py --ssh` ships `api/enquiry.php` and `api/leads.php` too (backup, syntax check,
+    checksum). `api/config.php` and `.htaccess` stay manual. Before that the new phone field was live but not stored.
   - `embed/enquiry.html` ships with the nightly update once `CRUISE24_SSH_KEY` is set, or by hand.
   - After deploy, run `cruise24-form-check.yml` with submit_test and browser_test.
 

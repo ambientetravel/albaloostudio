@@ -30,6 +30,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # Playwright's greenlet has no wheel for the runner's own (newer) Python.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
       - name: Check the live form path
         env:
           LEADS_SIGNING_SECRET: ${{ secrets.LEADS_SIGNING_SECRET }}
@@ -98,7 +102,7 @@ jobs:
           if os.environ.get("SUBMIT_TEST") == "true":
               print("\n## 4. Test submission")
               form = urllib.parse.urlencode({"name": "PIPELINE TEST", "email": "pipeline-test@cruise24.me",
-                  "pax": "2", "where": "test", "when": "test", "notes": "Automated form check. Ignore.",
+                  "pax": "2", "where": "test", "when": "test", "notes": "Automated form check. Ignore.", "phone": "+00 000 TEST",
                   "page": "/embed/enquiry.html", "partner": "pipeline-test"}).encode()
               st, body = get("/api/enquiry.php", {"Content-Type": "application/x-www-form-urlencoded",
                   "Accept": "application/json"}, method="POST", data=form)
@@ -107,6 +111,9 @@ jobs:
               print(f"leads.php total after: {j2.get('total')} (before: {j.get('total')})")
               mine = [l for l in j2.get("leads", []) if l.get("partner_id") == "pipeline-test"]
               print(f"stored with partner_id=pipeline-test: {len(mine)} (0 = enquiry.php on the server is the old one)")
+              kept = any("+00 000 TEST" in (l.get("message") or "") for l in mine)
+              print(f"phone number stored with the enquiry: {kept}")
+              if not kept: raise SystemExit("the phone field is on the page but the server drops it")
           PY
       - name: Real-browser form test
         if: inputs.browser_test
