@@ -1,7 +1,7 @@
 {
  "_about": "Variety Cruises sailings read from varietycruises.com cruise pages (the line's own booking data). priceFrom = cheapest cabin category with cabins left, EUR per person, port charges excluded; soldOut when none are left.",
  "source": "Variety Cruises",
- "synced": "2026-12-20",
+ "synced": "2026-12-27",
  "sailings": [
   {
    "id": "VAR-antiquity-to-byzantium-canal-crossing",
@@ -1269,14 +1269,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-26",
-     "code": "CVERHV261226",
-     "ship": "Harmony V",
-     "nights": 7,
-     "priceFrom": 2690,
-     "soldOut": false
-    },
-    {
      "date": "2027-01-02",
      "code": "CVERHV270102",
      "ship": "Harmony V",
@@ -1724,14 +1716,6 @@
    ],
    "departures": [
     {
-     "date": "2026-12-23",
-     "code": "SEY261223D3",
-     "ship": "Pegasus",
-     "nights": 3,
-     "priceFrom": 2380,
-     "soldOut": false
-    },
-    {
      "date": "2026-12-30",
      "code": "SEY261230D3",
      "ship": "Pegasus",
@@ -2126,14 +2110,6 @@
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-26",
-     "code": "SEY261226D5",
-     "ship": "Pegasus",
-     "nights": 4,
-     "priceFrom": 2350,
-     "soldOut": false
-    },
     {
      "date": "2027-01-02",
      "code": "SEY270102D5",
@@ -2545,14 +2521,6 @@
     "Tourism Environmental Sustainability Levy, 25.00 (SCR) per person, per night to be paid on board."
    ],
    "departures": [
-    {
-     "date": "2026-12-26",
-     "code": "SEY261226D7",
-     "ship": "Pegasus",
-     "nights": 7,
-     "priceFrom": 3250,
-     "soldOut": false
-    },
     {
      "date": "2027-01-02",
      "code": "SEY270102D7",
