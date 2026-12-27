@@ -1,6 +1,8 @@
 {
  "_about": "Records to verify against the line before launch. Internal: do not deploy.",
  "checks": {
-  "_unknownPorts": {}
+  "_unknownPorts": {
+   "Townsville": 1
+  }
  }
 }
