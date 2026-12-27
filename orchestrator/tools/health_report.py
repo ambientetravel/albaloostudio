@@ -250,7 +250,7 @@ def build(token: str, bridge_token: str) -> dict:
             if c["seen"] and (c["hours"] is None or c["hours"] > LEADS_SILENT_HOURS):
                 when = "in any recent run" if c["hours"] is None else f"for {c['hours']:.0f} hours"
                 critical.append(f"**Leads have not been read {when}** — {c['missed']} run(s) in a row "
-                                f"failed or were turned away by the site's host. The leads are still "
+                                f"failed, got no answer or were turned away by the site's host. The leads are still "
                                 f"stored on the site.")
             elif c["missed"]:
                 warn.append(f"Closer: the newest {c['missed']} run(s) could not read the leads; the last "
