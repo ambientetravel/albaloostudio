@@ -120,7 +120,7 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Variety Cruises (Sundays)
-        if: env.DRY != 'true' && (inputs.variety || github.event_name == 'schedule')
+        if: env.DRY != 'true'      # whoever starts the run: the heartbeat's dispatch must read it too
         run: |
           set -euo pipefail
           if [ "${{ inputs.variety }}" != "true" ] && [ "$(date -u +%u)" != "7" ]; then
