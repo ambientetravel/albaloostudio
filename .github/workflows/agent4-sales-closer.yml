@@ -178,14 +178,14 @@ jobs:
             python3 agent4_sales_closer_batch.py --leads-url "$U" --out "closed/$HOST" $COMMON && RC=0 || RC=$?
             echo "::endgroup::"
             if [ "$RC" = "75" ]; then
-              echo "::warning title=Leads not read this run::$HOST answered with its host's browser check. The leads stay there for the next run."
+              echo "::warning title=Leads not read this run::$HOST could not be reached, or its host's browser check answered. The leads stay there for the next run."
               echo "challenged=true" >> "$GITHUB_OUTPUT"
             elif [ "$RC" != "0" ]; then FAILED=1; fi
           done
           exit $FAILED
 
       # Read by tools/health_report.py: this step RUNS only when a source's host
-      # turned the run away. One such run is noise; none getting through for hours
+      # turned the run away or did not answer. One such run is noise; none getting through for hours
       # is a broken lead desk, and the health report says so in red.
       - name: Lead source turned this run away
         if: steps.qualify.outputs.challenged == 'true'

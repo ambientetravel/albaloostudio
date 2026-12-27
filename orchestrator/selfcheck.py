@@ -4485,7 +4485,7 @@ _got = _a4b._fetch_leads("https://x/api/leads.php")
 _seq[:] = [_rq.ConnectTimeout("t")] * 3
 try:
     _a4b._fetch_leads("https://x/api/leads.php"); _persist = False
-except _rq.ConnectionError:
+except _a4b.Unreachable:
     _persist = True
 _seq[:] = [_R(401)]; _slept.clear()
 try:
@@ -4493,7 +4493,7 @@ try:
 except _rq.HTTPError:
     _auth = not _slept
 _rq.get, _a4b._sleep = _saved_a4
-ok("Closer: a timeout then a 503 are retried and the leads still load; a lasting outage still fails; a 401 fails at once",
+ok("Closer: a timeout then a 503 are retried and the leads still load; a lasting outage is reported as unreachable; a 401 fails at once",
    _got == [{"id": 1}] and _persist and _auth)
 
 # ── visa gate: the rule stated correctly is not blocked; the lies still are (11 Oct) ──
@@ -5065,6 +5065,16 @@ _rq.get, _a4b._sleep = _saved_a4
 ok("Closer: a browser-check page ends the run at once with its own code and no ack; other non-JSON is still retried",
    _rc == _a4b.EXIT_CHALLENGED == 75 and _left == 2 and not (_cd / "closed" / "manifest.json").exists()
    and _blip == [{"id": 2}])
+def _a4_down(exc):
+    def _boom(*a, **k): _hits.append(1); raise exc
+    _hits = []; _rq.get, _a4b._sleep = _boom, (lambda s: None)
+    try: return _a4b.main(["--leads-url", "https://x/api/leads.php", "--no-llm", "--out", str(_cd / "down")]), len(_hits)
+    finally: _rq.get, _a4b._sleep = _saved_a4
+ok("Closer: a source that never answers ends like a browser check, after every retry; a bad certificate stays red",
+   _a4_down(_rq.exceptions.ConnectTimeout("t")) == (75, 1 + len(_a4b.LEAD_FETCH_RETRY_WAITS))
+   and _a4_down(_rq.exceptions.ReadTimeout("t"))[0] == 75
+   and _a4_down(_rq.exceptions.SSLError("cert")) == (2, 1)
+   and not (_cd / "down" / "manifest.json").exists())
 ok("Closer workflow and health report agree on the marker step and the exit code",
    f"- name: {_hr.TURNED_AWAY_STEP}\n" in _wf4 and 'if [ "$RC" = "75" ]' in _wf4 and "id: qualify" in _wf4)
 

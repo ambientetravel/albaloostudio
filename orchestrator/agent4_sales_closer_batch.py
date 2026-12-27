@@ -225,7 +225,7 @@ def _lead_secret() -> str:
     return "".join(secret.split())
 
 
-EXIT_CHALLENGED = 75          # the host's bot check answered instead of the site
+EXIT_CHALLENGED = 75          # nothing was read this run and nothing is lost: bot check, or no answer
 
 
 class ChallengePage(RuntimeError):
@@ -236,6 +236,16 @@ class ChallengePage(RuntimeError):
     and asking again from the same runner got the same page every time, and this
     code does not try to pass the check. The leads stay on the site (the cursor
     only moves on an ack) and the next run collects them.
+    """
+
+
+class Unreachable(RuntimeError):
+    """No connection to the lead source, on every try of this run.
+
+    Dec 2026: 3 of the last 100 runs timed out like this and the run an hour later read
+    the leads normally. Same outcome as a browser check, so the same quiet ending: the
+    leads stay on the site, and health_report.py says so in red once nobody has read them
+    for LEADS_SILENT_HOURS. A bad certificate is not this: it does not pass by itself.
     """
 
 
@@ -288,9 +298,12 @@ def _fetch_leads(url: str) -> list[dict[str, Any]]:
         headers["X-Albaloo-Ack"] = "1"
         try:
             resp = requests.get(url, headers=headers, timeout=config.WEBHOOK_TIMEOUT_S)
-        except (requests.ConnectionError, requests.Timeout):
+        except requests.exceptions.SSLError:
+            raise                     # a ConnectionError by class, but a fault someone must fix
+        except (requests.ConnectionError, requests.Timeout) as exc:
             if attempt == len(LEAD_FETCH_RETRY_WAITS):
-                raise
+                raise Unreachable(f"{url} did not answer {attempt + 1} tries "
+                                  f"({type(exc).__name__})") from exc
             continue
         if resp.status_code < 500 or attempt == len(LEAD_FETCH_RETRY_WAITS):
             if resp.status_code < 400:
@@ -416,7 +429,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         leads = _read_leads(leads_path) if args.leads else _fetch_leads(args.leads_url)
-    except ChallengePage as exc:
+    except (ChallengePage, Unreachable) as exc:
         log.warning("%s. Nothing was read and nothing is lost: the leads stay on the "
                     "site until a run acknowledges them.", exc)
         return EXIT_CHALLENGED
