@@ -4,6 +4,8 @@ name: Ops heartbeat — keeps the Albaloo Ops app fresh
 # twice between 16:00 and 23:00 UTC on 25 Oct 2026. This is the backup timer.
 # One long job dispatches ops-sync every 15 minutes and Agent 4 (lead pull) every
 # hour, then starts its own successor just before GitHub's 6-hour job limit.
+# Once a day, from 03:17 UTC, it also starts the cruise24.me update: GitHub's own timer
+# started that one 6 to 7 hours late on every one of the five days to 26 Dec 2026.
 # The cron below only restarts the chain if it ever breaks.
 #
 # Public repo: standard runners cost nothing. A sleeping job uses no API quota.
@@ -37,6 +39,15 @@ jobs:
             if [ $((i % 4)) -eq 1 ]; then
               gh workflow run agent4-sales-closer.yml --repo "$REPO" --ref main \
                 && echo "$(date -u +%H:%M) agent 4 dispatched" || echo "$(date -u +%H:%M) agent 4 dispatch failed"
+            fi
+            if [ "$(date -u +%H%M)" -ge 0317 ]; then
+              # any run on main since 03:00 counts, a failed one too: never a retry every 15 minutes
+              ran=$(gh api "repos/$REPO/actions/workflows/cruise24-inventory-sync.yml/runs?branch=main&created=%3E%3D$(date -u +%F)T03:00:00Z&per_page=20" \
+                      --jq '[.workflow_runs[] | select(.event != "pull_request")] | length' || echo unknown)
+              if [ "$ran" = 0 ]; then
+                gh workflow run cruise24-inventory-sync.yml --repo "$REPO" --ref main \
+                  && echo "$(date -u +%H:%M) cruise24 update dispatched" || echo "$(date -u +%H:%M) cruise24 update dispatch failed"
+              fi
             fi
             sleep 900
           done
