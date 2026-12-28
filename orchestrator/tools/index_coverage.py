@@ -288,7 +288,7 @@ def inspect_urls(service, site: config.Site, urls: list[str],
 
 
 def assess(service, site: config.Site, session: requests.Session,
-           *, inspect: int = 0, inspect_all: bool = False,
+           *, inspect: int = 0, inspect_all: bool = False, match: str | None = None,
            service_factory=None) -> dict[str, Any]:
     declared_raw, sitemap_error = fetch_declared(site, session)
     declared = {a1._canon_url(u) for u in declared_raw}
@@ -335,8 +335,12 @@ def assess(service, site: config.Site, session: requests.Session,
         # Every declared page, each with its own impressions/clicks — the per-URL
         # answer to a Search Console "Duplicate, Google chose different
         # canonical" email, whose page list has no API (22 Oct, boutimar.ir).
+        # `match` narrows it to some addresses: a site over the daily limit is read
+        # in parts, on different days (cruise24.me, 2,083 pages, Dec 2026).
+        want = re.compile(match or "")
+        undeclared = [u for u in undeclared if want.search(u)]
         metrics = page_metrics(service, site)
-        canon = sorted(declared)[:QUOTA_PER_RUN]
+        canon = [u for u in sorted(declared) if want.search(u)][:QUOTA_PER_RUN]
         urls = inspectable(canon, declared_raw)
         # Plus every URL Google SHOWED that the sitemap never declared — query-
         # string variants (journey.html?id=…) are where "Google chose a different
@@ -473,12 +477,20 @@ def main(argv: list[str] | None = None) -> int:
                     default=0, help="also read real index status for N URLs per site")
     ap.add_argument("--inspect-all", action="store_true",
                     help="inspect EVERY sitemap URL (with its impressions/clicks); use with --domain")
+    ap.add_argument("--match", help="with --inspect-all: only addresses (host/path) this regex finds")
     ap.add_argument("--out", type=Path)
     # One assessment, both files: the weekly workflow used to run the whole thing
     # twice (md, then json) at ~2m40s a site — 36 min against a 25-min limit, so
     # the 5 and 12 Oct runs were killed before either report was kept.
     ap.add_argument("--json-out", type=Path, help="also write the JSON rows here")
     args = ap.parse_args(argv)
+    if args.match:
+        try:
+            re.compile(args.match)
+        except re.error as exc:
+            ap.error(f"--match is not a valid pattern: {exc}")
+        if not args.inspect_all:
+            ap.error("--match only narrows --inspect-all")
 
     logging.basicConfig(level=logging.INFO,
                         format="%(asctime)s %(levelname)-7s %(name)s | %(message)s",
@@ -495,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:
     for site in sites:
         try:
             rows.append(assess(service, site, session, inspect=args.inspect,
-                               inspect_all=args.inspect_all,
+                               inspect_all=args.inspect_all, match=args.match,
                                service_factory=a1.build_gsc_client))
         except PermissionError as exc:
             log.error("%s — skipped: %s", site.domain, config.redact(str(exc))[:160])

@@ -27,6 +27,11 @@ on:
         required: false
         default: false
         type: boolean
+      match:
+        description: "With inspect_all: only addresses this pattern finds, e.g. /(lines|routes/)"
+        required: false
+        default: ""
+        type: string
       inspect:
         description: "URLs per site to read REAL index status for (0 = off; needs Full user)"
         required: false
@@ -63,6 +68,7 @@ jobs:
       - name: Assess coverage
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          MATCH: ${{ inputs.match }}
         run: |
           set -euo pipefail
           mkdir -p reports
@@ -78,7 +84,7 @@ jobs:
           if [ "${{ inputs.inspect_all }}" = "true" ]; then ARGS="$ARGS --inspect-all"; fi
 
           # ONE pass writes both files (two passes ran ~36 min and hit the limit).
-          python3 tools/index_coverage.py $ARGS --format md \
+          python3 tools/index_coverage.py $ARGS ${MATCH:+--match "$MATCH"} --format md \
             --out "reports/index-coverage-$STAMP.md" --json-out "reports/index-coverage-$STAMP.json"
 
           # The report is the deliverable, so it goes where it is read without a
