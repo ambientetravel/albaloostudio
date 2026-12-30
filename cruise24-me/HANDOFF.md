@@ -20,7 +20,7 @@ folder.
 | File | What | Status |
 |---|---|---|
 | `conditions.html` | Booking conditions, English only (rewritten 28 Sep: no German headings, no notes to the owner on the page). Covers both roles: travel agent for a cruise on its own, Ambiente Tours GmbH as organiser for packages. No gaps left; terms that vary by booking are stated as "in the offer and the confirmation". Decisions taken in the text are listed in `HANDOFF-legal.md`. | Drafted; needs a travel-law read |
-| `assets/logo*.png`, `favicon-*.png`, `og-image.jpg` | The logo Alireza supplied on 27 Sep (kept as `logo-as-supplied.png`, 1080²; corrected master `logo-master.png`), cut into transparent ink and white lockups, a nav mark without the tagline, favicons at 32/180/512 and a 1200×630 Open Graph card. Every page links the icons and the OG image; the home page's JSON-LD carries `logo` and `sameAs` for the Facebook and Instagram pages. | Done |
+| `assets/logo-mark*.png`, `favicon-*.png`, `og-image.jpg` | The logo Alireza supplied on 27 Sep (the tagline versions were removed 30 Dec 2026: they still said "of the Middle East"; recover from git at `b1356f4e`), cut into transparent ink and white lockups, a nav mark without the tagline, favicons at 32/180/512 and a 1200×630 Open Graph card. Every page links the icons and the OG image; the home page's JSON-LD carries `logo` and `sameAs` for the Facebook and Instagram pages. | Done |
 | `imprint.html`, `privacy.html` | Imprint (§ 5 DDG / § 18 MStV) and GDPR Art. 13 notice, English only since 28 Sep. Missing company facts show as short highlighted labels: 9 on the imprint, 4 on the privacy page, all listed in `HANDOFF-legal.md`. The privacy page now says all media, fonts and scripts are self-hosted (true since `media/index.json` covers every `data-media` URL). | Not publishable until the labels are filled |
 | `destinations.html`, `contact.html` | Added last on 27 Sep. Twelve region cards (the home page's eleven Explora regions plus the rivers), each with season, lines and the visa position under the house rule; contact page with the request form, the three offices from v1 and a three-step "what happens next". Nav on every page now points at these instead of the home-page anchors. | Verified with the rest, below |
 | `lines.html`, `journal.html` | **v1's inner views, now real pages** (27 Sep). `lines.html` is **Lines & ships** since 28 Sep: the line profiles, each linking to its own sailings, then the nine ship entries with photos (`#ships`). `journal.html` has the Kuşadası port guide in full. | Verified on mobile 28 Sep |
@@ -148,7 +148,7 @@ files stay in `assets/fonts/` but nothing references them; delete when sure.
 
 **The three logo questions, resolved 27 Sep:**
 1. Brand is **Cruise24** on every page. AmbiMare stays as the header wordmark.
-2. "Of the Middle East" is the market. The home page's title, description,
+2. (Superseded 30 Dec 2026: the audience is worldwide.) "Of the Middle East" is the market. The home page's title, description,
    kicker, lede, manifesto, footer blurb and JSON-LD `areaServed` now say so.
 3. The misspelled tagline ("EXCCELENT" with a broken C) is fixed in
    `assets/logo-master.png`: that one line retyped in Lexend Bold, fitted to the
