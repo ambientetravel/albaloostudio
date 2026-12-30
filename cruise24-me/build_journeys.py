@@ -984,6 +984,11 @@ def main() -> int:
         if p.name not in out and not p.name.startswith("_"):
             out[p.name] = p.read_text(encoding="utf-8")
     out = {k: stamped(v) if k.endswith(".html") else v for k, v in out.items()}
+    # llms.txt is hand-written; only its sailing count follows the inventory.
+    llms, n = re.subn(r"\b[\d,]+(?= sailings with )", f"{len(sailings):,}", (HERE / "llms.txt").read_text(encoding="utf-8"))
+    if n != 1:
+        raise SystemExit(f"llms.txt: expected one sailing count, found {n}; refused")
+    out["llms.txt"] = llms
     for k, text in out.items():
         if re.search(r"arabian\s+gulf", text, re.I):
             raise SystemExit("«Arabian Gulf» in generated output — refused")
