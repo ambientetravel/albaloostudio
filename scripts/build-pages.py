@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20261226b"
+V = "20270101a"
 SITE = "https://albaloostudio.com"
-LASTMOD = "2026-12-26"
+LASTMOD = "2027-01-01"
 
 WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
     ("travel", "Travel", "01", "icon-travel.webp", "Travel websites, search and booking flows and partner widgets for tourism businesses worldwide."),
@@ -74,6 +74,9 @@ OGK = {"/privacy/": "home"}
 NAV = [("travel", "Travel"), ("orchestration", "Orchestration"), ("sound", "Sound"), ("motion", "Motion"),
        ("games", "Games"), ("education", "Education"), ("products", "Products"), ("about", "About")]
 
+# a page starts loading when a finger lands on its link (browsers that do not know this ignore it)
+SPEC = json.dumps({"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/*\\?*"}}, {"not": {"href_matches": "/*.php"}}]}, "eagerness": "moderate"}]})
+
 def head(p: dict) -> str:
     url = SITE + p["path"]
     ld = "\n".join('  <script type="application/ld+json">\n  %s\n  </script>' % json.dumps(j, ensure_ascii=False, indent=2).replace("\n", "\n  ") for j in p["ld"])
@@ -106,20 +109,29 @@ def head(p: dict) -> str:
   <link rel="apple-touch-icon" href="/assets/icon/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="stylesheet" href="/styles.css?v={V}">
+  <script type="speculationrules">{SPEC}</script>
 </head>
 <body>
 '''
 
-def header(active: str, home: bool) -> str:
-    links = "\n".join('        <a href="/%s/"%s>%s</a>' % (s, ' class="on" aria-current="page"' if s == active else "", l) for s, l in NAV)
+def header(active: str, home: bool, go: str = "/#order") -> str:
+    """One menu for both sizes: a row of words on a computer, a full sheet of medallions on a phone."""
+    icon = {w[0]: '<img src="/assets/img/%s" alt="" loading="lazy" width="240" height="240">' % w[3].replace(".webp", "-s.webp") for w in WORLDS}
+    def link(s, l, cls=""):
+        cls = " ".join(c for c in (cls, "on" if s == active else "") if c)
+        return '        <a href="/%s/"%s%s>%s%s</a>' % (s, ' class="%s"' % cls if cls else "", ' aria-current="page"' if s == active else "", icon.get(s, ""), l)
+    rows = [link(s, l, "nl-w" if s in icon else "") for s, l in NAV]
+    rows.insert(len(rows) - 1, link("services", "Services", "nl-m"))
+    links = "\n".join(rows)
     skip = '  <a class="skip" href="#worlds">Skip the flight</a>\n\n' if home else '  <a class="skip" href="#main">Skip to content</a>\n\n'
     return f'''{skip}  <header class="nav" id="nav">
     <div class="wrap nav-in">
       <a href="/" class="brand" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-wordmark-b.webp" alt="ALBAloo Studio" width="166" height="68"></a>
+      <a href="{go}" class="nav-go">Start a project</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
       <nav class="nav-links" id="navLinks" aria-label="Main">
 {links}
-        <a href="/#order" class="nav-cta">Start a project</a>
+        <a href="{go}" class="nav-cta">Start a project</a>
       </nav>
     </div>
   </header>
@@ -154,7 +166,7 @@ def footer() -> str:
         </ul>
       </nav>
     </div>
-    <p class="foot-c wrap">&copy; 2026 alBaloo Studio. All rights reserved. <a href="/privacy/">Privacy</a></p>
+    <p class="foot-c wrap">&copy; 2027 alBaloo Studio. All rights reserved. <a href="/privacy/">Privacy</a></p>
     <a class="wrap foot-sign" href="/" aria-label="ALBAloo Studio, home"><img src="/assets/img/albaloo-signature.webp" alt="" width="1632" height="667" loading="lazy" data-sign></a>
   </footer>
 
@@ -208,7 +220,8 @@ def more(current: str) -> str:
 '''
 
 def page(p: dict, body: str, active: str) -> str:
-    return head(p) + header(active, False) + '  <main id="main" class="page">\n' + body + '  </main>\n\n' + footer()
+    m = re.search(r'class="btn btn-primary" href="(/\?need=[^"]+)"', body)   # the phone header orders what the page is about
+    return head(p) + header(active, False, m.group(1) if m else "/#order") + '  <main id="main" class="page">\n' + body + '  </main>\n\n' + footer()
 
 # -------------------------------------------------------------- world pages
 def world_page(slug, label, sec_id, title, desc, need, cta_line, cta_label, ld_extra, tweaks=()):
@@ -254,7 +267,7 @@ p, h = world_page("sound", "Sound", "sound",
                            ("ARAM", "Beatless, close-miked Persian instruments for deep focus."), ("XIROCCO", "Afro-Oriental house: desert wind, darbuka and chanted Arabic fragments."),
                            ("FRAVAR", "Songs and spoken word for freedom and human rights, set to the poets of Iran.")]]},
     tweaks=[('<p class="tag">03–04 · Sound &amp; motion</p>', '<p class="tag">03 · Sound</p>'),
-            ('<div class="roster-artists" id="motion">', '<div class="roster-artists" id="artists">')])
+            ('<div class="roster-artists" id="motion">', '<div class="roster-artists" id="artists" data-rail>')])
 add("sound", p, h)
 
 p, h = world_page("games", "Games", "games",
@@ -270,7 +283,8 @@ p, h = world_page("education", "Education", "languages",
     "FAlingua teaches a language by travelling its map: painted city maps, spoken lessons, pictures and stories, in Persian, Turkish and Italian. In closed testing with learners.",
     "Learning app", "Want a learning app of your own?", "Order a learning app",
     {"more": [{"@context": "https://schema.org", "@type": "CreativeWork", "genre": "Language-learning app", "name": "FAlingua",
-               "description": "A language-learning app that teaches Persian, Turkish and Italian along painted city maps. In closed testing with learners.", "author": ORG}]})
+               "description": "A language-learning app that teaches Persian, Turkish and Italian along painted city maps. In closed testing with learners.", "author": ORG}]},
+    tweaks=[('<span class="wm">LinguaFA</span>.<br>', '<span class="wm">LinguaFA</span><br>')])
 add("education", p, h)
 
 # motion: built only from what exists (two motion portraits + the line on the home page)
@@ -331,6 +345,7 @@ add("privacy", p, page(p, crumbs("Privacy") + priv, ""))
 
 # --------------------------------------------------------------------- about
 studio = fix_links(section("studio")).replace('<h2 class="title">Why <em>albaloo?</em></h2>', '<h2 class="title">Why <em>albaloo?</em></h2>')
+studio = studio.replace('class="sec-head sec-head-c"', 'class="sec-head"').replace('class="sub sub-c"', 'class="sub"')
 steps = re.search(r'<ol class="steps">.*?</ol>', SRC, re.S).group(0)
 about_body = crumbs("About") + f'''  <section class="sec page-head">
     <div class="wrap">
@@ -434,11 +449,25 @@ add("services", p, page(p, services_body, "services"))
 
 # ---------------------------------------------------------------------- home
 flight = fix_links(section("top")).replace('id="top" aria-label="alBaloo Studio: six worlds"', 'id="top" aria-label="alBaloo Studio: six worlds"')
+HOPS = "".join(f'<button type="button" data-hop="{i + 1}" aria-label="Fly to {w[1]}"><i></i></button>' for i, w in enumerate(WORLDS))
+flight = retag(flight, '      <div class="flight-hud"', f'      <div class="hops" role="group" aria-label="Six worlds">{HOPS}</div>\n      <div class="flight-hud"')
 worlds = fix_links(section("worlds"))
 worlds = re.sub(r'(<a class="world" href=")[^"]+(")', lambda m: m.group(0), worlds)
 studio_home = fix_links(section("studio")).replace('</header>', '</header>', 1)
 studio_home = studio_home.replace('<div class="pillars">', '<p class="fine-c" data-reveal><a class="chap-link" href="/about/">About the studio <span aria-hidden="true">→</span></a></p>\n      <div class="pillars">', 1)
 order = section("order").replace('<a class="chap-link order-link" href="#order"', '<a class="chap-link order-link" href="#order"')
+def stepped(h: str) -> str:
+    """Three parts a phone can show one at a time; a computer shows them all."""
+    h = retag(h, '        <fieldset class="fs">\n          <legend><span class="n">1</span>', '        <div class="fstep">\n        <fieldset class="fs">\n          <legend><span class="n">1</span>')
+    h = retag(h, '        <label class="full"><span class="n">2</span>', '        </div>\n        <div class="fstep">\n        <label class="full"><span class="n">2</span>')
+    h = retag(h, '        <fieldset class="fs">\n          <legend><span class="n">3</span>', '        </div>\n        <div class="fstep">\n        <fieldset class="fs">\n          <legend><span class="n">3</span>')
+    h = retag(h, '        <p class="note">', '        </div>\n        <p class="note">')
+    h = retag(h, 'autocomplete="tel"', 'autocomplete="tel" inputmode="tel" enterkeyhint="next"')
+    h = retag(h, 'autocomplete="name"', 'autocomplete="name" autocapitalize="words" enterkeyhint="next"')
+    h = retag(h, 'autocomplete="email"', 'autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"')
+    return retag(h, 'autocomplete="organization"', 'autocomplete="organization" enterkeyhint="send"')
+order = stepped(order)
+
 def poster(kind, href, name, line, status, pill, inner):
     """One frame for every work: same shape, picture edge to edge, no lettering on it. The name stands once, below."""
     return f"""          <article class="work" data-reveal>
@@ -480,7 +509,7 @@ tease = f"""  <section class="sec works" id="products">
         <h2 class="title">Selected <em>works.</em></h2>
         <p class="sub">Live travel sites, a language app, two games, an album and a film, each with its honest status. <a class="inline" href="/products/">All products</a></p>
       </header>
-      <div class="wall">
+      <div class="wall" data-rail>
         <div class="wall-col">
 {col1}
         </div>

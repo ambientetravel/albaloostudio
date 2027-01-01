@@ -12,17 +12,39 @@
 
   /* ---------- nav ---------- */
   const nav = $('#nav'), toggle = $('#navToggle'), links = $('#navLinks');
-  const onScrollNav = () => nav.classList.toggle('solid', scrollY > 40);
+  const phone = matchMedia('(max-width:900px)');
+  let yWas = scrollY;
+  const onScrollNav = () => {
+    const y = scrollY; nav.classList.toggle('solid', y > 40);
+    if (Math.abs(y - yWas) < 8) return;                     // the header steps aside going down and returns going up
+    nav.classList.toggle('away', phone.matches && y > yWas && y > 160 && !links.classList.contains('open')); yWas = y;
+  };
   addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && links.classList.contains('open')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
-  });
-  links.addEventListener('click', e => {
-    if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  nav.addEventListener('focusin', () => nav.classList.remove('away'));
+  const warm = () => links.classList.add('warm');            // the menu's medallions load at the first touch, not with the page
+  addEventListener('touchstart', warm, { once: true, passive: true });
+  const menu = open => {
+    if (open) warm();
+    links.classList.toggle('open', open); toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    document.documentElement.classList.toggle('menu', open); if (open) nav.classList.add('solid'); else onScrollNav();
+    $$('main,.foot').forEach(el => { el.inert = open; });
+  };
+  toggle.addEventListener('click', () => menu(!links.classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { menu(false); toggle.focus(); } });
+  links.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+  $('.nav-go').addEventListener('click', () => menu(false));
+  phone.addEventListener('change', () => menu(false));
+  addEventListener('pageshow', e => { if (e.persisted) menu(false); });
+
+  /* ---------- swipe rows: a thin line shows how far along you are ---------- */
+  $$('[data-rail],.slide-track').forEach(r => {
+    const bar = document.createElement('div'), i = document.createElement('i'); bar.className = 'rail'; bar.setAttribute('aria-hidden', 'true'); bar.append(i); r.after(bar);
+    const paint = () => {
+      const c = r.clientWidth, s = r.scrollWidth, on = s > c + 8 && getComputedStyle(r).overflowX === 'auto'; bar.classList.toggle('on', on);
+      if (on) i.style.transform = `translateX(${(r.scrollLeft / s * 100).toFixed(2)}%) scaleX(${(c / s).toFixed(3)})`;
+    };
+    r.addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); addEventListener('load', paint); paint();
   });
 
   /* ---------- reveal ---------- */
@@ -69,7 +91,25 @@
     const au = new Audio(); au.preload = 'none';
     let cur = null;
     const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    const wrap = document.createElement('div'); wrap.className = 'np'; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Now playing');
+    wrap.innerHTML = '<button type="button" class="np-t"></button><div><b></b><span></span></div><button type="button" class="np-x" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg></button><i></i>';
+    document.body.append(wrap); $('.np-t', wrap).innerHTML = plays[0].innerHTML;
+    let away = false;
+    const seen = 'IntersectionObserver' in window ? new IntersectionObserver(es => { away = !es[es.length - 1].isIntersecting; paint(); }) : null;
+    const who = b => /aram/.test(b.dataset.src) ? 'ARAM' : 'DAVAN';
+    const list = b => { const l = b && b.closest('[data-playlist]'); return l ? $$('.play[data-src]', l) : b ? [b] : []; };
+    const hop = d => { const l = list(cur), n = l[l.indexOf(cur) + d]; if (n) start(n); };
+    $('.np-t', wrap).addEventListener('click', () => { au.paused ? au.play() : au.pause(); });
+    $('.np-x', wrap).addEventListener('click', () => { au.pause(); cur = null; paint(); });
+    if ('mediaSession' in navigator) {                       // lock screen and headphone buttons
+      const on = (k, fn) => { try { navigator.mediaSession.setActionHandler(k, fn); } catch (e) { /* not offered here */ } };
+      on('play', () => au.play()); on('pause', () => au.pause()); on('previoustrack', () => hop(-1)); on('nexttrack', () => hop(1));
+      on('seekto', d => { if (au.duration) au.currentTime = d.seekTime; });
+    }
     const paint = () => {
+      wrap.classList.toggle('on', !!cur && away); wrap.classList.toggle('playing', !!cur && !au.paused);
+      $('.np-t', wrap).setAttribute('aria-label', au.paused ? 'Play' : 'Pause');
+      wrap.style.setProperty('--p', cur && au.duration ? (au.currentTime / au.duration).toFixed(4) : 0);
       plays.forEach(b => {
         const on = b === cur, box = b.closest('.trackline'), f = on && au.duration ? au.currentTime / au.duration : 0;
         b.classList.toggle('playing', on && !au.paused);
@@ -79,12 +119,20 @@
       });
     };
     const start = b => {
-      if (b !== cur) { cur = b; au.src = b.dataset.src; }
+      if (b !== cur) {
+        cur = b; au.src = b.dataset.src; $('b', wrap).textContent = b.dataset.title; $('div span', wrap).textContent = who(b);
+        if (seen) { seen.disconnect(); seen.observe(b.closest('.trackline')); }
+        if ('mediaSession' in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: b.dataset.title, artist: who(b), album: who(b) === 'ARAM' ? 'Karvan-e Seda' : 'alBaloo Studio', artwork: [{ src: '/assets/icon/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+      }
       au.play().catch(() => { const t = $('.wave-t', b.closest('.trackline')); if (t) t.textContent = 'Cannot play'; });
     };
     plays.forEach((b, i) => {
       b.addEventListener('click', () => { b === cur && !au.paused ? au.pause() : start(b); });
       const seek = $('.wave', b.closest('.trackline'));
+      let from = null;                                       // drag along the wave to scrub
+      seek.addEventListener('pointerdown', e => { from = b === cur && au.duration ? e.clientX : null; });
+      seek.addEventListener('pointermove', e => { if (from === null || Math.abs(e.clientX - from) < 6) return; const r = seek.getBoundingClientRect(); au.currentTime = clamp((e.clientX - r.left) / r.width) * (au.duration - .1); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => seek.addEventListener(k, () => { from = null; }));
       seek.addEventListener('click', e => {
         const r = seek.getBoundingClientRect(), f = clamp((e.clientX - r.left) / r.width);
         const go = () => { au.currentTime = f * au.duration; };
@@ -94,8 +142,7 @@
     });
     ['play', 'pause', 'timeupdate', 'loadedmetadata'].forEach(ev => au.addEventListener(ev, paint));
     au.addEventListener('ended', () => {           // the album plays on
-      const list = cur && cur.closest('[data-playlist]');
-      const next = list && $$('.play[data-src]', list)[$$('.play[data-src]', list).indexOf(cur) + 1];
+      const l = list(cur), next = l[l.indexOf(cur) + 1];
       next ? start(next) : paint();
     });
     $$('.film video[controls]').forEach(v => v.addEventListener('play', () => au.pause()));
@@ -114,8 +161,33 @@
     }));
     const need = new URLSearchParams(location.search).get('need');
     if (need) boxes.forEach(b => { if (b.value === need) b.checked = true; });
+    // on a phone the order is asked one question at a time
+    const steps = $$('.fstep', form); let at = 0;
+    const top = document.createElement('div'), bar = document.createElement('div');
+    top.className = 'fs-top'; top.innerHTML = '<span aria-live="polite"></span><i></i>'; bar.className = 'fs-nav';
+    bar.innerHTML = '<button type="button" class="btn btn-ghost fs-back">Back</button><button type="button" class="btn btn-primary fs-next">Next <span aria-hidden="true">→</span></button>';
+    steps[0].before(top); steps[steps.length - 1].after(bar); form.classList.add('stepped');
+    const small = matchMedia('(max-width:760px)');
+    const show = (n, move) => {
+      at = n; steps.forEach((s, i) => s.classList.toggle('cur', i === n));
+      $('span', top).textContent = 'Step ' + (n + 1) + ' of ' + steps.length; top.style.setProperty('--w', (n + 1) / steps.length * 100 + '%');
+      bar.classList.toggle('first', n === 0); bar.classList.toggle('last', n === steps.length - 1); err.hidden = true;
+      if (move) form.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    $('.fs-back', bar).addEventListener('click', () => show(at - 1, true));
+    $('.fs-next', bar).addEventListener('click', () => {
+      if (at === 0 && !boxes.some(b => b.checked)) { err.textContent = 'Please pick at least one thing you need.'; err.hidden = false; bar.before(err); return; }
+      const bad = $$('input,textarea,select', steps[at]).find(x => !x.checkValidity()); if (bad) { bad.reportValidity(); return; }
+      show(at + 1, true);
+    });
+    boxes.forEach(b => b.addEventListener('change', () => { err.hidden = true; }));
+    show(0);
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (small.matches) {                                   // never fail on a question that is folded away
+        const n = steps.findIndex((s, i) => (i === 0 && !boxes.some(b => b.checked)) || $$('input,textarea,select', s).some(x => !x.checkValidity()));
+        if (n > -1 && n !== at) show(n, true);
+      }
       const chosen = boxes.filter(b => b.checked).map(b => b.value);
       let msg = '';
       if (!chosen.length) msg = 'Please pick at least one thing you need.';
@@ -253,15 +325,17 @@
       pan: (el, v, box) => `translate3d(${(-clamp((v - .1) / .8) * (el.offsetWidth - box.w)).toFixed(1)}px,0,0)`,
       drift: (el, v) => `translate3d(0,${(-v * 10.5).toFixed(2)}%,0)`
     };
+    const row = matchMedia('(max-width:760px)'), wall = $('.wall');      // on a phone the wall is a row, so sideways travel counts too
+    if (wall) wall.addEventListener('scroll', wake, { passive: true });
     $$('.poster').forEach(p => {
       const parts = $$('[data-move]', p), box = { w: 0, h: 0 };
-      if (parts.length) scene(p, (r, vh) => { box.w = p.clientWidth; box.h = p.clientHeight; return through(r, vh); },
+      if (parts.length) scene(p, (r, vh) => { box.w = p.clientWidth; box.h = p.clientHeight; const v = through(r, vh); return row.matches ? (v + clamp((innerWidth - r.left) / (innerWidth + r.width))) / 2 : v; },
         v => { parts.map(el => move[el.dataset.move](el, v, box)).forEach((t, i) => { parts[i].style.transform = t; }); });
     });
 
     // without a mouse, the poster in the middle of the screen is the one in colour
     if (matchMedia('(hover:none)').matches) {
-      const nio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: '-42% 0px -42% 0px' });
+      const nio = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('near', e.isIntersecting)), { rootMargin: row.matches ? '-12% -46% -12% -46%' : '-42% 0px -42% 0px' });
       $$('.poster').forEach(p => nio.observe(p));
     }
 
@@ -291,7 +365,7 @@
     if (mk) {
       mk.classList.add('go');
       const red = $('.make-red', mk), line = $('.make-line', mk), words = $$('.mk', mk), end = $('.make-end', mk), W = words.length;
-      scene(mk, (r, vh) => clamp((vh * .62 - r.top) / (r.height - vh * .38)), p => {
+      scene(mk, (r, vh) => { const a = phone.matches ? .9 : .62; return clamp((vh * a - r.top) / (r.height - vh * (1 - a))); }, p => {
         const grow = Math.pow(clamp(p / .17), 1.5);
         red.style.clipPath = `circle(${(grow * 150).toFixed(2)}% at 50% ${(118 - 40 * grow).toFixed(1)}%)`;
         const inn = smooth(clamp((p - .15) / .05)), out = smooth(clamp((p - .8) / .05));
@@ -316,7 +390,7 @@
       fly.classList.add('fly');
       const cards = $$('.world', fly), ims = cards.map(c => $('img', c)); let pos = [];
       scene(fly, (r, vh) => {
-        pos = cards.map((c, i) => [fly.offsetWidth / 2 - (c.offsetLeft - fly.offsetLeft + ims[i].offsetWidth / 2 + 24), Math.min(r.height, vh) * .4 - (c.offsetTop - fly.offsetTop + c.offsetHeight / 2)]);
+        pos = cards.map((c, i) => [fly.offsetWidth / 2 - (c.offsetLeft - fly.offsetLeft + ims[i].offsetLeft + ims[i].offsetWidth / 2), Math.min(r.height, vh) * .4 - (c.offsetTop - fly.offsetTop + ims[i].offsetTop + ims[i].offsetHeight / 2)]);
         return clamp((vh * .98 - r.top) / (vh * .62));
       }, v => ims.forEach((im, i) => {
         const e = 1 - Math.pow(1 - clamp((v - i * .045) / .74), 3), a = (1 - e) * (i % 2 ? 1 : -1);
@@ -345,13 +419,14 @@
   if (!flight || !canvas || !canvas.getContext) return;
   const ctx = canvas.getContext('2d');
 
+  const EXT = phone.matches ? '-m.webp' : '.webp';           // phones draw them at 400px, so they load 400px
   const ORBS = [
-    { label: 'Travel', src: '/assets/img/icon-travel.webp', col: '#2dd4bf' },
-    { label: 'Orchestration', src: '/assets/img/icon-orchestration.webp', col: '#d4a574' },
-    { label: 'Sound', src: '/assets/img/icon-sound.webp', col: '#c8872e' },
-    { label: 'Motion', src: '/assets/img/icon-motion.webp', col: '#2dd4bf' },
-    { label: 'Games', src: '/assets/img/icon-games.webp', col: '#e0a24a' },
-    { label: 'Education', src: '/assets/img/icon-education.webp', col: '#a855f7' }
+    { label: 'Travel', src: '/assets/img/icon-travel' + EXT, col: '#2dd4bf' },
+    { label: 'Orchestration', src: '/assets/img/icon-orchestration' + EXT, col: '#d4a574' },
+    { label: 'Sound', src: '/assets/img/icon-sound' + EXT, col: '#c8872e' },
+    { label: 'Motion', src: '/assets/img/icon-motion' + EXT, col: '#2dd4bf' },
+    { label: 'Games', src: '/assets/img/icon-games' + EXT, col: '#e0a24a' },
+    { label: 'Education', src: '/assets/img/icon-education' + EXT, col: '#a855f7' }
   ];
   const N = ORBS.length, ORBIT = 660, RO = 150, SUN = 170, STEP = 0.13;
   ORBS.forEach((o, i) => {
@@ -389,7 +464,7 @@
   /* chapters: [fade-in start, full, full end, fade-out end] */
   const chaps = $$('.chap');
   const WIN = [[-1, -1, 0.09, 0.17]];
-  ORBS.forEach((_, k) => { const s = 0.2 + STEP * k; WIN.push([s + 0.04, s + 0.075, k === N - 1 ? 9 : s + 0.115, k === N - 1 ? 9 : s + 0.145]); });
+  ORBS.forEach((_, k) => { const s = 0.2 + STEP * k; if (phone.matches) WIN.push([s + 0.02, s + 0.05, k === N - 1 ? 9 : s + 0.118, k === N - 1 ? 9 : s + 0.142]); else WIN.push([s + 0.04, s + 0.075, k === N - 1 ? 9 : s + 0.115, k === N - 1 ? 9 : s + 0.145]); });
   const opac = (p, w) => p < w[1] ? smooth(clamp((p - w[0]) / (w[1] - w[0] || 1))) : 1 - smooth(clamp((p - w[2]) / (w[3] - w[2] || 1)));
 
   /* stars + embers */
@@ -399,20 +474,27 @@
 
   let W = 0, H = 0, dpr = 1, S = 1, cx = 0, cy = 0, live = false, ps = 0, target = 0, visible = true, last = 0;
 
+  const side = matchMedia('(orientation:landscape) and (max-height:520px) and (max-width:960px)'), pin = $('.flight-pin');
+  let wide = true, lim = 0, said = 0;                       // lim: where the words begin, on an upright phone
   const size = () => {
     W = canvas.clientWidth; H = canvas.clientHeight;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    const wide = W > 900;
-    S = clamp(Math.min(W / 1100, H / 760), 0.42, 1.2);
-    cx = wide ? W * 0.66 : W * 0.5;
-    cy = wide ? H * 0.5 : H * 0.27;
+    const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    wide = !phone.matches || side.matches; lim = 0;
+    if (side.matches) { S = clamp((innerHeight - 64) / 620, .3, .62); cx = W * .75; cy = innerHeight * .56; }
+    else if (wide) { S = clamp(Math.min(W / 1100, H / 760), 0.42, 1.2); cx = W * 0.66; cy = H * 0.5; }
+    else {                                                  // fit the cherry into the room above the words, whatever the phone
+      const head = nav.offsetHeight, c = chaps[0].getBoundingClientRect(), box = pin.getBoundingClientRect();
+      lim = live ? box.height - (box.bottom - $('.flight-copy').getBoundingClientRect().bottom) - chaps[0].offsetHeight : c.top - box.top;
+      const room = lim - head; S = clamp(Math.min(W / 800, room / 690), .24, .8); cx = W * .5; cy = head + room * .5 + 14 * S;
+    }
+    fit();
   };
 
-  const progress = () => {
-    const r = flight.getBoundingClientRect();
-    return clamp(-r.top / (flight.offsetHeight - innerHeight));
-  };
+  const fit = () => { KF[2].z = KF[3].z = wide && !side.matches ? .5 : Math.min(.5, (Math.min(W * .5, side.matches ? W * .25 : lim ? lim - cy - 4 : 9e9) - 6) / (826 * S)); };   // all six worlds inside the screen
+
+  const progress = () => clamp(-flight.getBoundingClientRect().top / (flight.offsetHeight - pin.offsetHeight));
 
   const ring = (R, t, ticks, lw) => {
     ctx.save(); ctx.rotate(t * 0.004);
@@ -564,7 +646,9 @@
     ctx.globalAlpha = rev;
     ORBS.forEach(o => {
       const focus = 1 - clamp(Math.hypot(cam.x - o.x, cam.y - o.y) / (ORBIT * 0.45));
-      orb(o, smooth(focus), t, z);
+      // on an upright phone a medallion never passes behind the words
+      const low = lim ? clamp((cy + (o.y - cam.y) * k + RO * k * .5 - lim) / (RO * k * .7)) * (live ? said : 1) : 0;
+      ctx.globalAlpha = rev * (1 - low); if (ctx.globalAlpha > .01) orb(o, smooth(focus), t, z);
     });
     ctx.globalAlpha = 1;
 
@@ -584,15 +668,30 @@
   };
 
   const hudNow = $('#hudNow'), hudBar = $('#hudBar'), hudCue = $('#hudCue');
+  /* phones: tap a segment, or swipe sideways, to fly to a world */
+  const hops = $$('[data-hop]'); let now = 0;
+  const flyTo = n => {
+    if (n > N) { $('#worlds').scrollIntoView({ behavior: 'smooth' }); return; }
+    scrollTo({ top: flight.offsetTop + (n < 1 ? 0 : .205 + STEP * (n - 1) + .08) * (flight.offsetHeight - pin.offsetHeight), behavior: 'smooth' });
+  };
+  hops.forEach(h => h.addEventListener('click', () => flyTo(+h.dataset.hop)));
+  let tx = 0, ty = 0;
+  flight.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  flight.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (live && tx > 24 && tx < innerWidth - 24 && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) flyTo(Math.max(0, now + (dx < 0 ? 1 : -1)));   // the screen edge stays the browser's back gesture
+  }, { passive: true });
   const ui = p => {
     let best = 0, bo = -1;
     chaps.forEach((c, i) => {
       const o = opac(p, WIN[i]);
       c.style.opacity = o.toFixed(3);
-      c.style.transform = window.innerWidth > 900 ? `translateY(calc(-50% + ${((1 - o) * 22).toFixed(1)}px))` : `translateY(${((1 - o) * 22).toFixed(1)}px)`;
+      c.style.transform = wide ? `translateY(calc(-50% + ${((1 - o) * 22).toFixed(1)}px))` : `translateY(${((1 - o) * 22).toFixed(1)}px)`;
       c.classList.toggle('is-on', o > .5);
       if (o > bo) { bo = o; best = i; }
     });
+    said = bo; now = best;
+    hops.forEach((h, k) => h.style.setProperty('--f', clamp((p - (.2 + STEP * k)) / STEP).toFixed(3)));
     hudNow.textContent = String(best).padStart(2, '0');
     hudBar.style.width = (p * 100).toFixed(1) + '%';
     hudCue.style.opacity = p > .03 ? 0 : 1;
@@ -601,14 +700,16 @@
   const tick = ms => {
     requestAnimationFrame(tick);
     if (!visible) return;
-    const t = ms / 1000, dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
     target = progress();
+    if (phone.matches && target === ps && ms - last < 30) return;     // at rest a phone draws half the frames, to spare the battery
+    const t = ms / 1000, dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
     ps += (target - ps) * Math.min(1, dt * 7);
     if (Math.abs(target - ps) < .0004) ps = target;
     frame(t, ps); ui(ps);
   };
 
   size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { size(); if (!live) frame(0, .19); });
   addEventListener('resize', () => { size(); if (!live) frame(0, .19); });
   if (reduce) {
     frame(0, .19);
