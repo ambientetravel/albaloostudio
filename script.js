@@ -393,9 +393,9 @@
         pos = cards.map((c, i) => [fly.offsetWidth / 2 - (c.offsetLeft - fly.offsetLeft + ims[i].offsetLeft + ims[i].offsetWidth / 2), Math.min(r.height, vh) * .4 - (c.offsetTop - fly.offsetTop + ims[i].offsetTop + ims[i].offsetHeight / 2)]);
         return clamp((vh * .98 - r.top) / (vh * .62));
       }, v => ims.forEach((im, i) => {
-        const e = 1 - Math.pow(1 - clamp((v - i * .045) / .74), 3), a = (1 - e) * (i % 2 ? 1 : -1);
+        const e = 1 - Math.pow(1 - clamp((v - i * .045) / .74), 3);
         const [dx, dy] = pos[i], sw = Math.sin(e * Math.PI) * 60 * (i % 2 ? 1 : -1);
-        im.style.transform = e >= 1 ? '' : `translate3d(${(dx * (1 - e) + sw).toFixed(1)}px,${(dy * (1 - e) - Math.abs(sw)).toFixed(1)}px,0) rotate(${(a * 200).toFixed(1)}deg) scale(${(.5 + e * .5).toFixed(3)})`;
+        im.style.transform = e >= 1 ? '' : `translate3d(${(dx * (1 - e) + sw).toFixed(1)}px,${(dy * (1 - e) - Math.abs(sw)).toFixed(1)}px,0) scale(${(.5 + e * .5).toFixed(3)})`;
         cards[i].style.setProperty('--v', smooth(clamp((v - .42 - i * .045) / .34)).toFixed(3));
       }));
     }
