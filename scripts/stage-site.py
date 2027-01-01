@@ -146,7 +146,7 @@ PUBLISH: list[str] = [
     "assets/img/screen-ambientetravel.webp",
     "assets/img/map-kusadasi-long.webp",
     "assets/img/kv-han-l.webp",
-    "assets/img/albaloo-signature.webp",
+    "assets/img/albaloo-signature-2.webp",
     "assets/img/kv-office2026-m.webp",
     "assets/img/roxana-portrait-s.webp",
     "assets/og/about.jpg",

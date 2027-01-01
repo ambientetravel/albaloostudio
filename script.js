@@ -407,11 +407,48 @@
       scene(p, (r, vh) => clamp((vh * .86 - r.top) / (r.height + vh * .3)), v => ws.forEach((s, i) => s.style.setProperty('--o', (.16 + .84 * clamp(v * (ws.length + 6) - i, 0, 6) / 6).toFixed(2))));
     });
 
-    // the signature rises out of the page's last line
-    const sg = $('[data-sign]');
-    if (sg) scene(sg.parentElement, (r, vh) => clamp((vh - r.top) / (r.height || 1)), v => {
-      const e = smooth(v); sg.style.transform = `translate3d(0,${((1 - e) * 62).toFixed(2)}%,0)`; sg.style.filter = e > .995 ? 'none' : `blur(${((1 - e) * 16).toFixed(1)}px)`;
-    });
+    // the signature is written once, by the same code that writes the cherry
+    const sg = $('[data-sign]'), foot = $('.foot');
+    if (sg && foot) {
+      const box = sg.parentElement; box.classList.add('is-wait');
+      const show = () => box.classList.remove('is-wait');
+      const write = () => {
+        const cv = document.createElement('canvas'), g = cv.getContext('2d'), r = sg.getBoundingClientRect(), f = foot.getBoundingClientRect();
+        const dpr = Math.min(devicePixelRatio || 1, 2), sw = Math.round(r.width), sh = Math.round(r.height), up = sw < 420 ? 8 : 90, w = f.width, h = Math.min(f.height, f.bottom - r.top + up);
+        const s0 = document.createElement('canvas'); s0.width = sw * dpr; s0.height = sh * dpr;
+        const q0 = s0.getContext('2d', { willReadFrequently: true }); let px;
+        try { q0.drawImage(sg, 0, 0, s0.width, s0.height); px = q0.getImageData(0, 0, s0.width, s0.height).data; } catch (e) { return show(); }
+        cv.className = 'foot-ink'; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+        const C = Math.round((sw < 420 ? 6 : 8) * dpr), ox = (r.left - f.left) * dpr, oy = (r.top - f.bottom + h) * dpr, list = [], code = 'const albaloo = studio(code); return story; ';
+        for (let y = 0; y < s0.height; y += C) for (let x = 0; x < s0.width; x += C) {
+          let R = 0, G = 0, B = 0, n = 0, any = 0;
+          for (let j = y; j < Math.min(y + C, s0.height); j += 2) for (let i = x; i < Math.min(x + C, s0.width); i += 2) { const k = (j * s0.width + i) * 4; if (px[k + 3] > 8) any++; if (px[k + 3] > 120) { R += px[k]; G += px[k + 1]; B += px[k + 2]; n++; } }
+          if (any) { const q = Math.random(); list.push({ x, y, q, n, c: n ? `rgb(${R / n | 0},${G / n | 0},${B / n | 0})` : '#1f1b16', key: x + y * .25 + q * s0.width * .12 }); }
+        }
+        list.sort((m, n) => m.key - n.key);
+        foot.append(cv); let c = 0, l = 0; const POUR = 1.3, FLY = 1;
+        const draw = ms => {
+          c += Math.min(.05, l ? (ms - l) / 1000 : .016); l = ms;
+          if (c > POUR + FLY + .45) { show(); requestAnimationFrame(() => cv.remove()); return; }
+          g.clearRect(0, 0, cv.width, cv.height); g.font = `700 ${Math.round(C * 1.25)}px Menlo,Consolas,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+          list.forEach((o, i) => {
+            const at = i / list.length * POUR, v = (c - at) / FLY, a = c - at - FLY; if (v <= 0) return;
+            if (a > .12 + o.q * .2) { g.drawImage(s0, o.x, o.y, C, C, ox + o.x, oy + o.y, C, C); return; }
+            if (!o.n) return;
+            let X = ox + o.x + C / 2, Y = oy + o.y + C / 2;
+            if (v < 1) {
+              const e = 1 - Math.pow(1 - v, 1.7), d = 1 - e, L = i % 9 - 4, top = C * 7;
+              X = d * d * d * (cv.width + C * 2) + 3 * d * d * e * cv.width * .72 + 3 * d * e * e * (X + C * 9) + e * e * e * X;
+              Y = d * d * d * (top + cv.height * .3 + L * C * 1.5) + 3 * d * d * e * (top + L * C * 1.2) + 3 * d * e * e * (Y * .6 + L * C * .6) + e * e * e * Y;
+            }
+            g.fillStyle = o.c; g.fillText(code[((i / 9 | 0) + (i % 9) * 7) % code.length], X, Y);
+          });
+          requestAnimationFrame(draw);
+        };
+        requestAnimationFrame(draw);
+      };
+      new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); sg.decode().then(write, show); } }, { threshold: .45 }).observe(box);
+    }
   }
 
   /* ---------- the flight ---------- */

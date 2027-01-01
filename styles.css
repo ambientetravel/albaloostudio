@@ -503,8 +503,11 @@ ul,ol{list-style:none}
 #studio .fine-c{text-align:left;margin:0 0 48px}
 .ink .iw{opacity:var(--o,1)}
 
-.foot-sign{display:block;margin-top:clamp(48px,7vw,96px);overflow:hidden}
-.foot-sign img{width:100%;height:auto;will-change:transform,filter}
+.foot{position:relative;overflow:hidden;overflow:clip}
+.foot-sign{display:block;width:min(620px,86vw);padding:0;margin:clamp(24px,3vw,48px) auto 0}
+.foot-sign img{width:100%;height:auto;transform:translateX(2.4%)}
+.foot-sign.is-wait img{opacity:0}
+.foot-ink{position:absolute;left:0;bottom:0;pointer-events:none}
 
 @media (max-width:760px){
   #worlds .sec-head,#products .sec-head,#studio .sec-head{grid-template-columns:minmax(0,1fr);gap:20px 0}
@@ -654,7 +657,7 @@ html{-webkit-tap-highlight-color:transparent}
   .foot-grid nav ul{gap:0}
   .foot-grid nav a{display:flex;align-items:center;min-height:44px}
   .foot .foot-c{margin-top:24px}
-  .foot-sign{margin-top:36px}
+  .foot-sign{margin-top:16px}
 }
 @media (max-width:359px){.nav .brand img{height:42px}.nav-go{padding:0 10px;font-size:13px}}
 /* short phones: the cherry and the headline are enough for the first screen */
