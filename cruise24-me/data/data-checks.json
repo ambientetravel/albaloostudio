@@ -2,7 +2,11 @@
  "_about": "Records to verify against the line before launch. Internal: do not deploy.",
  "checks": {
   "_unknownPorts": {
-   "Townsville": 1
+   "Townsville": 1,
+   "Oban": 1,
+   "Oyndarfjordur": 1,
+   "Bakkagerdi": 1,
+   "Killybegs": 1
   }
  }
 }

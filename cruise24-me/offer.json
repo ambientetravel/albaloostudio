@@ -1,7 +1,7 @@
 {
  "schema_version": "offer.v1",
  "site": "cruise24.me",
- "generated_at": "2026-12-31T11:01:04Z",
+ "generated_at": "2027-01-01T11:11:01Z",
  "offerings": [
   {
    "slug": "explora-journeys",
@@ -29,7 +29,7 @@
     "greece",
     "denmark",
     "france",
-    "canada"
+    "united kingdom"
    ]
   },
   {
@@ -119,8 +119,8 @@
     "france",
     "austria",
     "slovakia",
-    "croatia",
-    "switzerland"
+    "switzerland",
+    "croatia"
    ]
   },
   {
@@ -158,8 +158,8 @@
     "italy",
     "western-med",
     "greece",
-    "atlantic",
     "adriatic",
+    "atlantic",
     "turkiye",
     "africa-arabia",
     "northern-europe"
@@ -169,8 +169,8 @@
     "spain",
     "france",
     "greece",
-    "portugal",
     "croatia",
+    "portugal",
     "malta",
     "morocco"
    ]
@@ -193,8 +193,8 @@
    "countries": [
     "italy",
     "malta",
-    "greece",
     "spain",
+    "greece",
     "france",
     "croatia",
     "türkiye",
@@ -379,16 +379,6 @@
    ]
   },
   {
-   "slug": "atlantic",
-   "title": "Atlantic islands and crossings",
-   "type": "destination",
-   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
-   "url": "https://cruise24.me/journeys.html#atlantic.any",
-   "regions": [
-    "atlantic"
-   ]
-  },
-  {
    "slug": "northern-europe",
    "title": "Northern Europe and the fjords",
    "type": "destination",
@@ -396,6 +386,16 @@
    "url": "https://cruise24.me/journeys.html#northern-europe.any",
    "regions": [
     "northern-europe"
+   ]
+  },
+  {
+   "slug": "atlantic",
+   "title": "Atlantic islands and crossings",
+   "type": "destination",
+   "summary": "Cruises in Atlantic islands and crossings, from the lines Cruise24 books, with the fare confirmed with the line before you commit.",
+   "url": "https://cruise24.me/journeys.html#atlantic.any",
+   "regions": [
+    "atlantic"
    ]
   },
   {
