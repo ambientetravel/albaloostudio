@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "scripts" / "src-full.html").read_text(encoding="utf-8")
-V = "20270101a"
+V = "20270102a"
 SITE = "https://albaloostudio.com"
-LASTMOD = "2027-01-01"
+LASTMOD = "2027-01-02"
 
 WORLDS = [  # slug, nav label, number, icon, one-liner (from the home copy)
     ("travel", "Travel", "01", "icon-travel.webp", "Travel websites, search and booking flows and partner widgets for tourism businesses worldwide."),

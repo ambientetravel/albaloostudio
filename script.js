@@ -520,92 +520,93 @@
     ctx.stroke(); ctx.restore();
   };
 
-  /* the logo pair: the left cherry is painted and finished, the right one is still being built, from code to pixels to paint.
-     Scrolling finishes it. The pair then twists like rope. */
+  /* the cherry is written, not turned: lines of code sweep in from the right, each letter lands on its own spot,
+     becomes a pixel, then paint. A few letters stay loose at the end of the splash. Scrolling lets the letters go again,
+     out to the six worlds, and scrolling back calls them home. */
   const PAIR = new Image(); PAIR.decoding = 'async'; PAIR.src = '/assets/img/cherries.webp?v=1';
   const PW = 900, PH = 949, PAX = 348, PAY = 560, PK = 0.76;
-  const BODY = [[358,640],[368,590],[400,562],[440,552],[478,545],[512,494],[575,478],[635,498],[674,550],[677,620],[672,690],[648,760],[600,800],[540,815],[480,800],[430,775],[385,725],[366,690]];
-  const SPLASH = [[330,0],[900,0],[900,330],[660,430],[520,470],[420,520],[385,500],[395,420],[345,360],[330,250]];
-  const CODE = '01{}<>/=;()[]+*';
-  let ART = PAIR, build = null;
+  const TEXT = 'const cherry = paint(code); for (const world of six) { world.orbit(cherry); } play(song); return story; ';
+  const INK = ['#5d0c1c', '#8f1226', '#b3172f', '#d23a4c', '#6b4a2c'];          // four reds and the stem
+  const LANES = 13, POUR = 1.6, FLY = 1.2, SETTLE = .5, DONE = POUR + FLY + SETTLE + .1;
+  let cells = null, art = null, clock = 0;
   const prepare = () => {
-    const mk = () => { const c = document.createElement('canvas'); c.width = PW; c.height = PH; return c; };
-    const path = (g, P) => { g.beginPath(); P.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); };
-    const base = mk(), gb = base.getContext('2d', { willReadFrequently: true }); gb.drawImage(PAIR, 0, 0, PW, PH);
+    const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    const base = mk(PW, PH), gb = base.getContext('2d', { willReadFrequently: true }); gb.drawImage(PAIR, 0, 0, PW, PH);
     let px; try { px = gb.getImageData(0, 0, PW, PH).data; } catch (e) { return; }
-    const mask = (P) => { const c = mk(), g = c.getContext('2d', { willReadFrequently: true }); path(g, P); g.fill(); if (P === BODY) { g.lineWidth = 22; g.lineJoin = 'round'; g.stroke(); } return g.getImageData(0, 0, PW, PH).data; };
-    const mB = mask(BODY), mS = mask(SPLASH), cells = [];
-    const scan = (m, C, x0, y0, x1, y1, fall) => {
-      for (let y = y0; y < y1; y += C) for (let x = x0; x < x1; x += C) {
-        let r = 0, g = 0, b = 0, n = 0;
-        for (let j = y; j < Math.min(y + C, PH); j += 2) for (let i = x; i < Math.min(x + C, PW); i += 2) {
-          const k = (j * PW + i) * 4;
-          if (m[k + 3] < 128 || px[k + 3] < 120 || (fall && px[k] < px[k + 1] * 1.6)) continue;
-          r += px[k]; g += px[k + 1]; b += px[k + 2]; n++;
-        }
-        if (n < C * C / 4 * .2) continue;
-        const t = fall ? .42 + clamp((x - 380) / 520) * .75 : clamp(((x - 370) * .62 - (y - 800) * .55) / 330, 0, 1);
-        cells.push({ x, y, C, t: t + (rnd() - .5) * .1, c: 'rgb(' + [r / n, g / n, b / n].map(Math.round) + ')', q: rnd(), ch: rnd() * CODE.length | 0, fall });
+    const C = phone.matches ? 20 : 15, list = [];
+    for (let y = 0; y < PH; y += C) for (let x = 0; x < PW; x += C) {
+      let r = 0, g = 0, b = 0, n = 0, any = 0, all = 0;
+      for (let j = y; j < Math.min(y + C, PH); j += 2) for (let i = x; i < Math.min(x + C, PW); i += 2) {
+        const k = (j * PW + i) * 4; all++;
+        if (px[k + 3] > 8) any++;
+        if (px[k + 3] < 120) continue;
+        r += px[k]; g += px[k + 1]; b += px[k + 2]; n++;
       }
-    };
-    const k = innerWidth > 900 ? 1 : 1.5;
-    scan(mB, Math.round(18 * k), 322, 460, 700, 840, false);
-    scan(mS, Math.round(13 * k), 330, 0, 900, 520, true);
-    // what never changes: the picture without the right fruit and its splash
-    const still = mk(), gs = still.getContext('2d'); gs.drawImage(base, 0, 0); gs.globalCompositeOperation = 'destination-out';
-    path(gs, BODY); gs.fill(); gs.lineWidth = 22; gs.lineJoin = 'round'; gs.stroke(); path(gs, SPLASH); gs.fill();
-    const paint = mk(), gp = paint.getContext('2d');  // the painted fruit and splash, revealed cell by cell
-    path(gp, BODY); gp.fill(); gp.lineWidth = 22; gp.lineJoin = 'round'; gp.stroke(); path(gp, SPLASH); gp.fill(); gp.globalCompositeOperation = 'source-in'; gp.drawImage(base, 0, 0);
-    const out = mk(), g = out.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
-    let at = -1, beat = -1;
-    build = (front, t) => {
-      const b = Math.floor(t * 4);
-      if (front >= 1.6) { ART = PAIR; return; }
-      ART = out;
-      if (Math.abs(front - at) < .022 && b === beat) return;
-      at = front; beat = b;
-      g.clearRect(0, 0, PW, PH); g.drawImage(still, 0, 0);
-      for (const o of cells) {
-        const d = front - o.t, C = o.C;
-        if (d > .2) { g.drawImage(paint, o.x, o.y, C, C, o.x, o.y, C, C); continue; }
-        if (d < -.34) continue;
-        const lift = o.fall ? 0 : Math.max(0, -d) * 46, x = o.x + lift * .8, y = o.y - lift;
-        g.fillStyle = o.c;
-        if (d > .06) g.fillRect(x + .5, y + .5, C - 1, C - 1);
-        else if (d > -.08 && o.q < .72) g.fillRect(x + 1.5, y + 1.5, C - 3, C - 3);
-        else if (o.q < .84) {
-          const flick = (o.ch + (((b + (o.q * 97 | 0)) % 9) ? 0 : b)) % CODE.length;
-          g.fillStyle = o.fall ? o.c : '#a8142e'; g.font = '700 ' + Math.round(C * 1.02) + 'px Menlo,Consolas,monospace';
-          g.fillText(CODE[flick], x + C / 2, y + C / 2);
-        }
-      }
-    };
+      const q = rnd(), tail = !any && y < 330 && x > 690 && q < (x - 620) / 1100 * (1 - Math.abs(y - 150) / 260);      // loose letters past the edge of the splash
+      if (!any && !tail) continue;
+      r /= n || 1; g /= n || 1; b /= n || 1;
+      const lum = r * .5 + g * .35 + b * .15, stem = r < g * 1.75 && r > 60 && y < 660 && x < 500;
+      const wx = (x + C / 2 - PAX) * PK, wy = (y + C / 2 - PAY) * PK;
+      let to = 0, near = 9e9; ORBS.forEach((o, i) => { const d = Math.hypot(wx - o.x, wy - o.y); if (d < near) { near = d; to = i; } });
+      list.push({ x, y, wx, wy, q, to, full: tail || n / all > .3, c: `rgb(${r | 0},${g | 0},${b | 0})`, ink: tail ? 1 + (q * 50 | 0) % 3 : stem ? 4 : lum < 32 ? 0 : lum < 62 ? 1 : lum < 100 ? 2 : 3,
+        code: tail, key: x + y * .22 + q * 130, s: 0 });
+    }
+    list.sort((m, n) => m.key - n.key);
+    list.forEach((o, i) => { o.lane = i % LANES; o.at = i / list.length * POUR; o.ch = ((i / LANES | 0) + o.lane * 17) % TEXT.length; });
+    // every letter once per ink, so a frame only copies small pictures
+    const G = 32, glyphs = mk(G * TEXT.length, G * INK.length), gg = glyphs.getContext('2d');
+    gg.font = '700 27px Menlo,Consolas,"DejaVu Sans Mono",monospace'; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+    INK.forEach((c, r) => { gg.fillStyle = c; for (let i = 0; i < TEXT.length; i++) gg.fillText(TEXT[i], G * (i + .5), G * (r + .54)); });
+    const out = mk(PW, PH);
+    art = { C, G, base, glyphs, out, g: out.getContext('2d') }; cells = list;
   };
-  PAIR.addEventListener('load', () => { size0 = 0; prepare(); });
+  const arrive = () => { prepare(); if (!live) { clock = DONE; frame(0, .19); } };
   let tries = 0; PAIR.addEventListener('error', () => { if (tries++ < 3) setTimeout(() => { PAIR.src = '/assets/img/cherries.webp?r=' + tries; }, 600 * tries); });
-  let size0 = 0;                                    // when the pair first appeared
-  const cherry = (t, z, p) => {
-    if (build) {
-      if (!size0) size0 = t || .001;
-      const intro = reduce ? 1 : smooth(clamp((t - size0) / 2.6));
-      build(.12 + intro * (.52 + Math.sin(t * .7) * .035) + smooth(clamp((p - .01) / .09)) * 1.05, t);
-    }
-    const base = p * 11 + Math.sin(t * .6) * .1;
-    const k = 1.05 * Math.sin(p * 15) + Math.sin(t * .5) * .06;
-    // soft neutral shadow on the paper
-    ctx.save(); ctx.translate(0, PH * PK * .5); ctx.scale(1, .16);
+  PAIR.addEventListener('load', arrive);
+
+  const cherry = (t, k, p) => {
+    if (!cells) { if (PAIR.complete && PAIR.naturalWidth && !live) ctx.drawImage(PAIR, -PAX * PK, -PAY * PK, PW * PK, PH * PK); return; }
+    const gone = live ? clamp((p - .07) / .12) : 0, inn = clamp(clock / (POUR + FLY)), { C, G, base, glyphs, out, g } = art, whole = ctx.globalAlpha;
+    // soft neutral shadow on the paper, as heavy as what stands on it
+    ctx.globalAlpha = whole * smooth(inn) * (1 - smooth(clamp(gone * 1.6)));
+    ctx.save(); ctx.translate(-20, PH * PK * .405); ctx.scale(1, .13);
     const sh = ctx.createRadialGradient(0, 0, 0, 0, 0, 300);
-    sh.addColorStop(0, 'rgba(31,27,22,.28)'); sh.addColorStop(1, 'rgba(31,27,22,0)');
+    sh.addColorStop(0, 'rgba(31,27,22,.3)'); sh.addColorStop(1, 'rgba(31,27,22,0)');
     ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill(); ctx.restore();
-    if (!(PAIR.complete && PAIR.naturalWidth)) return;
-    const flat = Math.abs(base) < .002 && Math.abs(k) < .002;
-    if (flat) { ctx.drawImage(ART, -PAX * PK, -PAY * PK, PW * PK, PH * PK); return; }
-    const SH = 2;                                   // source rows per strip
-    for (let y = 0; y < PH; y += SH) {
-      const v = y / PH - .5, ang = base + k * v * 3.1416, c = Math.cos(ang);
-      const w = PW * PK * c, x0 = -PAX * PK * c;    // negative width mirrors the back of the pair
-      ctx.drawImage(ART, 0, y, PW, SH + 1, x0, (y - PAY) * PK, w, SH * PK + 1);
+    ctx.globalAlpha = whole;
+
+    const edge = (W - cx) / k + 40, roof = (nav.offsetHeight + 16 - cy) / k, air = [], beat = Math.floor(t * 3);
+    for (const o of cells) {
+      const a = clock - o.at - FLY, u = gone * 1.55 - o.q * .55;        // a: seconds since landing, u: how far it has left
+      const s = u > 0 || a < 0 ? 0 : o.code ? 3 : a < .1 + o.q * .12 ? 3 : a < .26 + o.q * .24 && o.full ? 1 : 2;
+      if (s !== o.s) {
+        if (o.s === 1 || o.s === 2) g.clearRect(o.x, o.y, C, C);
+        if (s === 1) { g.fillStyle = o.c; g.fillRect(o.x + 1, o.y + 1, C - 2, C - 2); }
+        else if (s === 2) g.drawImage(base, o.x, o.y, C, C, o.x, o.y, C, C);
+        o.s = s;
+      }
+      if ((s === 0 || s === 3) && o.full && (a > -FLY)) air.push(o);
     }
+    ctx.drawImage(out, -PAX * PK, -PAY * PK, PW * PK, PH * PK);
+    const em = C * PK * 1.5;
+    for (const o of air) {
+      let x = o.wx, y = o.wy, m = em, al = 1, ch = o.ch;
+      const u = gone * 1.55 - o.q * .55, v = clamp((clock - o.at) / FLY);
+      if (u > 0) {                                                      // leaving for its world
+        if (u >= 1) continue;
+        const T = ORBS[o.to], e = u * u * (3 - 2 * u), bow = Math.sin(Math.PI * e) * 90 * (o.q - .2);
+        x = lerp(x, T.x, e) - T.y / ORBIT * bow; y = lerp(y, T.y, e) + T.x / ORBIT * bow; m = em * (1 + e * .5);
+      } else if (v < 1) {                                               // sweeping in along its line of code
+        const e = 1 - Math.pow(1 - v, 1.7), f = 1 - e, ly = (o.lane - (LANES - 1) / 2);
+        const ax = edge, ay = roof + 330 + ly * 25, bx = edge * .5, by = roof + 20 + ly * 20, dx = o.wx + 150, dy = o.wy * .55 - 190 + ly * 9;
+        x = f * f * f * ax + 3 * f * f * e * bx + 3 * f * e * e * dx + e * e * e * o.wx;
+        y = f * f * f * ay + 3 * f * f * e * by + 3 * f * e * e * dy + e * e * e * o.wy;
+        m = em * (1 + f * .55); al = Math.min(1, v * 8);
+      } else if (o.code && (beat + (o.q * 997 | 0)) % 11 === 0) { const c = (ch + beat) % TEXT.length; if (TEXT[c] !== ' ') ch = c; }
+      if (al < 1 || ctx.globalAlpha !== whole) ctx.globalAlpha = whole * al;
+      ctx.drawImage(glyphs, ch * G, o.ink * G, G, G, x - m / 2, y - m / 2, m, m);
+    }
+    ctx.globalAlpha = whole;
   };
 
   const orb = (o, focus, t, z) => {
@@ -641,8 +642,8 @@
     [[0, 2, 4, 0], [1, 3, 5, 1]].forEach(t => t.forEach((k, i) => { const o = ORBS[k]; i ? ctx.lineTo(o.x, o.y) : ctx.moveTo(o.x, o.y); }));
     ctx.stroke(); ctx.setLineDash([]);
 
-    ctx.globalAlpha = 1 - smooth(clamp((p - .17) / .05));
-    if (ctx.globalAlpha > .01) cherry(t, z, p);
+    ctx.globalAlpha = 1;
+    if (p < .2) cherry(t, k, p);
     ctx.globalAlpha = rev;
     ORBS.forEach(o => {
       const focus = 1 - clamp(Math.hypot(cam.x - o.x, cam.y - o.y) / (ORBIT * 0.45));
@@ -701,10 +702,11 @@
     requestAnimationFrame(tick);
     if (!visible) return;
     target = progress();
-    if (phone.matches && target === ps && ms - last < 30) return;     // at rest a phone draws half the frames, to spare the battery
+    if (phone.matches && target === ps && clock > DONE && ms - last < 30) return;     // at rest a phone draws half the frames, to spare the battery
     const t = ms / 1000, dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
     ps += (target - ps) * Math.min(1, dt * 7);
     if (Math.abs(target - ps) < .0004) ps = target;
+    if (cells && clock <= DONE) clock += dt;
     frame(t, ps); ui(ps);
   };
 
