@@ -1,10 +1,11 @@
 {
- "generated": "2026-12-31T15:12+00:00",
+ "generated": "2027-01-01T15:43+00:00",
  "critical": [],
  "needs_you": [
-  "**49 article PR(s) waiting on your review** (oldest 86 days) — exploreorient 18, boutimar 17, cruise24-ir 14. [Read and decide in the review app](https://albaloo-ops-core.base44.app)"
+  "**49 article PR(s) waiting on your review** (oldest 87 days) — exploreorient 18, boutimar 17, cruise24-ir 14. [Read and decide in the review app](https://albaloo-ops-core.base44.app)"
  ],
  "warn": [
+  "Closer: the newest 1 run(s) could not read the leads; the last good read was 1 h ago. Unread leads wait on the site.",
   "3 Instagram post(s) without an image — from articles drafted before photos were attached to social posts (7 Oct); new articles carry their photo and credit"
  ],
  "fine": [
@@ -36,21 +37,21 @@
   {
    "agent": "Scout",
    "result": "success",
-   "age_days": 4.5,
+   "age_days": 5.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52055495191",
    "run": 76
   },
   {
    "agent": "Writer",
    "result": "success",
-   "age_days": 4.5,
+   "age_days": 5.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52056351889",
    "run": 91
   },
   {
    "agent": "Broadcaster",
    "result": "success",
-   "age_days": 4.4,
+   "age_days": 5.5,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52057467198",
    "run": 91
   },
@@ -58,34 +59,34 @@
    "agent": "Closer",
    "result": "success",
    "age_days": 0.0,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52982968696",
-   "run": 1919
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/53160128006",
+   "run": 1948
   },
   {
    "agent": "Auditor+Analyst",
    "result": "success",
-   "age_days": 3.1,
+   "age_days": 4.1,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52309752807",
    "run": 24
   },
   {
    "agent": "Cartographer",
    "result": "success",
-   "age_days": 3.0,
+   "age_days": 4.0,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52317960886",
    "run": 26
   },
   {
    "agent": "Watcher",
    "result": "success",
-   "age_days": 4.1,
+   "age_days": 5.1,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52108749199",
    "run": 26
   },
   {
    "agent": "Oracle",
    "result": "success",
-   "age_days": 29.4,
+   "age_days": 30.4,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/46816253096",
    "run": 4
   },
@@ -93,27 +94,27 @@
    "agent": "Merge-watch",
    "result": "success",
    "age_days": 0.0,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52987039434",
-   "run": 141
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/53159689935",
+   "run": 142
   },
   {
    "agent": "PR gate",
    "result": "success",
    "age_days": 0.0,
-   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52977781860",
-   "run": 351
+   "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/53153242729",
+   "run": 354
   },
   {
    "agent": "Dashboard",
    "result": "success",
-   "age_days": 3.0,
+   "age_days": 4.0,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52329188192",
    "run": 26
   },
   {
    "agent": "Index coverage",
    "result": "success",
-   "age_days": 2.9,
+   "age_days": 3.9,
    "url": "https://github.com/ambientetravel/albaloostudio/actions/runs/52344010630",
    "run": 55
   }
