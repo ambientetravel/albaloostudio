@@ -1189,9 +1189,11 @@ def _generate_draft(
     last: Exception | None = None
     for prov in providers:
         try:
-            if prov == "anthropic":
-                return _call_anthropic(brief, data)
-            return _call_gemini(brief, data)
+            call = _call_anthropic if prov == "anthropic" else _call_gemini
+            draft, meta = call(brief, data)
+            # The prompt bans «ویزای ملی»; this repairs a slip, which would otherwise
+            # leave the article stuck at boutimar.ir's "Generated pages" check.
+            return json.loads(compliance.fix_visa_words(json.dumps(draft, ensure_ascii=False))), meta
         except Exception as exc:
             last = exc
             log.warning("prose provider %s failed (%s); trying next",

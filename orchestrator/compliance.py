@@ -84,6 +84,17 @@ _NO_VISA_CLAIM = re.compile(
     r"|نیازی\s*به\s*ویزا\s*ندار"
 )
 
+# «ویزای ملی» is the long-stay visa for study or work, so it sends a cruise passenger
+# to the wrong application (2 Jan 2027). boutimar.ir's own PR check fails on it.
+_NATIONAL_VISA = re.compile(r"ویزا(ی|های)[\s\u200c]+ملی(?![\u0621-\u064a\u0671-\u06d3])")
+
+
+def fix_visa_words(text: str) -> str:
+    """«ویزای ملیِ آمریکا» → «ویزای جداگانهٔ آمریکا». Idempotent."""
+    text = re.sub(_NATIONAL_VISA.pattern + "\u0650", r"ویزا\1 جداگانهٔ", text)
+    return _NATIONAL_VISA.sub(r"ویزا\1 جداگانه", text)
+
+
 _SCHENGEN_MISLABEL = re.compile(r"(?i)\bschengen[-\s]?free\b|بدون\s*شنگن")
 
 # Destinations where a visa-free claim is FALSE. This is the harm the rule
@@ -640,6 +651,12 @@ def check(
                     "A visa-free claim with no destination attached. Name the route: "
                     "only AROYA Türkiye+Egypt and Seychelles qualify.",
                 ))
+        for m in _NATIONAL_VISA.finditer(text):
+            out.append(Violation(
+                "visa_accuracy", WARN, _excerpt(text, m),
+                "«ویزای ملی» is the long-stay visa for study or work. Write «ویزای جداگانه» "
+                "and name the country.",
+            ))
         for m in _SCHENGEN_MISLABEL.finditer(text):
             # «آیا مسیرهایی که از استانبول حرکت می‌کنند همیشه بدون شنگن هستند؟ نه
             # لزوماً» is the FAQ that debunks the myth (cruisebaz, 14 Sep, BLOCKed).
@@ -778,7 +795,10 @@ def prompt_constraints(profile: str = "boutimar_v1") -> str:
             "route from Jeddah needs a Saudi visa: never call it visa-free. Never call "
             "entry to Qatar, Bahrain or any other port simple, quick or automatic. A sailing "
             "that calls at a US port, Hawaii included, needs a US visa. Never say how many "
-            "entries a visa must allow: write that it has to be asked before booking."
+            "entries a visa must allow: write that it has to be asked before booking. In Farsi "
+            "never write «ویزای ملی»: that is the long-stay visa for study or work. Write "
+            "«ویزای جداگانه» and name the country, as in «ویزای شنگن یا ویزای جداگانهٔ "
+            "کشورهایی مثل آمریکا و بریتانیا»."
         )
     if rules["no_invented_facts"]:
         lines.append(

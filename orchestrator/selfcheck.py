@@ -2844,6 +2844,12 @@ ok("«نرخ بدون ویزا» (fare excluding visa) and «بدون ویزای
    and _sev("بدون ویزای شنگن به سانتورینی بروید") == [compliance.BLOCK])
 ok("«…به این معنا نیست که سفر بدون ویزاست» corrects the myth rather than stating it",
    _sev("سوارشدن از استانبول به این معنا نیست که سفر بدون ویزاست.") == [])
+ok("«ویزای ملی» (the study/work visa) warns, is repaired in drafts, and the writer is told the right words",
+   _sev("ویزای ملیِ آمریکا لازم است.") == [compliance.WARN]
+   and _sev("ویزای جداگانهٔ آمریکا لازم است.") == []
+   and _sev("ویزای ملیت‌های مختلف") == []
+   and compliance.fix_visa_words("ویزای شنگن یا ویزای ملیِ آمریکا، ویزاهای ملی") == "ویزای شنگن یا ویزای جداگانهٔ آمریکا، ویزاهای جداگانه"
+   and "ویزای جداگانه" in _cruise_prompt and "compliance.fix_visa_words(" in _a2src)
 ok("the Schengen rule stated correctly passes; a Schengen place called visa-free still blocks",
    _sev("only AROYA Türkiye+Egypt and Seychelles are truly visa-free, any Greek/Italian port = Schengen") == []
    and _sev("Santorini is visa-free, part of the Schengen area.") == [compliance.BLOCK]
